@@ -1,4 +1,4 @@
-FROM ghcr.io/home-assistant/home-assistant:stable
+FROM ghcr.io/home-assistant/home-assistant:2026.12.2
 
 COPY config/ /config-seed/
 COPY scripts/restore-state.sh /usr/local/bin/restore-state.sh
