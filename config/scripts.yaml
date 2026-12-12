@@ -1,1 +1,38 @@
-{}
+clean_office_rodrigo:
+  alias: Clean Office Rodrigo
+  sequence:
+  - action: vacuum.send_command
+    target:
+      entity_id: vacuum.main_area_oscar
+    data:
+      command: start
+      params:
+        pmap_id: wEmX8wLWSqq9pLuw3dmQ0A
+        user_pmapv_id: 261208T142627
+        ordered: 1
+        regions:
+        - region_id: '11'
+          type: rid
+          params:
+            gentleMode: 0
+            noAutoPasses: true
+            twoPass: true
+return_oscar:
+  sequence:
+  - action: vacuum.stop
+    metadata: {}
+    target:
+      area_id: living_room
+    data: {}
+  - delay:
+      hours: 0
+      minutes: 0
+      seconds: 15
+      milliseconds: 0
+  - action: vacuum.return_to_base
+    metadata: {}
+    target:
+      area_id: living_room
+    data: {}
+  alias: Return Oscar
+  description: ''

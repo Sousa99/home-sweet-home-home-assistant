@@ -1,18 +1,34 @@
-- id: '1794008275893'
-  alias: Charge Server
+- id: '1794786179661'
+  alias: Turn On Entrance Light
   description: ''
   triggers:
-  - trigger: battery.level_crossed_threshold
+  - trigger: occupancy.cleared
     target:
-      entity_id: sensor.home_sweet_lab_server_battery_level
+      entity_id: binary_sensor.movement_sensor_occupancy
     options:
       behavior: each
       for: 00:00:00
-      threshold:
-        type: below
-        value:
-          active_choice: number
-          number: 20
+  conditions:
+  - condition: sun.is_set
+    options: {}
+  actions:
+  - action: switch.turn_on
+    metadata: {}
+    target:
+      entity_id: switch.main_area_entrance_light
+    data: {}
+  mode: single
+- id: '1796465304622'
+  alias: christmas-lights-on
+  description: ''
+  triggers:
+  - trigger: sun.sunset
+    options:
+      offset:
+        days: 0
+        hours: 0
+        minutes: 0
+        seconds: 0
   conditions: []
   actions:
   - action: switch.turn_on
@@ -21,24 +37,22 @@
       entity_id: switch.smart_plug
     data: {}
   mode: single
-- id: '1794008527371'
-  alias: Server Discharge
+- id: '1796465410316'
+  alias: christmas-lights-off
   description: ''
   triggers:
-  - trigger: battery.level_crossed_threshold
-    target:
-      entity_id: sensor.home_sweet_lab_server_battery_level
+  - trigger: sun.sunrise
     options:
-      threshold:
-        type: above
-        value:
-          active_choice: number
-          number: 80
+      offset:
+        days: 0
+        hours: 0
+        minutes: -15
+        seconds: 0
   conditions: []
   actions:
   - action: switch.turn_off
     metadata: {}
     target:
-      device_id: 8b757a3e81ddc74e031da1dc3f0a7549
+      entity_id: switch.smart_plug
     data: {}
   mode: single
