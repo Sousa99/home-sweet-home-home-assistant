@@ -1,5 +1,90 @@
+clean_hall:
+  alias: Clean Hall
+  icon: mdi:robot-vacuum
+  sequence:
+  - action: vacuum.send_command
+    target:
+      entity_id: vacuum.main_area_oscar
+    data:
+      command: start
+      params:
+        pmap_id: wEmX8wLWSqq9pLuw3dmQ0A
+        user_pmapv_id: 261208T142627
+        ordered: 1
+        regions:
+        - region_id: '8'
+          type: rid
+          params:
+            gentleMode: 0
+            noAutoPasses: true
+            twoPass: true
+
+clean_living_room:
+  alias: Clean Living Room
+  icon: mdi:robot-vacuum
+  sequence:
+  - action: vacuum.send_command
+    target:
+      entity_id: vacuum.main_area_oscar
+    data:
+      command: start
+      params:
+        pmap_id: wEmX8wLWSqq9pLuw3dmQ0A
+        user_pmapv_id: 261208T142627
+        ordered: 1
+        regions:
+        - region_id: '2'
+          type: rid
+          params:
+            gentleMode: 0
+            noAutoPasses: true
+            twoPass: true
+
+clean_hallway:
+  alias: Clean Hallway
+  icon: mdi:robot-vacuum
+  sequence:
+  - action: vacuum.send_command
+    target:
+      entity_id: vacuum.main_area_oscar
+    data:
+      command: start
+      params:
+        pmap_id: wEmX8wLWSqq9pLuw3dmQ0A
+        user_pmapv_id: 261208T142627
+        ordered: 1
+        regions:
+        - region_id: '12'
+          type: rid
+          params:
+            gentleMode: 0
+            noAutoPasses: true
+            twoPass: true
+
+clean_guest_bathroom:
+  alias: Clean Guest Bathroom
+  icon: mdi:robot-vacuum
+  sequence:
+  - action: vacuum.send_command
+    target:
+      entity_id: vacuum.main_area_oscar
+    data:
+      command: start
+      params:
+        pmap_id: wEmX8wLWSqq9pLuw3dmQ0A
+        user_pmapv_id: 261208T142627
+        ordered: 1
+        regions:
+        - region_id: '10'
+          type: rid
+          params:
+            gentleMode: 0
+            noAutoPasses: true
+            twoPass: true
+
 clean_office_rodrigo:
   alias: Clean Office Rodrigo
+  icon: mdi:robot-vacuum
   sequence:
   - action: vacuum.send_command
     target:
@@ -17,6 +102,230 @@ clean_office_rodrigo:
             gentleMode: 0
             noAutoPasses: true
             twoPass: true
+
+clean_office_isabel:
+  alias: Clean Office Isabel
+  icon: mdi:robot-vacuum
+  sequence:
+  - action: vacuum.send_command
+    target:
+      entity_id: vacuum.main_area_oscar
+    data:
+      command: start
+      params:
+        pmap_id: wEmX8wLWSqq9pLuw3dmQ0A
+        user_pmapv_id: 261208T142627
+        ordered: 1
+        regions:
+        - region_id: '4'
+          type: rid
+          params:
+            gentleMode: 0
+            noAutoPasses: true
+            twoPass: true
+
+clean_primary_bathroom:
+  alias: Clean Primary Bathroom
+  icon: mdi:robot-vacuum
+  sequence:
+  - action: vacuum.send_command
+    target:
+      entity_id: vacuum.main_area_oscar
+    data:
+      command: start
+      params:
+        pmap_id: wEmX8wLWSqq9pLuw3dmQ0A
+        user_pmapv_id: 261208T142627
+        ordered: 1
+        regions:
+        - region_id: '13'
+          type: rid
+          params:
+            gentleMode: 0
+            noAutoPasses: true
+            twoPass: true
+
+clean_bedroom:
+  alias: Clean Bedroom
+  icon: mdi:robot-vacuum
+  sequence:
+  - action: vacuum.send_command
+    target:
+      entity_id: vacuum.main_area_oscar
+    data:
+      command: start
+      params:
+        pmap_id: wEmX8wLWSqq9pLuw3dmQ0A
+        user_pmapv_id: 261208T142627
+        ordered: 1
+        regions:
+        - region_id: '7'
+          type: rid
+          params:
+            gentleMode: 0
+            noAutoPasses: true
+            twoPass: true
+
+clean_common_areas:
+  alias: Clean Common Areas
+  icon: mdi:robot-vacuum
+  sequence:
+  - action: vacuum.send_command
+    target:
+      entity_id: vacuum.main_area_oscar
+    data:
+      command: start
+      params:
+        pmap_id: wEmX8wLWSqq9pLuw3dmQ0A
+        user_pmapv_id: 261208T142627
+        ordered: 1
+        regions:
+        - region_id: '8'
+          type: rid
+          params:
+            gentleMode: 0
+            noAutoPasses: true
+            twoPass: true
+        - region_id: '2'
+          type: rid
+          params:
+            gentleMode: 0
+            noAutoPasses: true
+            twoPass: true
+        - region_id: '12'
+          type: rid
+          params:
+            gentleMode: 0
+            noAutoPasses: true
+            twoPass: true
+
+clean_bathrooms:
+  alias: Clean Bathrooms
+  icon: mdi:robot-vacuum
+  sequence:
+  - action: vacuum.send_command
+    target:
+      entity_id: vacuum.main_area_oscar
+    data:
+      command: start
+      params:
+        pmap_id: wEmX8wLWSqq9pLuw3dmQ0A
+        user_pmapv_id: 261208T142627
+        ordered: 1
+        regions:
+        - region_id: '10'
+          type: rid
+          params:
+            gentleMode: 0
+            noAutoPasses: true
+            twoPass: true
+        - region_id: '13'
+          type: rid
+          params:
+            gentleMode: 0
+            noAutoPasses: true
+            twoPass: true
+
+clean_offices:
+  alias: Clean Offices
+  icon: mdi:robot-vacuum
+  sequence:
+  - action: vacuum.send_command
+    target:
+      entity_id: vacuum.main_area_oscar
+    data:
+      command: start
+      params:
+        pmap_id: wEmX8wLWSqq9pLuw3dmQ0A
+        user_pmapv_id: 261208T142627
+        ordered: 1
+        regions:
+        - region_id: '11'
+          type: rid
+          params:
+            gentleMode: 0
+            noAutoPasses: true
+            twoPass: true
+        - region_id: '4'
+          type: rid
+          params:
+            gentleMode: 0
+            noAutoPasses: true
+            twoPass: true
+
+clean_all_rooms:
+  alias: Clean All Rooms
+  icon: mdi:robot-vacuum
+  sequence:
+  - action: vacuum.send_command
+    target:
+      entity_id: vacuum.main_area_oscar
+    data:
+      command: start
+      params:
+        pmap_id: wEmX8wLWSqq9pLuw3dmQ0A
+        user_pmapv_id: 261208T142627
+        ordered: 1
+        regions:
+        - region_id: '8'
+          type: rid
+          params:
+            gentleMode: 0
+            noAutoPasses: true
+            twoPass: true
+        - region_id: '2'
+          type: rid
+          params:
+            gentleMode: 0
+            noAutoPasses: true
+            twoPass: true
+        - region_id: '12'
+          type: rid
+          params:
+            gentleMode: 0
+            noAutoPasses: true
+            twoPass: true
+        - region_id: '10'
+          type: rid
+          params:
+            gentleMode: 0
+            noAutoPasses: true
+            twoPass: true
+        - region_id: '11'
+          type: rid
+          params:
+            gentleMode: 0
+            noAutoPasses: true
+            twoPass: true
+        - region_id: '4'
+          type: rid
+          params:
+            gentleMode: 0
+            noAutoPasses: true
+            twoPass: true
+        - region_id: '13'
+          type: rid
+          params:
+            gentleMode: 0
+            noAutoPasses: true
+            twoPass: true
+        - region_id: '7'
+          type: rid
+          params:
+            gentleMode: 0
+            noAutoPasses: true
+            twoPass: true
+
+locate_oscar:
+  alias: Locate Oscar
+  icon: mdi:map-marker
+  sequence:
+  - action: vacuum.locate
+    metadata: {}
+    target:
+      entity_id: vacuum.main_area_oscar
+    data: {}
+
 return_oscar:
   sequence:
   - action: vacuum.stop
