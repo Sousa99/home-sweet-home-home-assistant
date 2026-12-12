@@ -1,0 +1,29 @@
+# Pelgrim GVWC330L; also reported by Hisense HV673B66
+#
+# stop/start buttons are inherited from the default 015 mapping.
+properties:
+  - property: Selected_program_id_status
+    select:
+      options:
+        0: auto
+        1: eco
+        2: one_hour
+        3: intensive
+        4: glass
+        5: hygiene
+        6: night
+        7: clean
+        8: airtech
+      command:
+        name: Selected_program_id
+  - property: Selected_program_mode
+    select:
+      options:
+        0: "0"
+        1: "1"
+        2: normal
+        3: "3"
+        4: fast
+      command:
+        name: Program_mode
+        adjust: 1

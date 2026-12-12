@@ -1,0 +1,8 @@
+# Window air conditioner
+properties:
+  - property: t_fan_speed
+    climate:
+      options:
+        2: low
+        3: medium
+        4: high

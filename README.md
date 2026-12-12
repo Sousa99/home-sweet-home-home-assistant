@@ -77,10 +77,16 @@ The image is consumed by the `home-sweet-lab` cluster. That repository seeds the
 `/config`, restores private state from an uploaded bundle, and runs Home Assistant with a persistent
 volume. The image package must stay public so the cluster can pull it without credentials.
 
-The image also contains the tracked `config/custom_components/home_sweet_home_agent/` integration.
-`COPY config/ /config-seed/` includes it automatically, and the cluster seed installs it into
+The image also contains the tracked custom integrations under `config/custom_components/`:
+`home_sweet_home_agent/` (Assist adapter) and `connectlife/` (ConnectLife appliances).
+`COPY config/ /config-seed/` includes them automatically, and the cluster seed installs them into
 `/config/custom_components/` on pod start. Rebuild the image and let Flux roll out the new tag after
-changing the adapter; `.storage`, databases, and backups on the PVC are preserved.
+changing a tracked integration; `.storage`, databases, and backups on the PVC are preserved.
+
+Integrations installed from **Settings → Marketplace** are written to the PVC only. They survive pod
+restarts but are not tracked here and are lost if the PVC is rebuilt. Vendor an integration under
+`config/custom_components/<domain>/` when it must be reproducible. For a vendored integration, bump
+the files here and rebuild; the seed overwrites any Marketplace copy on pod start.
 
 Home Assistant 2026.8+ stores HTTP server settings in `.storage/http` and deprecates the `http:`
 block in `configuration.yaml`. The image includes `scripts/fix-http-proxy.py`, which the cluster runs
@@ -103,7 +109,8 @@ config/
 ├── scripts.yaml         # Reusable actions
 ├── scenes.yaml          # Named device states
 └── custom_components/
-    └── home_sweet_home_agent/   # Assist conversation adapter
+    ├── home_sweet_home_agent/   # Assist conversation adapter
+    └── connectlife/             # ConnectLife appliances (vendored v1.3.0)
 ```
 
 Runtime state, databases, media, and credentials belong in the Home Assistant data directory and
@@ -147,6 +154,20 @@ Configuration and operating rules:
 
 See [`docs/README.md`](docs/README.md) for token creation, agent `agent-auth` Secret handling,
 rotation of the previously shared token, pipeline selection, and rollout steps.
+
+## ConnectLife integration
+
+`config/custom_components/connectlife/` vendors ConnectLife v1.3.0 from
+[`oyvindwe/connectlife-ha`](https://github.com/oyvindwe/connectlife-ha), including the appliance
+mapping data. The seed installs it on pod start, and Home Assistant loads it at startup.
+
+After the image is deployed, add it under **Settings → Devices & services → Add integration →
+ConnectLife** and sign in with the ConnectLife account. Credentials live in `.storage` on the PVC and
+are included in state bundles.
+
+Updates replace the vendored files with the newer release and rebuild the image. Do not update it
+from the Marketplace: the seed restores the tracked version on the next pod start, so the Marketplace
+copy would be overwritten.
 
 ## Quality checks
 

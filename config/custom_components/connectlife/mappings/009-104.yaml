@@ -1,0 +1,94 @@
+# ConnectLife reports no energy for this model (always 0), and the app shows none (#631, #642).
+statistics:
+  source: air_duct_energy
+  daily_energy_kwh: false
+buttons:
+# t_dimmer is write-only on this model (not reported in statusList), so it is
+# exposed as two buttons rather than a switch. Confirmed: 1 = LED on, 0 = LED off.
+- key: light_on
+  icon: mdi:lightbulb-on
+  write:
+    t_dimmer: 1
+- key: light_off
+  icon: mdi:lightbulb-off
+  write:
+    t_dimmer: 0
+climate:
+  presets:
+    - t_eco: 1
+      t_fan_mute: 0
+      t_power: 1
+      t_sleep: 0
+      t_super: 0
+      preset: eco
+    - t_eco: 0
+      t_fan_mute: 1
+      t_power: 1
+      preset: mute
+    - t_eco: 1
+      t_fan_mute: 1
+      t_power: 1
+      t_sleep: 0
+      t_super: 0
+      preset: eco_mute
+    - t_eco: 0
+      t_fan_mute: 0
+      t_power: 1
+      t_sleep: 0
+      t_super: 1
+      preset: super
+    - t_eco: 0
+      t_fan_mute: 0
+      t_power: 1
+      t_sleep: 1
+      t_super: 0
+      preset: sleep_1
+    - t_eco: 0
+      t_fan_mute: 0
+      t_power: 1
+      t_sleep: 2
+      t_super: 0
+      preset: sleep_2
+    - t_eco: 0
+      t_fan_mute: 0
+      t_power: 1
+      t_sleep: 3
+      t_super: 0
+      preset: sleep_3
+    - t_eco: 0
+      t_fan_mute: 0
+      t_power: 1
+      t_sleep: 4
+      t_super: 0
+      preset: sleep_4
+    - t_eco: 1
+      t_fan_mute: 0
+      t_power: 1
+      t_sleep: 1
+      t_super: 0
+      preset: eco_sleep_1
+    - t_eco: 1
+      t_fan_mute: 0
+      t_power: 1
+      t_sleep: 2
+      t_super: 0
+      preset: eco_sleep_2
+    - t_eco: 1
+      t_fan_mute: 0
+      t_power: 1
+      t_sleep: 3
+      t_super: 0
+      preset: eco_sleep_3
+    - t_eco: 1
+      t_fan_mute: 0
+      t_power: 1
+      t_sleep: 4
+      t_super: 0
+      preset: eco_sleep_4
+properties:
+  - property: f_electricity
+    sensor:
+      device_class: power
+      state_class: measurement
+      unit: kW
+      multiplier: 0.1

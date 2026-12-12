@@ -1,0 +1,8 @@
+# Dehumidifier
+properties:
+  - property: t_fan_speed
+    select:
+      options:
+        0: low
+        1: high
+        2: auto

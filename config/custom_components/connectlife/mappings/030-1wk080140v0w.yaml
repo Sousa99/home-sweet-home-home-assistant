@@ -1,0 +1,28 @@
+properties:
+  - property: Selected_program_ID
+    select:
+      options:
+        1: auto
+        2: allergy_care
+        3: refresh
+        4: sportswear
+        5: towels
+        7: time
+        8: cotton
+        9: baby_care
+        10: synthetic
+        11: wool
+        13: quick_30
+        17: shirts
+        18: bedding
+        19: down
+        28: eco
+  - property: dry_time
+    select:
+      options:
+        1: wardrobe
+        2: pre-ironing
+        3: extra_dry
+        5: 5_min
+        10: 10_min
+        15: 15_min

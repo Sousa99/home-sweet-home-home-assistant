@@ -1,0 +1,9 @@
+# HISENSE American Side by Side Refrigerator RS 818 N 4 TIE 1
+properties:
+  - property: freeze_temperature
+    number:
+      min_value: -24
+      max_value: -14
+  - property: refrigerator_temperature
+    number:
+      min_value: 2

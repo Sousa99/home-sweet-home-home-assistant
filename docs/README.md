@@ -98,6 +98,23 @@ Enabling Tailscale HTTPS publishes the server and tailnet names in Certificate T
 Review those names before enabling certificates. Tailscale is an intentional cloud dependency for
 coordination and remote access; Zigbee control remains local.
 
+## Third-party integrations
+
+Custom integrations can come from two places:
+
+- **Tracked in this repository** under `config/custom_components/<domain>/`. The cluster seed installs
+  them on pod start, so they are versioned with the image and reproducible after a PVC rebuild. Update
+  them by replacing the files here and rebuilding; the seed overwrites any Marketplace copy.
+- **Settings → Marketplace** (the built-in replacement for HACS). Installs are written to `/config`
+  on the PVC. They survive pod restarts but are not tracked here and are lost if the PVC is rebuilt.
+
+Prefer the Marketplace for quick, non-critical additions. Vendor an integration when its exact version
+matters or losing it would be disruptive. Vendoring is optional; it is not required for each
+Marketplace component.
+
+ConnectLife is vendored at `config/custom_components/connectlife/` (v1.3.0) and is configured under
+**Settings → Devices & services → Add integration → ConnectLife**.
+
 ## Home Sweet Home Agent conversation adapter
 
 Assist text and voice requests use the tracked custom integration at
