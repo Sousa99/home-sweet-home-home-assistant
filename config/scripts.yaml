@@ -18,7 +18,6 @@ clean_hall:
             gentleMode: 0
             noAutoPasses: true
             twoPass: true
-
 clean_living_room:
   alias: Clean Living Room
   icon: mdi:robot-vacuum
@@ -39,7 +38,6 @@ clean_living_room:
             gentleMode: 0
             noAutoPasses: true
             twoPass: true
-
 clean_hallway:
   alias: Clean Hallway
   icon: mdi:robot-vacuum
@@ -60,7 +58,6 @@ clean_hallway:
             gentleMode: 0
             noAutoPasses: true
             twoPass: true
-
 clean_guest_bathroom:
   alias: Clean Guest Bathroom
   icon: mdi:robot-vacuum
@@ -81,7 +78,6 @@ clean_guest_bathroom:
             gentleMode: 0
             noAutoPasses: true
             twoPass: true
-
 clean_office_rodrigo:
   alias: Clean Office Rodrigo
   icon: mdi:robot-vacuum
@@ -102,7 +98,6 @@ clean_office_rodrigo:
             gentleMode: 0
             noAutoPasses: true
             twoPass: true
-
 clean_office_isabel:
   alias: Clean Office Isabel
   icon: mdi:robot-vacuum
@@ -123,7 +118,6 @@ clean_office_isabel:
             gentleMode: 0
             noAutoPasses: true
             twoPass: true
-
 clean_primary_bathroom:
   alias: Clean Primary Bathroom
   icon: mdi:robot-vacuum
@@ -144,7 +138,6 @@ clean_primary_bathroom:
             gentleMode: 0
             noAutoPasses: true
             twoPass: true
-
 clean_bedroom:
   alias: Clean Bedroom
   icon: mdi:robot-vacuum
@@ -165,7 +158,6 @@ clean_bedroom:
             gentleMode: 0
             noAutoPasses: true
             twoPass: true
-
 clean_common_areas:
   alias: Clean Common Areas
   icon: mdi:robot-vacuum
@@ -198,7 +190,6 @@ clean_common_areas:
             gentleMode: 0
             noAutoPasses: true
             twoPass: true
-
 clean_bathrooms:
   alias: Clean Bathrooms
   icon: mdi:robot-vacuum
@@ -225,7 +216,6 @@ clean_bathrooms:
             gentleMode: 0
             noAutoPasses: true
             twoPass: true
-
 clean_offices:
   alias: Clean Offices
   icon: mdi:robot-vacuum
@@ -252,7 +242,6 @@ clean_offices:
             gentleMode: 0
             noAutoPasses: true
             twoPass: true
-
 clean_all_rooms:
   alias: Clean All Rooms
   icon: mdi:robot-vacuum
@@ -315,7 +304,6 @@ clean_all_rooms:
             gentleMode: 0
             noAutoPasses: true
             twoPass: true
-
 locate_oscar:
   alias: Locate Oscar
   icon: mdi:map-marker
@@ -325,7 +313,7 @@ locate_oscar:
     target:
       entity_id: vacuum.main_area_oscar
     data: {}
-
+  description: ''
 return_oscar:
   sequence:
   - action: vacuum.stop
