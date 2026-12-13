@@ -333,3 +333,140 @@ return_oscar:
     data: {}
   alias: Return Oscar
   description: ''
+nightly_report:
+  alias: Nightly Report
+  icon: mdi:clipboard-text-clock-outline
+  description: >-
+    Builds a home status report for windows and doors, lights, and climate.
+    Returns {"report": "<text>"} to the caller; use publish_report to send it.
+  mode: single
+  sequence:
+  - variables:
+      result:
+        report: |-
+          {% set openings = states.binary_sensor
+               | selectattr('attributes.device_class', 'in', ['window', 'door', 'opening', 'garage_door'])
+               | list %}
+          {% set light_ids = (states.light | map(attribute='entity_id') | list) + ['switch.main_area_entrance_light'] %}
+          {% set ns = namespace(open=[], bad_open=[], lights=[], bad_light=[], climates=[], bad_climate=[]) %}
+          {% for e in openings %}
+            {% set area = area_name(e.entity_id) %}
+            {% set base = area or e.name or e.entity_id %}
+            {% set label = base ~ (' door' if 'door' in e.entity_id else ' window') %}
+            {% if e.state == 'on' %}{% set ns.open = ns.open + [label] %}
+            {% elif e.state not in ['off'] %}{% set ns.bad_open = ns.bad_open + [label] %}{% endif %}
+          {% endfor %}
+          {% for eid in light_ids %}
+            {% set area = area_name(eid) %}
+            {% set name = state_attr(eid, 'friendly_name') or eid %}
+            {% set label = ((area ~ ' ' ~ name) if area and (area | lower) not in (name | lower) else name) %}
+            {% if is_state(eid, 'on') %}{% set ns.lights = ns.lights + [label] %}
+            {% elif is_state(eid, 'unavailable') or is_state(eid, 'unknown') %}{% set ns.bad_light = ns.bad_light + [label] %}{% endif %}
+          {% endfor %}
+          {% for c in states.climate %}
+            {% set area = area_name(c.entity_id) %}
+            {% set name = c.name or c.entity_id %}
+            {% set label = ((area ~ ' ' ~ name) if area and (area | lower) not in (name | lower) else name) %}
+            {% if c.state not in ['off', 'unavailable', 'unknown'] %}
+              {% set detail = c.state %}
+              {% if state_attr(c.entity_id, 'temperature') is not none %}{% set detail = detail ~ ', target ' ~ state_attr(c.entity_id, 'temperature') ~ '°C' %}{% endif %}
+              {% if state_attr(c.entity_id, 'current_temperature') is not none %}{% set detail = detail ~ ', current ' ~ state_attr(c.entity_id, 'current_temperature') ~ '°C' %}{% endif %}
+              {% set ns.climates = ns.climates + [label ~ ' (' ~ detail ~ ')'] %}
+            {% elif c.state in ['unavailable', 'unknown'] %}
+              {% set ns.bad_climate = ns.bad_climate + [label] %}
+            {% endif %}
+          {% endfor %}
+          Home status for {{ now().strftime('%a %d %b %Y, %H:%M') }}.
+          Windows and doors: {% if openings %}{% if ns.open %}{{ ns.open | count }} open - {{ ns.open | join(', ') }}{% else %}all closed{% endif %}{% if ns.bad_open %}; {{ ns.bad_open | count }} unavailable - {{ ns.bad_open | join(', ') }}{% endif %}.{% else %}none configured.{% endif %}
+          Lights: {% if ns.lights %}{{ ns.lights | count }} on - {{ ns.lights | join(', ') }}{% else %}all off{% endif %}{% if ns.bad_light %}; {{ ns.bad_light | count }} unavailable - {{ ns.bad_light | join(', ') }}{% endif %}.
+          Climate: {% if ns.climates %}{{ ns.climates | count }} on - {{ ns.climates | join('; ') }}{% else %}all off{% endif %}{% if ns.bad_climate %}; {{ ns.bad_climate | count }} unavailable - {{ ns.bad_climate | join(', ') }}{% endif %}{% if not states.climate %}; none configured{% endif %}.
+          {% if not ns.open and not ns.lights and not ns.bad_open and not ns.bad_light %}No windows, doors, or lights need attention.{% endif %}
+  - stop: Nightly report generated
+    response_variable: result
+publish_report:
+  alias: Publish Report
+  icon: mdi:send
+  description: >-
+    Publishes report text as a persistent notification and a mobile notification.
+  mode: queued
+  max: 10
+  fields:
+    message:
+      name: Message
+      description: Report text to publish.
+      required: true
+      example: All windows and doors are closed.
+      selector:
+        text:
+          multiline: true
+    title:
+      name: Title
+      description: Notification title.
+      required: false
+      default: Nightly report 🏠
+      example: Nightly report 🏠
+      selector:
+        text:
+    tag:
+      name: Tag
+      description: Notification tag/group; reports with the same tag replace each other.
+      required: false
+      default: report-generation
+      example: report-generation
+      selector:
+        text:
+  sequence:
+  - variables:
+      report_message: "{{ message | default('') }}"
+      report_title: "{{ title | default('Nightly report 🏠') }}"
+      report_tag: "{{ tag | default('report-generation') }}"
+      notify_services:
+        - notify.mobile_app_rodrigo_s_phone
+        - notify.mobile_app_hsh
+  - condition: template
+    value_template: "{{ report_message | trim | length > 0 }}"
+  - action: persistent_notification.create
+    data:
+      title: "{{ report_title }}"
+      message: "{{ report_message }}"
+      notification_id: "{{ report_tag }}"
+  - repeat:
+      for_each: "{{ notify_services }}"
+      sequence:
+      - action: "{{ repeat.item }}"
+        continue_on_error: true
+        data:
+          title: "{{ report_title }}"
+          message: "{{ report_message }}"
+          data:
+            tag: "{{ report_tag }}"
+            group: "{{ report_tag }}"
+publish_nightly_report:
+  alias: Publish Nightly Report
+  icon: mdi:send-clock
+  description: >-
+    Generates the nightly report and publishes it with publish_report.
+  mode: single
+  fields:
+    title:
+      name: Title
+      description: Notification title.
+      required: false
+      default: Nightly report 🏠
+      selector:
+        text:
+    tag:
+      name: Tag
+      description: Notification tag/group; reports with the same tag replace each other.
+      required: false
+      default: report-generation
+      selector:
+        text:
+  sequence:
+  - action: script.nightly_report
+    response_variable: nightly
+  - action: script.publish_report
+    data:
+      message: "{{ nightly.report }}"
+      title: "{{ title | default('Nightly report 🏠') }}"
+      tag: "{{ tag | default('report-generation') }}"
