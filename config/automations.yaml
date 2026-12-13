@@ -8,11 +8,23 @@
     from:
     to:
     - 'on'
+  - trigger: state
+    entity_id:
+    - sensor.main_area_movement_sensor_illumination
+    from:
+    to:
+    - Dark
   conditions:
   - condition: state
     entity_id: sensor.main_area_movement_sensor_illumination
     state:
     - Dark
+  - condition: state
+    entity_id: binary_sensor.movement_sensor_occupancy
+    state:
+    - 'on'
+  - condition: template
+    value_template: "{% set light = states.switch.main_area_entrance_light %}{{ light.context.user_id is none or (now() - light.last_changed).total_seconds() > 300 }}"
   actions:
   - action: switch.turn_on
     metadata: {}
