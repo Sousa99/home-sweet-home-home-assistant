@@ -15,6 +15,11 @@
     to:
     - Dark
   conditions:
+  - condition: sun
+    after: sunset
+    after_offset: "-01:00:00"
+    before: sunrise
+    before_offset: "01:00:00"
   - condition: state
     entity_id: sensor.main_area_movement_sensor_illumination
     state:
