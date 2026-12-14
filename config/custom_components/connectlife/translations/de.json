@@ -60,7 +60,7 @@
         "description": "Bitte gib deine ConnectLife-Anmeldedaten erneut ein."
       },
       "reauth_oauth": {
-        "description": "Deine ConnectLife-Anmeldung ist abgelaufen. Melde dich erneut auf der ConnectLife-Website an. Dort kannst du auch aktualisierten Nutzungsbedingungen zustimmen.",
+        "description": "Deine ConnectLife-Anmeldung ist abgelaufen. Melde dich erneut auf der ConnectLife-Website an. Dort kannst du auch aktualisierten Nutzungsbedingungen zustimmen. Wenn die Anmeldung auf der Website nicht funktioniert, schlie\u00dfe dies und w\u00e4hle beim ConnectLife-Eintrag stattdessen **\u22ee \u2192 Neu konfigurieren \u2192 Benutzername und Passwort eingeben**.",
         "title": "Erneut anmelden"
       },
       "reconfigure": {
@@ -1436,9 +1436,6 @@
       "selected_program_anticrease_status": {
         "name": "Programmoption Knitterschutz"
       },
-      "selected_program_auto_door_open_function": {
-        "name": "Automatische T\u00fcr\u00f6ffnung"
-      },
       "selected_program_disinfection": {
         "name": "Programmoption Desinfektion"
       },
@@ -2622,6 +2619,7 @@
           "duvet": "Bettdecke",
           "eco": "Eco",
           "eco_40_60": "Eco 40-60",
+          "full_load": "Volle Beladung",
           "full_load_49": "Volle Beladung 49'",
           "full_load_59": "Volle Beladung 59'",
           "hand_wash": "Handw\u00e4sche",
@@ -9018,6 +9016,9 @@
       },
       "selected_program_anticrease_status": {
         "name": "Programmoption Knitterschutz"
+      },
+      "selected_program_auto_door_open_function": {
+        "name": "Automatische T\u00fcr\u00f6ffnung"
       },
       "selected_program_entry_steam_status": {
         "name": "Programmoption Dampf"

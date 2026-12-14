@@ -110,7 +110,7 @@ config/
 ├── scenes.yaml          # Named device states
 └── custom_components/
     ├── home_sweet_home_agent/   # Assist conversation adapter
-    └── connectlife/             # ConnectLife appliances (vendored v1.3.0)
+    └── connectlife/             # ConnectLife appliances (vendored v1.4.0)
 ```
 
 Runtime state, databases, media, and credentials belong in the Home Assistant data directory and
@@ -157,7 +157,7 @@ rotation of the previously shared token, pipeline selection, and rollout steps.
 
 ## ConnectLife integration
 
-`config/custom_components/connectlife/` vendors ConnectLife v1.3.0 from
+`config/custom_components/connectlife/` vendors ConnectLife v1.4.0 from
 [`oyvindwe/connectlife-ha`](https://github.com/oyvindwe/connectlife-ha), including the appliance
 mapping data. The seed installs it on pod start, and Home Assistant loads it at startup.
 

@@ -60,7 +60,7 @@
         "description": "Vuelve a introducir tus credenciales de ConnectLife."
       },
       "reauth_oauth": {
-        "description": "Tu sesi\u00f3n de ConnectLife ha caducado. Vuelve a iniciar sesi\u00f3n en el sitio web de ConnectLife, donde tambi\u00e9n puedes aceptar los T\u00e9rminos y Condiciones actualizados.",
+        "description": "Tu sesi\u00f3n de ConnectLife ha caducado. Vuelve a iniciar sesi\u00f3n en el sitio web de ConnectLife, donde tambi\u00e9n puedes aceptar los T\u00e9rminos y Condiciones actualizados. Si el inicio de sesi\u00f3n en el sitio web no funciona, cierra esto y usa **\u22ee \u2192 Reconfigurar \u2192 Introducir usuario y contrase\u00f1a** en la entrada de ConnectLife.",
         "title": "Volver a iniciar sesi\u00f3n"
       },
       "reconfigure": {
@@ -1436,9 +1436,6 @@
       "selected_program_anticrease_status": {
         "name": "Antiarrgas "
       },
-      "selected_program_auto_door_open_function": {
-        "name": "Apertura autom\u00e1tica de puerta del programa seleccionado"
-      },
       "selected_program_disinfection": {
         "name": "Desinfecci\u00f3n"
       },
@@ -2622,6 +2619,7 @@
           "duvet": "Edred\u00f3n",
           "eco": "Eco",
           "eco_40_60": "Eco 40-60",
+          "full_load": "Carga completa",
           "full_load_49": "Carga completa 49",
           "full_load_59": "Carga completa 59",
           "hand_wash": "Lavado a mano",
@@ -8971,6 +8969,9 @@
       },
       "selected_program_anticrease_status": {
         "name": "Antiarrgas "
+      },
+      "selected_program_auto_door_open_function": {
+        "name": "Apertura autom\u00e1tica de la puerta"
       },
       "selected_program_entry_steam_status": {
         "name": "Vapor inicial"

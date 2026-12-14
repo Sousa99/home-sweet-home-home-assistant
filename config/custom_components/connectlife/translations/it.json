@@ -60,7 +60,7 @@
         "description": "Reinserisci le tue credenziali ConnectLife."
       },
       "reauth_oauth": {
-        "description": "Il tuo accesso a ConnectLife \u00e8 scaduto. Accedi di nuovo sul sito web di ConnectLife, dove puoi anche accettare i Termini e Condizioni aggiornati.",
+        "description": "Il tuo accesso a ConnectLife \u00e8 scaduto. Accedi di nuovo sul sito web di ConnectLife, dove puoi anche accettare i Termini e Condizioni aggiornati. Se l'accesso sul sito web non funziona, chiudi questa finestra e usa **\u22ee \u2192 Riconfigura \u2192 Inserisci nome utente e password** sulla voce ConnectLife.",
         "title": "Accedi di nuovo"
       },
       "reconfigure": {
@@ -1436,9 +1436,6 @@
       "selected_program_anticrease_status": {
         "name": "Antipiega"
       },
-      "selected_program_auto_door_open_function": {
-        "name": "Apertura automatica porta programma selezionato"
-      },
       "selected_program_disinfection": {
         "name": "Disinfezione"
       },
@@ -2622,6 +2619,7 @@
           "duvet": "Piumino",
           "eco": "Eco",
           "eco_40_60": "Eco 40-60",
+          "full_load": "Carico completo",
           "full_load_49": "Carico completo 49",
           "full_load_59": "Carico completo 59",
           "hand_wash": "Lavaggio a mano",
@@ -8971,6 +8969,9 @@
       },
       "selected_program_anticrease_status": {
         "name": "Antipiega"
+      },
+      "selected_program_auto_door_open_function": {
+        "name": "Apertura automatica porta"
       },
       "selected_program_entry_steam_status": {
         "name": "Vapore iniziale"

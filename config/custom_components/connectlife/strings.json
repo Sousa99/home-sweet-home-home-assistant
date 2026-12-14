@@ -60,7 +60,7 @@
         "description": "Please re-enter your ConnectLife credentials."
       },
       "reauth_oauth": {
-        "description": "Your ConnectLife sign-in has expired. Sign in again on the ConnectLife website, where you can also accept updated Terms & Conditions.",
+        "description": "Your ConnectLife sign-in has expired. Sign in again on the ConnectLife website, where you can also accept updated Terms & Conditions. If website sign-in doesn't work, close this and use **\u22ee \u2192 Reconfigure \u2192 Enter username and password** on the ConnectLife entry instead.",
         "title": "Sign in again"
       },
       "reconfigure": {
@@ -1436,9 +1436,6 @@
       "selected_program_anticrease_status": {
         "name": "Anti-crease"
       },
-      "selected_program_auto_door_open_function": {
-        "name": "Selected program auto door open"
-      },
       "selected_program_disinfection": {
         "name": "Disinfection"
       },
@@ -2625,6 +2622,7 @@
           "duvet": "Duvet",
           "eco": "Eco",
           "eco_40_60": "Eco 40-60",
+          "full_load": "Full load",
           "full_load_49": "Full load 49",
           "full_load_59": "Full load 59",
           "hand_wash": "Hand wash",
@@ -9021,6 +9019,9 @@
       },
       "selected_program_anticrease_status": {
         "name": "Anti-crease"
+      },
+      "selected_program_auto_door_open_function": {
+        "name": "Auto door open"
       },
       "selected_program_entry_steam_status": {
         "name": "Entry steam"

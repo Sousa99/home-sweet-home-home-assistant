@@ -60,7 +60,7 @@
         "description": "Znova zadajte svoje prihlasovacie \u00fadaje do ConnectLife."
       },
       "reauth_oauth": {
-        "description": "Platnos\u0165 v\u00e1\u0161ho prihl\u00e1senia do ConnectLife uplynula. Prihl\u00e1ste sa znova na webe ConnectLife, kde m\u00f4\u017eete prija\u0165 aj aktualizovan\u00e9 obchodn\u00e9 podmienky.",
+        "description": "Platnos\u0165 v\u00e1\u0161ho prihl\u00e1senia do ConnectLife uplynula. Prihl\u00e1ste sa znova na webe ConnectLife, kde m\u00f4\u017eete prija\u0165 aj aktualizovan\u00e9 obchodn\u00e9 podmienky. Ak prihl\u00e1senie na webe nefunguje, zatvorte toto okno a pri polo\u017eke ConnectLife pou\u017eite **\u22ee \u2192 Rekonfigur\u00e1cia \u2192 Zada\u0165 pou\u017e\u00edvate\u013esk\u00e9 meno a heslo**.",
         "title": "Znova sa prihl\u00e1si\u0165"
       },
       "reconfigure": {
@@ -1436,9 +1436,6 @@
       "selected_program_anticrease_status": {
         "name": "Proti pokr\u010deniu"
       },
-      "selected_program_auto_door_open_function": {
-        "name": "Funkcia automatick\u00e9ho otvorenia dvierok zvolen\u00e9ho programu"
-      },
       "selected_program_disinfection": {
         "name": "Dezinfekcia"
       },
@@ -2622,6 +2619,7 @@
           "duvet": "Prikr\u00fdvka",
           "eco": "Eko",
           "eco_40_60": "Eko 40-60",
+          "full_load": "Pln\u00e1 n\u00e1pl\u0148",
           "full_load_49": "Pln\u00e1 n\u00e1pl\u0148 49",
           "full_load_59": "Pln\u00e1 n\u00e1pl\u0148 59",
           "hand_wash": "Ru\u010dn\u00e9 pranie",
@@ -8971,6 +8969,9 @@
       },
       "selected_program_anticrease_status": {
         "name": "Proti pokr\u010deniu"
+      },
+      "selected_program_auto_door_open_function": {
+        "name": "Automatick\u00e9 otv\u00e1ranie dvierok"
       },
       "selected_program_entry_steam_status": {
         "name": "Vstup p\u00e1ry"

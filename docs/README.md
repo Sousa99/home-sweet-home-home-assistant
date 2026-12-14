@@ -112,7 +112,7 @@ Prefer the Marketplace for quick, non-critical additions. Vendor an integration 
 matters or losing it would be disruptive. Vendoring is optional; it is not required for each
 Marketplace component.
 
-ConnectLife is vendored at `config/custom_components/connectlife/` (v1.3.0) and is configured under
+ConnectLife is vendored at `config/custom_components/connectlife/` (v1.4.0) and is configured under
 **Settings → Devices & services → Add integration → ConnectLife**.
 
 ## Home Sweet Home Agent conversation adapter

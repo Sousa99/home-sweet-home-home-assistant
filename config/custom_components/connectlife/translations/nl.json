@@ -60,7 +60,7 @@
         "description": "Voer je ConnectLife inloggegevens opnieuw in."
       },
       "reauth_oauth": {
-        "description": "Je ConnectLife-sessie is verlopen. Log opnieuw in op de ConnectLife-website, waar je ook de bijgewerkte algemene voorwaarden kunt accepteren.",
+        "description": "Je ConnectLife-sessie is verlopen. Log opnieuw in op de ConnectLife-website, waar je ook de bijgewerkte algemene voorwaarden kunt accepteren. Als inloggen op de website niet werkt, sluit dit dan en gebruik **\u22ee \u2192 Herconfigureer \u2192 Gebruikersnaam en wachtwoord invoeren** bij de ConnectLife-vermelding.",
         "title": "Opnieuw inloggen"
       },
       "reconfigure": {
@@ -1436,9 +1436,6 @@
       "selected_program_anticrease_status": {
         "name": "Anti-kreuk"
       },
-      "selected_program_auto_door_open_function": {
-        "name": "Geselecteerd programma automatische deuropening"
-      },
       "selected_program_disinfection": {
         "name": "Desinfectie"
       },
@@ -2622,6 +2619,7 @@
           "duvet": "Dekbed",
           "eco": "Eco",
           "eco_40_60": "Eco 40-60",
+          "full_load": "Volle lading",
           "full_load_49": "Volle lading 49'",
           "full_load_59": "Volle lading 59'",
           "hand_wash": "Handwas",
@@ -8971,6 +8969,9 @@
       },
       "selected_program_anticrease_status": {
         "name": "Anti-kreuk"
+      },
+      "selected_program_auto_door_open_function": {
+        "name": "Automatische deuropening"
       },
       "selected_program_entry_steam_status": {
         "name": "Stoomtoevoer"

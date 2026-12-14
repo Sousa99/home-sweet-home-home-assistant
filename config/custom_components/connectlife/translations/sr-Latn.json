@@ -60,7 +60,7 @@
         "description": "Ponovo unesite svoje ConnectLife akreditive."
       },
       "reauth_oauth": {
-        "description": "Va\u0161a ConnectLife prijava je istekla. Ponovo se prijavite na ConnectLife veb-sajtu, gde mo\u017eete i da prihvatite a\u017eurirane Uslove kori\u0161\u0107enja.",
+        "description": "Va\u0161a ConnectLife prijava je istekla. Ponovo se prijavite na ConnectLife veb-sajtu, gde mo\u017eete i da prihvatite a\u017eurirane Uslove kori\u0161\u0107enja. Ako prijava na veb-sajtu ne radi, zatvorite ovo i umesto toga za ConnectLife unos koristite **\u22ee \u2192 Ponovo konfiguri\u0161i \u2192 Unesite korisni\u010dko ime i lozinku**.",
         "title": "Ponovna prijava"
       },
       "reconfigure": {
@@ -1436,9 +1436,6 @@
       "selected_program_anticrease_status": {
         "name": "Protiv gu\u017evanja"
       },
-      "selected_program_auto_door_open_function": {
-        "name": "Izabrani program \u2013 automatsko otvaranje vrata"
-      },
       "selected_program_disinfection": {
         "name": "Dezinfekcija"
       },
@@ -2625,6 +2622,7 @@
           "duvet": "Jorgan",
           "eco": "Eko",
           "eco_40_60": "Eko 40-60",
+          "full_load": "Puni kapacitet",
           "full_load_49": "Puni kapacitet 49",
           "full_load_59": "Puni kapacitet 59",
           "hand_wash": "Ru\u010dno pranje",
@@ -8974,6 +8972,9 @@
       },
       "selected_program_anticrease_status": {
         "name": "Protiv gu\u017evanja"
+      },
+      "selected_program_auto_door_open_function": {
+        "name": "Automatsko otvaranje vrata"
       },
       "selected_program_entry_steam_status": {
         "name": "Ulazna para"

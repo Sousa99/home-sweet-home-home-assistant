@@ -60,7 +60,7 @@
         "description": "Veuillez saisir \u00e0 nouveau vos identifiants ConnectLife."
       },
       "reauth_oauth": {
-        "description": "Votre connexion \u00e0 ConnectLife a expir\u00e9. Reconnectez-vous sur le site ConnectLife, o\u00f9 vous pouvez aussi accepter les Conditions g\u00e9n\u00e9rales mises \u00e0 jour.",
+        "description": "Votre connexion \u00e0 ConnectLife a expir\u00e9. Reconnectez-vous sur le site ConnectLife, o\u00f9 vous pouvez aussi accepter les Conditions g\u00e9n\u00e9rales mises \u00e0 jour. Si la connexion sur le site ne fonctionne pas, fermez ceci et utilisez plut\u00f4t **\u22ee \u2192 Reconfigurer \u2192 Saisir l'identifiant et le mot de passe** sur l'entr\u00e9e ConnectLife.",
         "title": "Se reconnecter"
       },
       "reconfigure": {
@@ -1436,9 +1436,6 @@
       "selected_program_anticrease_status": {
         "name": "Anti froissage"
       },
-      "selected_program_auto_door_open_function": {
-        "name": "Ouverture automatique de la porte du programme s\u00e9lectionn\u00e9"
-      },
       "selected_program_disinfection": {
         "name": "D\u00e9sinfection"
       },
@@ -2622,6 +2619,7 @@
           "duvet": "Couette",
           "eco": "\u00c9co",
           "eco_40_60": "Eco 40-60",
+          "full_load": "Charge compl\u00e8te",
           "full_load_49": "Charge compl\u00e8te 49",
           "full_load_59": "Charge compl\u00e8te 59",
           "hand_wash": "Lavage \u00e0 la main",
@@ -8971,6 +8969,9 @@
       },
       "selected_program_anticrease_status": {
         "name": "Anti froissage"
+      },
+      "selected_program_auto_door_open_function": {
+        "name": "Ouverture automatique de la porte"
       },
       "selected_program_entry_steam_status": {
         "name": "Vapeur initiale"
