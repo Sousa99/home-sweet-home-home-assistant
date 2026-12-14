@@ -9,3 +9,47 @@ homeassistant:
 automation: !include automations.yaml
 script: !include scripts.yaml
 scene: !include scenes.yaml
+
+input_boolean:
+  main_area_window_ack:
+    name: Main Area window acknowledged
+    icon: mdi:window-open-variant
+  bedroom_window_ack:
+    name: Bedroom window acknowledged
+    icon: mdi:window-open-variant
+  office_isabel_window_ack:
+    name: Office Isabel window acknowledged
+    icon: mdi:window-open-variant
+  office_rodrigo_window_ack:
+    name: Office Rodrigo window acknowledged
+    icon: mdi:window-open-variant
+
+input_number:
+  window_open_reminder_count:
+    name: Window open reminder count
+    min: 0
+    max: 3
+    step: 1
+    mode: box
+    initial: 0
+
+input_text:
+  window_open_notified:
+    name: Window open notified targets
+    max: 255
+
+input_datetime:
+  window_open_rain_last_alert:
+    name: Window open rain last alert
+    has_date: true
+    has_time: true
+
+timer:
+  window_open_reminder:
+    name: Window open reminder
+    duration: "00:30:00"
+    restore: true
+  window_open_grace:
+    name: Window open grace
+    duration: "00:10:00"
+    restore: true

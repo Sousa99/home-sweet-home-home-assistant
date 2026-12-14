@@ -470,3 +470,113 @@ publish_nightly_report:
       message: "{{ nightly.report }}"
       title: "{{ title | default('Nightly report 🏠') }}"
       tag: "{{ tag | default('report-generation') }}"
+window_open_alert:
+  alias: Window Open Alert
+  icon: mdi:window-open-variant
+  description: Sends an actionable notification for the listed window entities.
+  mode: queued
+  max: 10
+  fields:
+    targets:
+      name: Targets
+      description: Comma-separated window entity IDs to include.
+      required: true
+      selector:
+        text:
+    title:
+      name: Title
+      required: false
+      default: Windows still open
+      selector:
+        text:
+    reason:
+      name: Reason
+      required: false
+      default: reminder
+      selector:
+        select:
+          options:
+            - label: Reminder
+              value: reminder
+            - label: Rain
+              value: rain
+  sequence:
+  - variables:
+      ids_csv: "{{ targets | default('') }}"
+      title_text: "{{ title | default('Windows still open') }}"
+      message: >-
+        {% set ids = ids_csv.split(',') %}
+        {% set ns = namespace(names=[]) %}
+        {% for eid in ids if eid %}
+          {% set base = area_name(eid) or state_attr(eid, 'friendly_name') or eid %}
+          {% set ns.names = ns.names + [base if 'window' in (base | lower) else base ~ ' window'] %}
+        {% endfor %}
+        {% set names = ns.names %}
+        {% if (reason | default('reminder')) == 'rain' %}
+        Rain is expected soon and these windows are still open: {{ names | join(', ') }}. Close them?
+        {% else %}
+        {{ names | join(', ') }} {{ 'have' if names | count > 1 else 'has' }} been open for over an hour. Was this intentional?
+        {% endif %}
+  - action: input_text.set_value
+    target:
+      entity_id: input_text.window_open_notified
+    data:
+      value: "{{ ids_csv }}"
+  - action: persistent_notification.create
+    data:
+      title: "{{ title_text }}"
+      message: "{{ message }}"
+      notification_id: window_open_reminder
+  - repeat:
+      for_each:
+        - notify.mobile_app_rodrigo_s_phone
+        - notify.mobile_app_hsh
+      sequence:
+      - action: "{{ repeat.item }}"
+        continue_on_error: true
+        data:
+          title: "{{ title_text }}"
+          message: "{{ message }}"
+          data:
+            tag: window_open_reminder
+            group: window_open_reminder
+            actions:
+              - action: window_open_ack
+                title: Leave open
+              - action: window_open_closing
+                title: Closing now
+window_open_reset:
+  alias: Window Open Reset
+  icon: mdi:window-open-variant
+  description: Clears window open alerts, timers, and counters.
+  mode: single
+  sequence:
+  - action: timer.cancel
+    target:
+      entity_id:
+        - timer.window_open_reminder
+        - timer.window_open_grace
+  - action: input_number.set_value
+    target:
+      entity_id: input_number.window_open_reminder_count
+    data:
+      value: 0
+  - action: input_text.set_value
+    target:
+      entity_id: input_text.window_open_notified
+    data:
+      value: ""
+  - action: persistent_notification.dismiss
+    data:
+      notification_id: window_open_reminder
+  - repeat:
+      for_each:
+        - notify.mobile_app_rodrigo_s_phone
+        - notify.mobile_app_hsh
+      sequence:
+      - action: "{{ repeat.item }}"
+        continue_on_error: true
+        data:
+          message: clear_notification
+          data:
+            tag: window_open_reminder
