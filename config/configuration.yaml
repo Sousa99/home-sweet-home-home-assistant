@@ -5,10 +5,29 @@ homeassistant:
   unit_system: metric
   time_zone: Europe/Lisbon
   country: PT
+  media_dirs:
+    local: /config/media
+
+ffmpeg:
+  ffmpeg_bin: /config/scripts/ffmpeg-tcp.py
+
+notify:
+  - platform: group
+    name: notifiable_phones
+    services:
+      - action: mobile_app_rodrigo_s_phone
+      - action: mobile_app_hsh
 
 automation: !include automations.yaml
 script: !include scripts.yaml
 scene: !include scenes.yaml
+
+template:
+  - sensor:
+      - name: HA Base URL
+        unique_id: ha_base_url
+        icon: mdi:link-variant
+        state: !secret ha_base_url
 
 input_boolean:
   main_area_window_ack:
@@ -53,3 +72,16 @@ timer:
     name: Window open grace
     duration: "00:10:00"
     restore: true
+
+shell_command:
+  snapshot_movement_camera: >-
+    python3 /config/scripts/camera-snapshot.py /config/www/camera/movement-latest.jpg
+  camera_goto_motion_preset: >-
+    python3 /config/scripts/camera-preset.py goto motion
+  camera_save_motion_preset: >-
+    python3 /config/scripts/camera-preset.py save motion
+  camera_recording_exists: >-
+    /usr/bin/test -s {{ recording_path }}
+  prune_camera_recordings: >-
+    mkdir -p /config/media/camera &&
+    find /config/media/camera -type f -name 'movement-*.mp4' -mtime +7 -delete

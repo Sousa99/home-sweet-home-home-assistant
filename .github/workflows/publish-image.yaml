@@ -10,6 +10,9 @@ on:
       - 'scripts/restore-state.sh'
       - 'scripts/fix-zha-serial.py'
       - 'scripts/fix-http-proxy.py'
+      - 'scripts/ffmpeg-tcp.py'
+      - 'scripts/camera-snapshot.py'
+      - 'scripts/camera-preset.py'
       - '.github/workflows/publish-image.yaml'
   workflow_dispatch:
 

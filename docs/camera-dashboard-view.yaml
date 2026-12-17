@@ -1,0 +1,108 @@
+# Paste this view under `views:` in the Security dashboard's raw configuration
+# editor (UI-managed, storage-mode dashboard). It is reference config only; Home
+# Assistant does not load this file from the image.
+title: Camera
+path: camera
+icon: mdi:cctv
+type: sections
+max_columns: 2
+sections:
+  - type: grid
+    cards:
+      - type: heading
+        heading: Main Area Camera
+        heading_style: title
+        icon: mdi:cctv
+      - type: picture-entity
+        entity: camera.main_area_small_brother_camera_live_view
+        name: Live view
+        camera_view: live
+        show_state: false
+        grid_options:
+          columns: full
+      - type: tile
+        entity: switch.main_area_small_brother_camera
+        name: Camera power (privacy)
+        icon: mdi:cctv-off
+        grid_options:
+          columns: full
+      - type: markdown
+        content: >-
+          Live view requires **Camera power (privacy)** to be on.
+      - type: entities
+        title: Pan/tilt button step size
+        entities:
+          - entity: number.main_area_small_brother_camera_pan_degrees
+            name: Pan step (degrees)
+          - entity: number.main_area_small_brother_camera_tilt_degrees
+            name: Tilt step (degrees)
+      - type: button
+        entity: switch.main_area_small_brother_camera
+        name: Go to motion preset
+        icon: mdi:image-filter-center-focus-strong
+        show_state: false
+        tap_action:
+          action: perform-action
+          perform_action: shell_command.camera_goto_motion_preset
+      - type: entities
+        title: Detection
+        entities:
+          - entity: switch.main_area_small_brother_camera_motion_detection
+          - entity: switch.main_area_small_brother_camera_person_detection
+          - entity: switch.main_area_small_brother_camera_baby_cry_detection
+          - entity: switch.main_area_small_brother_camera_tamper_detection
+          - entity: switch.main_area_small_brother_camera_led
+  - type: grid
+    cards:
+      - type: heading
+        heading: Pan and tilt
+        heading_style: title
+        icon: mdi:gamepad
+      - type: grid
+        columns: 2
+        square: true
+        cards:
+          - type: button
+            entity: button.main_area_small_brother_camera_tilt_up
+            name: Tilt up
+            icon: mdi:arrow-up-bold
+            show_state: false
+            tap_action:
+              action: perform-action
+              perform_action: button.press
+              target:
+                entity_id: button.main_area_small_brother_camera_tilt_up
+          - type: button
+            entity: button.main_area_small_brother_camera_tilt_down
+            name: Tilt down
+            icon: mdi:arrow-down-bold
+            show_state: false
+            tap_action:
+              action: perform-action
+              perform_action: button.press
+              target:
+                entity_id: button.main_area_small_brother_camera_tilt_down
+          - type: button
+            entity: button.main_area_small_brother_camera_pan_left
+            name: Pan left
+            icon: mdi:arrow-left-bold
+            show_state: false
+            tap_action:
+              action: perform-action
+              perform_action: button.press
+              target:
+                entity_id: button.main_area_small_brother_camera_pan_left
+          - type: button
+            entity: button.main_area_small_brother_camera_pan_right
+            name: Pan right
+            icon: mdi:arrow-right-bold
+            show_state: false
+            tap_action:
+              action: perform-action
+              perform_action: button.press
+              target:
+                entity_id: button.main_area_small_brother_camera_pan_right
+      - type: markdown
+        content: >-
+          **Recordings:** Media → My media → camera. Clips are 30 seconds and kept
+          for 7 days.

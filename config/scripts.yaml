@@ -420,9 +420,6 @@ publish_report:
       report_message: "{{ message | default('') }}"
       report_title: "{{ title | default('Nightly report 🏠') }}"
       report_tag: "{{ tag | default('report-generation') }}"
-      notify_services:
-        - notify.mobile_app_rodrigo_s_phone
-        - notify.mobile_app_hsh
   - condition: template
     value_template: "{{ report_message | trim | length > 0 }}"
   - action: persistent_notification.create
@@ -430,17 +427,13 @@ publish_report:
       title: "{{ report_title }}"
       message: "{{ report_message }}"
       notification_id: "{{ report_tag }}"
-  - repeat:
-      for_each: "{{ notify_services }}"
-      sequence:
-      - action: "{{ repeat.item }}"
-        continue_on_error: true
-        data:
-          title: "{{ report_title }}"
-          message: "{{ report_message }}"
-          data:
-            tag: "{{ report_tag }}"
-            group: "{{ report_tag }}"
+  - action: notify.notifiable_phones
+    data:
+      title: "{{ report_title }}"
+      message: "{{ report_message }}"
+      data:
+        tag: "{{ report_tag }}"
+        group: "{{ report_tag }}"
 publish_nightly_report:
   alias: Publish Nightly Report
   icon: mdi:send-clock
@@ -527,24 +520,18 @@ window_open_alert:
       title: "{{ title_text }}"
       message: "{{ message }}"
       notification_id: window_open_reminder
-  - repeat:
-      for_each:
-        - notify.mobile_app_rodrigo_s_phone
-        - notify.mobile_app_hsh
-      sequence:
-      - action: "{{ repeat.item }}"
-        continue_on_error: true
-        data:
-          title: "{{ title_text }}"
-          message: "{{ message }}"
-          data:
-            tag: window_open_reminder
-            group: window_open_reminder
-            actions:
-              - action: window_open_ack
-                title: Leave open
-              - action: window_open_closing
-                title: Closing now
+  - action: notify.notifiable_phones
+    data:
+      title: "{{ title_text }}"
+      message: "{{ message }}"
+      data:
+        tag: window_open_reminder
+        group: window_open_reminder
+        actions:
+          - action: window_open_ack
+            title: Leave open
+          - action: window_open_closing
+            title: Closing now
 window_open_reset:
   alias: Window Open Reset
   icon: mdi:window-open-variant
@@ -569,14 +556,8 @@ window_open_reset:
   - action: persistent_notification.dismiss
     data:
       notification_id: window_open_reminder
-  - repeat:
-      for_each:
-        - notify.mobile_app_rodrigo_s_phone
-        - notify.mobile_app_hsh
-      sequence:
-      - action: "{{ repeat.item }}"
-        continue_on_error: true
-        data:
-          message: clear_notification
-          data:
-            tag: window_open_reminder
+  - action: notify.notifiable_phones
+    data:
+      message: clear_notification
+      data:
+        tag: window_open_reminder

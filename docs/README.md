@@ -32,6 +32,23 @@ than one USB serial device is connected.
 In the ZHA setup flow, use the bridge URL as the serial device path. Select the Silicon Labs EZSP
 radio type, 460800 baud, and hardware flow control if those fields are shown.
 
+## Phone notifications
+
+The household phone notify services are grouped as `notify.notifiable_phones` in
+`configuration.yaml`:
+
+- `notify.mobile_app_rodrigo_s_phone` — Rodrigo's Phone
+- `notify.mobile_app_hsh` — HSH device, renamed **Isabel's Phone** in Home Assistant (the notify
+  service slug keeps the original `hsh` name)
+
+Automations and scripts call `notify.notifiable_phones` for all phone notifications, preserving
+per-device `data` such as tags, groups, images, and actionable buttons. To add another phone, append
+its mobile app notify action to the `services` list in `configuration.yaml`.
+
+Home Assistant labels can target `notify.*` entities via `notify.send_message`, but that action only
+accepts a title and message; it cannot carry the image/tag/action data used by these notifications.
+Use the notify group for rich mobile alerts.
+
 ## Connected Zigbee devices
 
 ### Living Room climate sensor
@@ -56,6 +73,129 @@ radio type, 460800 baud, and hardware flow control if those fields are shown.
 The Security dashboard is managed through Home Assistant's UI and is not represented as committed
 YAML in this repository. Keep its entity dependencies documented here and include the dashboard in
 Home Assistant backups.
+
+## Main area camera
+
+- Device: TP-Link Tapo `C225` (`Small Brother (Camera)`)
+- Integration: built-in `tplink`
+- Live view camera: `camera.main_area_small_brother_camera_live_view`
+- Privacy/power switch: `switch.main_area_small_brother_camera` (the camera is off by default)
+- Pan/tilt buttons: `button.main_area_small_brother_camera_pan_left`,
+  `button.main_area_small_brother_camera_pan_right`,
+  `button.main_area_small_brother_camera_tilt_up`,
+  `button.main_area_small_brother_camera_tilt_down`
+- Pan/tilt button step size: `number.main_area_small_brother_camera_pan_degrees` (default 30),
+  `number.main_area_small_brother_camera_tilt_degrees` (default 10). These are not absolute
+  positions; they control how far each directional button press moves the camera.
+- Detection switches: `switch.main_area_small_brother_camera_motion_detection`,
+  `switch.main_area_small_brother_camera_person_detection`,
+  `switch.main_area_small_brother_camera_baby_cry_detection`,
+  `switch.main_area_small_brother_camera_tamper_detection`
+- Other switch: `switch.main_area_small_brother_camera_led`
+
+### Snapshot TCP workaround
+
+The TP-Link integration asks `ha-ffmpeg` for still images, and FFmpeg defaults to RTSP over UDP. The
+C225 only returns reliably over TCP, so camera stills timed out with repeated `Timeout reading
+image` warnings. `scripts/ffmpeg-tcp.py` wraps `/usr/bin/ffmpeg`, inserting `-rtsp_transport tcp`
+before RTSP inputs; `configuration.yaml` sets `ffmpeg: ffmpeg_bin` to the wrapper. The image seeds
+it to `/config/scripts/ffmpeg-tcp.py` and the seed overwrites it on each pod start; it fixes the
+camera entity/UI still path.
+Live streams and `camera.record` already prefer TCP through Home Assistant's stream component.
+
+The TP-Link entity also caches its still image for five minutes, which is too stale for a motion
+alert. `scripts/camera-snapshot.py` (seeded to `/config/scripts/camera-snapshot.py`) bypasses that
+cache: `shell_command.snapshot_movement_camera` runs it to capture a fresh JPEG over TCP directly
+from the RTSP URL stored in `secrets.yaml` and
+write `/config/www/camera/movement-latest.jpg`. It deletes the previous file before capturing and
+exits non-zero on failure so a failed capture cannot surface an older movement image.
+
+### Motion automation
+
+`movement-detection` still triggers only when `binary_sensor.movement_sensor_occupancy` turns on
+and nobody is in `zone.home`. It sends three separate alert stages to both phones and as persistent
+notifications, each with its own tag/ID so the later stages do not replace the immediate alert
+(`movement_detection_alert`, `movement_detection_snapshot`, `movement_detection_recording`):
+
+1. Sends an immediate mobile notification to both phones and a persistent notification.
+2. If the camera is off, turns on `switch.main_area_small_brother_camera`, waits for it to come up,
+   and waits one second before requesting the preset move (the preset helper retries while the
+   camera wakes).
+3. Moves the camera to the saved firmware PTZ preset `motion` with
+   `shell_command.camera_goto_motion_preset`, then waits two seconds for the motor to settle. This
+   replaces any position left by previous manual panning. If the preset is missing or the move
+   fails, the automation continues with the camera's current view.
+4. Runs `shell_command.snapshot_movement_camera` to save a fresh still to
+   `/config/www/camera/movement-latest.jpg`, then updates the persistent notification with the image
+   and sends a follow-up mobile notification with the image. If the snapshot fails, the persistent
+   and mobile notifications report the failure instead of showing a stale image.
+5. Records a 30-second clip to `/config/media/camera/movement-<timestamp>.mp4`.
+6. Checks with `shell_command.camera_recording_exists` that the clip exists and is non-empty, then
+   sends a final mobile and persistent notification confirming the recording persisted (or reporting
+   that it could not be confirmed).
+7. Turns the camera off again if it was off before the automation started. If it was already on,
+   it is left on.
+
+If the camera does not come up within 15 seconds, the automation sends a failure notification and
+skips the snapshot and recording. Camera notification failures use `continue_on_error` so a push or
+recording failure does not leave the privacy switch on.
+
+`secrets.yaml` on the PVC contains the private values used by the camera automation and notifications:
+
+```yaml
+ha_base_url: https://home-assistant.<tailnet>.ts.net
+camera_rtsp_url: rtsp://<camera-user>:<camera-password>@<camera-ip>:554/stream1
+```
+
+Create `/config/secrets.yaml` on the PVC (mode `0600`); never commit it. Include it in the state
+bundle. The real tailnet hostname and camera credentials are never stored in this repository.
+`ha_base_url` is exposed to templates through the `sensor.ha_base_url` template sensor in
+`configuration.yaml`; do not use `!secret` directly in `automations.yaml`, because the Home
+Assistant automation editor does not support secrets and returns a 500 when loading the file.
+
+### PTZ motion preset
+
+The camera has no absolute pan/tilt position entities in Home Assistant, so the automation uses a
+firmware preset named `motion`. `scripts/camera-preset.py` (seeded to
+`/config/scripts/camera-preset.py`) manages it through `kasa` using the TP-Link integration's stored
+config entry; it stores no extra credentials in tracked YAML.
+
+To save the current camera view as the motion target:
+
+1. Turn on the camera and pan/tilt it by hand (or from the Camera dashboard) to the desired view.
+2. Open **Developer Tools → Actions**, choose `shell_command.camera_save_motion_preset`, and run it
+   while the camera is on.
+3. Optionally test `shell_command.camera_goto_motion_preset`: move the camera elsewhere, run it, and
+   confirm the camera returns to the saved view.
+
+The preset lives on the camera firmware, not in Git. Saving it again overwrites the `motion` preset;
+if the camera is factory-reset, recreate it.
+
+### Recordings and retention
+
+- Camera media lives on the PVC at `/config/media/camera`; `media_dirs` maps it to Media Browser
+  (`My media` → `camera`).
+- `camera-recording-cleanup` runs daily at `03:30` and deletes `movement-*.mp4` files older than
+  7 days via `shell_command.prune_camera_recordings`.
+- The image excludes `config/media`; Dockerfile creates the empty `/config-seed/media/camera` and
+  `/config-seed/www/camera` directories so the seed initializes them on a fresh PVC.
+- State bundles include `media/` by default, so recordings enlarge them; use `--no-media` when a
+  smaller bundle is acceptable.
+- `movement-latest.jpg` is overwritten on each alert and is not separately retained.
+
+### Camera dashboard view
+
+The Security dashboard remains UI-managed storage-mode (`.storage/lovelace.dashboard_security`) and
+is covered by Home Assistant backups and state bundles, not Git. To add the live/pan view:
+
+1. Open the **Security** dashboard in the Home Assistant UI.
+2. Open the three-dot menu and choose **Edit dashboard** → **Raw configuration editor**.
+3. Add the view from `docs/camera-dashboard-view.yaml` under `views:` (before or after the existing
+   view), keeping the existing views intact.
+4. Save and open the **Camera** tab. The camera power switch must be on for the live view to load.
+
+`scripts/pull-config.sh` does not pull storage-mode dashboards; keep the dashboard in backups and
+state bundles.
 
 ## Development remote access
 
