@@ -180,7 +180,7 @@ turn_everything_off:
   alias: Turn Everything Off
   icon: mdi:power
   description: >-
-    Turns off all ACs, lights, Christmas lights, and the camera privacy switch.
+    Turns off all ACs, lights, and the camera privacy switch.
   mode: single
   sequence:
   - action: climate.turn_off
@@ -202,7 +202,6 @@ turn_everything_off:
     continue_on_error: true
     target:
       entity_id:
-      - switch.smart_plug
       - switch.main_area_small_brother_camera
 nightly_report:
   alias: Nightly Report

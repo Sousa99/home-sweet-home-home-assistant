@@ -168,8 +168,8 @@ region parameters. Change `pmap_id` or `user_pmapv_id` in one place when the Roo
 ### Whole-home off and nightly reports
 
 `script.turn_everything_off` turns off the four ACs, the entrance/corner lights, the printer chamber
-light, the Christmas lights plug, and the camera privacy switch. Each step has `continue_on_error` so
-one unavailable device does not stop the rest.
+light, and the camera privacy switch. Each step has `continue_on_error` so one unavailable device
+does not stop the rest.
 
 `script.nightly_report` returns `report` and `emoji`. The emoji is `⚠️` when a window, door, light, or
 climate entity is unavailable, `🪟` when a window or door is open, `💡` when lights or climate are on,
