@@ -1,0 +1,1568 @@
+{
+  "device_automation": {
+    "trigger_type": {
+      "event_print_canceled": "Drukowanie anulowane",
+      "event_print_failed": "Niepowodzenie drukowania",
+      "event_print_finished": "Drukowanie zakończone",
+      "event_print_started": "Rozpoczęto drukowanie",
+      "event_print_error": "Błąd drukowania",
+      "event_print_error_cleared": "Błąd drukowania usunięty",
+      "event_printer_error": "Błąd HMS",
+      "event_printer_error_cleared": "Błąd HMS usunięty",
+      "event_printer_missing_sdcard": "Brakująca karta SD",
+      "event_timelapse_downloaded": "Pobrano timelapse",
+      "event_print_layer_changed": "Warstwa wydruku została zmieniona",
+      "event_active_tray_changed": "Zmieniono aktywną tacę",
+      "event_print_paused": "Drukowanie wstrzymane"
+    }
+  },
+  "config": {
+    "abort": {
+      "already_configured": "To urządzenie jest już dodane",
+      "no_printers": "Nie znaleziono nieskonfigurowanych drukarek na koncie.",
+      "cloudflare": "Cloudflare zablokował próbę połączenia.",
+      "curl_unavailable": "Biblioteka curl_cffi jest niedostępna.",
+      "no_working_credentials": "Dla tego konta nie są dostępne żadne działające dane uwierzytelniające drukarki Bambu Cloud.",
+      "reconfigure_not_supported": "W ten sposób można ponownie skonfigurować tylko wpisy konta MakerWorld.",
+      "reconfigure_successful": "Zaktualizowano dane uwierzytelniające MakerWorld.",
+      "device_not_found": "Ta drukarka nie znajduje się na koncie Bambu Cloud. Spróbuj ponownie i zaloguj się na konto, z którym powiązana jest drukarka.",
+      "device_list_failed": "Nie udało się pobrać listy drukarek z Bambu Cloud. Sprawdź dziennik Home Assistant i spróbuj ponownie.",
+      "already_configured_updated": "Ta drukarka jest już skonfigurowana. Zaktualizowano jego adres i kod dostępu."
+    },
+    "error": {
+      "cannot_connect": "Nie udało się połączyć. Sprawdź dane logowania.",
+      "invalid_auth": "Nieprawidłowe uwierzytelnienie.",
+      "unknown": "Nieoczekiwany błąd.",
+      "code_needed": "Wymagany jest kod weryfikacyjny.",
+      "verifyCode": "Wymagany jest kod weryfikacyjny. Sprawdź e-mail lub telefon.",
+      "code_expired": "Kod weryfikacyjny wygasł. Poproś o nowy kod. Sprawdź e-mail lub telefon.",
+      "code_incorrect": "Niepoprawny kod weryfikacyjny. Wprowadź ponownie.",
+      "tfaCode": "Wymagany jest kod 2FA. Wprowadź go teraz.",
+      "cannot_connect_local_timeout": "Nie udało się połączyć. Upłynął limit czasu połączenia.",
+      "cannot_connect_local_access_denied": "Nie udało się połączyć. Odmowa dostępu - sprawdź kod dostępu.",
+      "cannot_connect_local_incorrect_serial": "Nie udało się połączyć. Połączenie zostało zamknięte przez drukarkę - sprawdź numer seryjny.",
+      "cannot_connect_local_incorrect_address": "Nie udało się połączyć. Połączenie odrzucone – sprawdź adres IP.",
+      "cannot_connect_local_address_unreachable": "Nie udało się połączyć. Adres nieosiągalny - sprawdź połączenie sieciowe.",
+      "cannot_connect_cloud_timeout": "Upłynął limit czasu próby połączenia z chmurą Bambu Lab.",
+      "cannot_connect_cloud_access_denied": "Odmowa dostępu przez chmurę Bambu Lab.",
+      "cannot_connect_cloud_connection_refused": "Połączenie odrzucone przez chmurę Bambu Lab.",
+      "cannot_connect_cloud_address_unreachable": "Adres chmury Bambu Lab jest nieosiągalny.",
+      "cannot_connect_cloud_unknown": "Nieznany błąd podczas łączenia z chmurą Bambu Lab.",
+      "cannot_connect_local_unknown": "Nie udało się połączyć. Sprawdź podane ustawienia.",
+      "tfa_csrf_fallback": "Punkt końcowy uwierzytelniania dwuskładnikowego Bambu Lab aktualnie odrzuca żądania. Zamiast tego na Twój adres e-mail lub telefon został wysłany kod weryfikacyjny – wpisz go poniżej.",
+      "incorrect_password": "Bambu Lab odrzucił hasło. Musi to być hasło do konta Bambu Lab, które jest odrębne od hasła do Google, Apple lub Facebooka. Jeśli go nie masz, pozostaw hasło puste, aby zalogować się przy użyciu kodu weryfikacyjnego."
+    },
+    "step": {
+      "user": {
+        "description": "Konfiguracja przez chmurę Bambu Lab jest najprostsza i najszybsza. Konta w mediach społecznościowych bez hasła nie są obsługiwane.\n\rMożesz również użyć danych logowania z innych drukarek. Jeśli zostaną znalezione, będą wyświetlone według adresu e-mail.\n\rMożna też podłączyć się ręcznie, podając dane lokalnego połączenia drukarki. Jest to wymagane w trybie Lan.",
+        "data": {
+          "printer_mode": "Sposób konfiguracji drukarki:"
+        }
+      },
+      "Bambu": {
+        "title": "Połączenie z chmurą Bambu Lab",
+        "description": "Podaj swoje dane logowania do Bambu Lab:",
+        "data": {
+          "region": "Region konta:",
+          "email": "Adres e-mail lub numer telefonu",
+          "password": "Hasło",
+          "newCode": "Poproś o nowy kod",
+          "verifyCode": "Kod weryfikacyjny z e-maila lub telefonu",
+          "tfaCode": "Kod uwierzytelniania dwuskładnikowego"
+        },
+        "data_description": {
+          "password": "Pozostaw puste, aby zalogować się za pomocą kodu weryfikacyjnego wysłanego na Twój adres e-mail lub telefon, na przykład jeśli logujesz się do Bambu Lab za pomocą Google, Apple lub Facebook."
+        }
+      },
+      "Bambu_Choose_Device": {
+        "title": "Wybór drukarki",
+        "data": {
+          "serial": "Wybierz drukarkę do dodania:"
+        }
+      },
+      "Bambu_Lan": {
+        "title": "Konfiguracja połączenia lokalnego",
+        "description": "Możesz połączyć się bezpośrednio z mqtt drukarki zamiast z chmurą Bambu Lab. Zapewnia to odporność na awarie chmury Bambu Lab, ale Bambu Lab ograniczyło kontrolę nad drukarką w trybie hybrydowym, więc niektóre elementy sterujące będą niedostępne.\n\rNiezależnie od tego wyboru, integracja pobierze adres IP drukarki z chmury Bambu Lab i potwierdzi, że może się z nią połączyć, ponieważ jest to wymagane do obsługi aparatu, historii wydruków i obsługi timelapse. Jeśli Twoja drukarka jest niedostępna dla Home Assistant, możesz wyłączyć to sprawdzanie, ale utracisz te funkcje.",
+        "data": {
+          "local_mqtt": "Połącz się bezpośrednio z mqtt drukarki:",
+          "host": "Lokalny adres IP drukarki:",
+          "access_code": "Kod dostępu:",
+          "usage_hours": "Aktualny czas pracy (opcjonalnie):",
+          "print_cache_count": "Bufor modeli do Home Assistant (-1 = bez limitu):",
+          "timelapse_cache_count": "Bufor filmów timelapse do Home Assistant (-1 = bez limitu):",
+          "skip_local_mqtt": "Pomiń test połączenia lokalnego mqtt (niezalecane):",
+          "print_cache_max_mb": "Maksymalny całkowity rozmiar modeli w pamięci podręcznej w MB (0 dla braku limitu rozmiaru):"
+        },
+        "sections": {
+          "advanced": {
+            "name": "Opcje zaawansowane",
+            "description": "Te opcje są potrzebne tylko przy niestandardowej konfiguracji.",
+            "data": {
+              "disable_ssl_verify": "Wyłącz weryfikację SSL",
+              "enable_firmware_update": "Włącz aktualizację oprogramowania",
+              "register_cards": "Dodaj karty Bambu Lab do zasobów pulpitu nawigacyjnego (pozostają, dopóki dowolna drukarka ma tę opcję):"
+            }
+          }
+        }
+      },
+      "Lan": {
+        "title": "Połączenie w trybie Lan",
+        "description": "Podaj lokalny adres IP drukarki, numer seryjny i kod dostępu. Kod dostępu znajdziesz na ekranie drukarki, w ustawieniach sieci (WLAN). Numer seryjny (SN) znajduje się w ustawieniach urządzenia.",
+        "data": {
+          "serial": "Numer seryjny:",
+          "host": "Lokalny adres IP drukarki:",
+          "access_code": "Kod dostępu:",
+          "usage_hours": "Aktualny czas pracy (opcjonalnie):",
+          "print_cache_count": "Bufor modeli do Home Assistant (-1 = bez limitu):",
+          "timelapse_cache_count": "Bufor filmów timelapse do Home Assistant (-1 = bez limitu):",
+          "print_cache_max_mb": "Maksymalny całkowity rozmiar modeli w pamięci podręcznej w MB (0 dla braku limitu rozmiaru):"
+        },
+        "sections": {
+          "advanced": {
+            "name": "Opcje zaawansowane",
+            "description": "Te opcje są potrzebne tylko przy niestandardowej konfiguracji.",
+            "data": {
+              "disable_ssl_verify": "Wyłącz weryfikację SSL",
+              "enable_firmware_update": "Włącz aktualizację oprogramowania",
+              "register_cards": "Dodaj karty Bambu Lab do zasobów pulpitu nawigacyjnego (pozostają, dopóki dowolna drukarka ma tę opcję):"
+            }
+          }
+        }
+      },
+      "makerworld": {
+        "title": "Konto MakerWorld",
+        "description": "Użyj działających danych uwierzytelniających Bambu Cloud z istniejącego wpisu drukarki. Nie jest wymagane żadne dodatkowe logowanie.",
+        "data": {
+          "username": "Konto Bambu:"
+        }
+      },
+      "filament_inventory": {
+        "title": "Inwentarz włókien",
+        "description": "Użyj działających danych uwierzytelniających Bambu Cloud z istniejącego wpisu drukarki. Nie jest wymagane żadne dodatkowe logowanie.",
+        "data": {
+          "username": "Konto Bambu:",
+          "credential_source": "Źródło uwierzytelnienia:",
+          "filament_inventory_interval": "Interwał odświeżania zapasów żarnika (w minutach):"
+        }
+      },
+      "account_printer": {
+        "title": "Dodać {name}?",
+        "description": "Drukarka {name} ({model}) znajduje się na koncie Bambu, z którego korzysta już Home Assistant. Dodać go w trybie chmury z tym samym loginem?"
+      }
+    },
+    "flow_title": "{name}"
+  },
+  "options": {
+    "abort": {
+      "cloudflare": "Cloudflare zablokował próbę połączenia.",
+      "curl_unavailable": "Biblioteka curl_cffi jest niedostępna.",
+      "no_working_credentials": "Dla tego konta nie są dostępne żadne działające dane uwierzytelniające drukarki Bambu Cloud.",
+      "no_ams": "W tej drukarce nie zidentyfikowano jeszcze żadnego modułu AMS. Poczekaj, aż drukarka połączy się i zgłosi swoje jednostki AMS, a następnie spróbuj ponownie.",
+      "device_not_found": "Ta drukarka nie znajduje się na koncie Bambu Cloud. Spróbuj ponownie i zaloguj się na konto, z którym powiązana jest drukarka.",
+      "device_list_failed": "Nie udało się pobrać listy drukarek z Bambu Cloud. Jeśli Twój zapisany login wygasł, skonfiguruj ponownie i wybierz chmurę Bambu Lab, aby się zalogować. W przeciwnym razie sprawdź dziennik Home Assistant i spróbuj ponownie."
+    },
+    "error": {
+      "cannot_connect": "Nie udało się połączyć",
+      "invalid_auth": "Nieprawidłowe uwierzytelnienie.",
+      "unknown": "Nieoczekiwany błąd.",
+      "code_needed": "Wymagany jest kod weryfikacyjny.",
+      "verifyCode": "Wymagany jest kod weryfikacyjny. Sprawdź e-mail lub telefon.",
+      "code_expired": "Kod weryfikacyjny wygasł. Poproś o nowy kod. Sprawdź e-mail lub telefon.",
+      "code_incorrect": "Niepoprawny kod weryfikacyjny. Wprowadź ponownie.",
+      "tfaCode": "Wymagany jest kod 2FA. Wprowadź go teraz.",
+      "cannot_connect_local_timeout": "Nie udało się połączyć. Upłynął limit czasu połączenia.",
+      "cannot_connect_local_access_denied": "Nie udało się połączyć. Odmowa dostępu - sprawdź kod dostępu.",
+      "cannot_connect_local_incorrect_serial": "Nie udało się połączyć. Połączenie zostało zamknięte przez drukarkę - sprawdź numer seryjny.",
+      "cannot_connect_local_incorrect_address": "Nie udało się połączyć. Połączenie odrzucone – sprawdź adres IP.",
+      "cannot_connect_local_address_unreachable": "Nie udało się połączyć. Adres nieosiągalny - sprawdź połączenie sieciowe.",
+      "cannot_connect_cloud_timeout": "Upłynął limit czasu próby połączenia z chmurą Bambu Lab.",
+      "cannot_connect_cloud_access_denied": "Odmowa dostępu przez chmurę Bambu Lab.",
+      "cannot_connect_cloud_connection_refused": "Połączenie odrzucone przez chmurę Bambu Lab.",
+      "cannot_connect_cloud_address_unreachable": "Adres chmury Bambu Lab jest nieosiągalny.",
+      "cannot_connect_cloud_unknown": "Nieznany błąd podczas łączenia z chmurą Bambu Lab.",
+      "cannot_connect_local_unknown": "Nie udało się połączyć. Sprawdź podane ustawienia.",
+      "tfa_csrf_fallback": "Punkt końcowy uwierzytelniania dwuskładnikowego Bambu Lab aktualnie odrzuca żądania. Zamiast tego na Twój adres e-mail lub telefon został wysłany kod weryfikacyjny – wpisz go poniżej.",
+      "incorrect_password": "Bambu Lab odrzucił hasło. Musi to być hasło do konta Bambu Lab, które jest odrębne od hasła do Google, Apple lub Facebooka. Jeśli go nie masz, pozostaw hasło puste, aby zalogować się przy użyciu kodu weryfikacyjnego.",
+      "saved_login_failed": "Bambu Cloud nie zaakceptował zapisanego loginu dla tej drukarki. Wybierz chmurę Bambu Lab, aby zalogować się ponownie, lub tryb LAN, aby drukarka pozostawała tylko w połączeniu lokalnym.",
+      "panda_cannot_connect": "Żadne urządzenie tego typu nie odpowiedziało pod tym adresem. Sprawdź adres IP lub nazwę hosta i czy znajduje się w tej samej sieci.",
+      "panda_invalid_host": "Wpisz tylko adres IP lub nazwę hosta, na przykład 192.168.1.50.",
+      "panda_duplicate_host": "Każde urządzenie Panda potrzebuje własnego adresu."
+    },
+    "step": {
+      "init": {
+        "title": "Dostosuj ustawienia połączenia",
+        "description": "Konfiguracja przez chmurę Bambu Lab jest najprostsza i najszybsza. Konta w mediach społecznościowych bez hasła nie są obsługiwane.\n\rMożesz również użyć danych logowania z innych drukarek. Jeśli zostaną znalezione, będą wyświetlone według adresu e-mail.\n\rMożna też podłączyć się ręcznie, podając dane lokalnego połączenia drukarki. Jest to wymagane w trybie Lan.",
+        "data": {
+          "printer_mode": "Tryb konfiguracji drukarki:"
+        }
+      },
+      "Bambu": {
+        "title": "Połączenie z chmurą Bambu Lab",
+        "description": "Podaj swoje dane logowania do Bambu Lab:",
+        "data": {
+          "region": "Region konta:",
+          "email": "Adres e-mail lub numer telefonu",
+          "password": "Hasło",
+          "newCode": "Poproś o nowy kod",
+          "verifyCode": "Kod weryfikacyjny z e-maila lub telefonu",
+          "tfaCode": "Kod uwierzytelniania dwuskładnikowego"
+        },
+        "data_description": {
+          "password": "Pozostaw puste, aby zalogować się za pomocą kodu weryfikacyjnego wysłanego na Twój adres e-mail lub telefon, na przykład jeśli logujesz się do Bambu Lab za pomocą Google, Apple lub Facebook."
+        }
+      },
+      "Bambu_Lan": {
+        "title": "Dostosuj konfigurację drukarki",
+        "description": "Możesz połączyć się bezpośrednio z mqtt drukarki zamiast z chmurą Bambu Lab. Zapewnia to odporność na awarie chmury Bambu Lab, ale Bambu Lab ograniczyło kontrolę nad drukarką w trybie hybrydowym, więc niektóre elementy sterujące będą niedostępne.\n\rNiezależnie od tego wyboru, integracja pobierze adres IP drukarki z chmury Bambu Lab i potwierdzi, że może się z nią połączyć, ponieważ jest to wymagane do obsługi aparatu, historii wydruków i obsługi timelapse. Jeśli Twoja drukarka jest niedostępna dla Home Assistant, możesz wyłączyć to sprawdzanie, ale utracisz te funkcje.",
+        "data": {
+          "serial": "Dostosuj ustawienia dla:",
+          "host": "Lokalny adres IP drukarki:",
+          "access_code": "Kod dostępu:",
+          "local_mqtt": "Połącz się bezpośrednio z mqtt drukarki:",
+          "usage_hours": "Aktualny czas pracy (opcjonalnie):",
+          "print_cache_count": "Liczba modeli do buforowania asystenta domowego (-1 dla nieograniczonego):",
+          "timelapse_cache_count": "Liczba filmów Timelapse do buforowania asystenta domowego (-1 dla nieograniczonego):",
+          "skip_local_mqtt": "Pomiń test połączenia lokalnego mqtt (niezalecane):",
+          "print_cache_max_mb": "Maksymalny całkowity rozmiar modeli w pamięci podręcznej w MB (0 dla braku limitu rozmiaru):"
+        },
+        "sections": {
+          "advanced": {
+            "name": "Opcje zaawansowane",
+            "description": "Te zaawansowane opcje są wczesnymi lub ryzykownymi funkcjami. Zapoznaj się z dokumentacją i korzystaj na własne ryzyko.",
+            "data": {
+              "disable_ssl_verify": "Wyłącz weryfikację SSL",
+              "enable_firmware_update": "Włącz aktualizację oprogramowania",
+              "register_cards": "Dodaj karty Bambu Lab do zasobów pulpitu nawigacyjnego (pozostają, dopóki dowolna drukarka ma tę opcję):"
+            }
+          }
+        }
+      },
+      "Lan": {
+        "title": "Połączenie w trybie Lan",
+        "description": "Podaj lokalny adres IP drukarki i kod dostępu. Kod znajdziesz na ekranie drukarki w ustawieniach sieci (WLAN).",
+        "data": {
+          "host": "Lokalny adres IP drukarki:",
+          "access_code": "Kod dostępu:",
+          "usage_hours": "Aktualny czas pracy (opcjonalnie):",
+          "print_cache_count": "Liczba modeli do buforowania asystenta domowego (-1 dla nieograniczonego):",
+          "timelapse_cache_count": "Liczba filmów Timelapse do buforowania asystenta domowego (-1 dla nieograniczonego):",
+          "print_cache_max_mb": "Maksymalny całkowity rozmiar modeli w pamięci podręcznej w MB (0 dla braku limitu rozmiaru):"
+        },
+        "sections": {
+          "advanced": {
+            "name": "Opcje zaawansowane",
+            "description": "Te zaawansowane opcje są wczesnymi lub ryzykownymi funkcjami. Zapoznaj się z dokumentacją i korzystaj na własne ryzyko.",
+            "data": {
+              "disable_ssl_verify": "Wyłącz weryfikację SSL",
+              "enable_firmware_update": "Włącz aktualizację oprogramowania",
+              "register_cards": "Dodaj karty Bambu Lab do zasobów pulpitu nawigacyjnego (pozostają, dopóki dowolna drukarka ma tę opcję):"
+            }
+          }
+        }
+      },
+      "ams_heater": {
+        "title": "Zewnętrzna nagrzewnica lub suszarka AMS",
+        "description": "Dodatkowe grzejniki i suszarki AMS, takie jak SUNLU AMS Heater i EIBOS Series X (Dyas/Tetras), nie mają połączenia sieciowego, więc Home Assistant steruje nimi, przełączając inteligentną wtyczkę, z której są zasilane.\n\nWybierz tę wtyczkę dla każdego modułu AMS wyposażonego w grzałkę lub pozostaw ją pustą. Każdy połączony AMS otrzymuje tryb suszenia grzejnika, moc grzejnika, próg wilgotności, odcięcie temperatury i elementy ograniczające czas pracy.\n\nUstaw grzejnik lub suszarkę tak, aby rozpoczynała ogrzewanie po włączeniu zasilania, tak aby włączenie wtyczki faktycznie rozpoczęło suszenie."
+      },
+      "makerworld": {
+        "title": "Konto MakerWorld",
+        "description": "Użyj działających danych uwierzytelniających Bambu Cloud z istniejącego wpisu drukarki. Nie jest wymagane żadne dodatkowe logowanie.",
+        "data": {
+          "username": "Konto Bambu:",
+          "credential_source": "Konto Bambu:"
+        }
+      },
+      "filament_inventory": {
+        "title": "Inwentarz włókien",
+        "description": "Użyj działających danych uwierzytelniających Bambu Cloud z istniejącego wpisu drukarki. Nie jest wymagane żadne dodatkowe logowanie.",
+        "data": {
+          "username": "Konto Bambu:",
+          "credential_source": "Źródło uwierzytelnienia:",
+          "filament_inventory_interval": "Interwał odświeżania zapasów żarnika (w minutach):"
+        }
+      },
+      "panda_devices": {
+        "title": "Urządzenia BIQU Panda",
+        "description": "Wprowadź adres IP lub nazwę hosta każdego urządzenia BIQU Panda, aby wyświetlać je i sterować nimi za pomocą tej drukarki. Pozostaw pole puste, aby odłączyć to urządzenie.\n\nTe urządzenia nie mają hasła do połączenia lokalnego, więc używaj go tylko w zaufanej sieci. Panda Sense Pro nie znajduje się na liście, ponieważ raportuje do samego Home Assistant poprzez MQTT.",
+        "data": {
+          "panda_breath_host": "Ogrzewacz komory Panda Breath",
+          "panda_status_host": "Lampka statusu Pandy lub Aury Pandy",
+          "panda_pwr_host": "Przełącznik zasilania Panda PWR"
+        },
+        "data_description": {
+          "panda_breath_host": "Na przykład 192.168.1.50 lub PandaBreath.local",
+          "panda_pwr_host": "Zwykle jest to przełącznik, do którego podłączona jest drukarka. Wyłączenie wyjścia zasilania powoduje wyłączenie drukarki."
+        }
+      },
+      "account_printers": {
+        "title": "Drukarki na Twoim koncie Bambu",
+        "description": "Home Assistant raz dziennie sprawdza Twoje konto Bambu pod kątem drukarek, które nie są jeszcze skonfigurowane, i oferuje każdą z nich w sekcji Odkryte do dodania.\n\nWłącz tę opcję, aby zamiast tego dodawać je automatycznie w trybie chmury po zalogowaniu się na tę drukarkę. To ustawienie dotyczy każdej drukarki na tym koncie Bambu.",
+        "data": {
+          "auto_add_account_printers": "Automatycznie dodawaj nowe drukarki"
+        }
+      }
+    }
+  },
+  "entity": {
+    "binary_sensor": {
+      "door_open": {
+        "name": "Drzwi obudowy"
+      },
+      "timelapse": {
+        "name": "Nagrywanie timelapse"
+      },
+      "hms_errors": {
+        "name": "Błędy HMS"
+      },
+      "print_error": {
+        "name": "Błąd drukowania"
+      },
+      "online": {
+        "name": "Online"
+      },
+      "firmware_update": {
+        "name": "Aktualizacja oprogramowania"
+      },
+      "extruder_filament_state": {
+        "name": "Stan filamentu w ekstruderze"
+      },
+      "developer_lan_mode": {
+        "name": "Tryb programisty LAN"
+      },
+      "mqtt_encryption": {
+        "name": "Szyfrowanie MQTT"
+      },
+      "active_ams": {
+        "name": "Aktywny"
+      },
+      "drying": {
+        "name": "Suszenie"
+      },
+      "hybrid_mode_blocks_control": {
+        "name": "Hybrydowe MQTT blokuje kontrolę"
+      },
+      "left_extruder_filament_state": {
+        "name": "Lewy włókno wytłaczarki"
+      },
+      "right_extruder_filament_state": {
+        "name": "Prawy włókno wytłaczarki"
+      },
+      "top_cover_open": {
+        "name": "Górna pokrywa"
+      },
+      "p1s_upgrade_installed": {
+        "name": "Zainstalowany zestaw aktualizacyjny P1S"
+      }
+    },
+    "button": {
+      "pause": {
+        "name": "Wstrzymaj drukowanie"
+      },
+      "resume": {
+        "name": "Wznów drukowanie"
+      },
+      "stop": {
+        "name": "Zatrzymaj drukowanie"
+      },
+      "refresh": {
+        "name": "Wymuś odświeżenie danych"
+      },
+      "dev": {
+        "name": "Debugowanie"
+      },
+      "buzzer_silence": {
+        "name": "Wycisz brzęczyk"
+      },
+      "buzzer_fire_alarm": {
+        "name": "Alarm przeciwpożarowy (brzęczyk)"
+      },
+      "buzzer_beeping": {
+        "name": "Sygnał dźwiękowy (brzęczyk)"
+      },
+      "hotend_rack_raise": {
+        "name": "Podnieś stojak"
+      },
+      "hotend_rack_lower": {
+        "name": "Dolny stojak"
+      },
+      "retry_load_filament": {
+        "name": "Spróbuj ponownie załadować żarnik"
+      },
+      "done_load_filament": {
+        "name": "Załadowano żarnik"
+      }
+    },
+    "fan": {
+      "chamber_fan": {
+        "name": "Wentylator obudowy"
+      },
+      "part_fan": {
+        "name": "Część fana"
+      },
+      "left_aux_fan": {
+        "name": "Lewy wentylator dodatkowy"
+      },
+      "right_aux_fan": {
+        "name": "Prawy wentylator dodatkowy"
+      },
+      "exhaust_fan": {
+        "name": "Wentylator wyciągowy"
+      },
+      "air_purifier": {
+        "name": "Oczyszczacz powietrza",
+        "state_attributes": {
+          "preset_mode": {
+            "state": {
+              "auto": "Automatyczny",
+              "silent": "Cichy",
+              "standard": "Standard",
+              "max": "Maks"
+            }
+          }
+        }
+      }
+    },
+    "image": {
+      "p1p_camera": {
+        "name": "Kamera"
+      },
+      "cover_image": {
+        "name": "Podgląd modelu"
+      },
+      "pick_image": {
+        "name": "Obraz wyboru"
+      },
+      "print_snapshot": {
+        "name": "Wydrukuj migawkę"
+      }
+    },
+    "light": {
+      "chamber_light": {
+        "name": "Oświetlenie wnętrza"
+      },
+      "camera_light": {
+        "name": "Oświetlenie kamery"
+      },
+      "heatbed_light": {
+        "name": "Oświetlenie stołu"
+      }
+    },
+    "number": {
+      "target_bed_temperature": {
+        "name": "Docelowa temperatura stołu"
+      },
+      "target_nozzle_temperature": {
+        "name": "Docelowa temperatura dyszy"
+      },
+      "target_chamber_temperature": {
+        "name": "Docelowa temperatura komory"
+      },
+      "ams_heater_humidity_on": {
+        "name": "Wilgotność po włączeniu grzejnika"
+      },
+      "ams_heater_humidity_off": {
+        "name": "Wilgotność wyłączająca grzejnik"
+      },
+      "ams_heater_max_temperature": {
+        "name": "Odcięcie temperatury grzejnika"
+      },
+      "ams_heater_max_runtime": {
+        "name": "Maksymalny czas pracy nagrzewnicy"
+      },
+      "print_snapshot_interval": {
+        "name": "Drukuj interwał migawki"
+      },
+      "panda_breath_target_temperature": {
+        "name": "Temperatura docelowa"
+      },
+      "panda_breath_auto_trigger_bed_temperature": {
+        "name": "Wyzwalacz temperatury łóżka w trybie automatycznym"
+      },
+      "panda_breath_drying_temperature": {
+        "name": "Temperatura suszenia"
+      },
+      "panda_breath_drying_time": {
+        "name": "Czas suszenia"
+      }
+    },
+    "select": {
+      "printing_speed": {
+        "name": "Prędkość druku",
+        "state": {
+          "silent": "Cichy",
+          "standard": "Standardowy",
+          "sport": "Sportowy",
+          "ludicrous": "Ekstremalny"
+        }
+      },
+      "airduct_mode": {
+        "name": "Tryb kanałowy",
+        "state": {
+          "cooling": "Chłodzenie",
+          "heating": "Ogrzewanie"
+        }
+      },
+      "liveview_camera": {
+        "name": "Kamera z podglądem na żywo",
+        "state": {
+          "main": "Główny aparat",
+          "birdseye": "Kamera BirdsEye"
+        }
+      },
+      "panda_status_light_effect": {
+        "name": "Efekt świetlny",
+        "state": {
+          "music": "Muzyka",
+          "h2d": "H2D"
+        }
+      },
+      "panda_breath_mode": {
+        "name": "Tryb",
+        "state": {
+          "auto": "Automatyczny",
+          "always_on": "Zawsze włączone",
+          "filament_drying": "Suszenie włókien"
+        }
+      }
+    },
+    "sensor": {
+      "tool_module": {
+        "name": "Moduł narzędziowy",
+        "state": {
+          "none": "Nie zamontowany",
+          "cutter": "Nóż",
+          "laser10": "Laser (10 W)",
+          "laser40": "Laser (40 W)"
+        }
+      },
+      "wifi_signal": {
+        "name": "Sygnał Wi-Fi"
+      },
+      "bed_temp": {
+        "name": "Temperatura stołu"
+      },
+      "target_bed_temp": {
+        "name": "Docelowa temperatura stołu"
+      },
+      "chamber_temp": {
+        "name": "Temperatura wewnątrz obudowy"
+      },
+      "target_nozzle_temp": {
+        "name": "Docelowa temperatura dyszy"
+      },
+      "nozzle_temp": {
+        "name": "Temperatura dyszy"
+      },
+      "chamber_fan_speed": {
+        "name": "Prędkość wentylatora obudowy"
+      },
+      "heatbreak_fan_speed": {
+        "name": "Prędkość wentylatora chłodzenia hotendu"
+      },
+      "speed_profile": {
+        "name": "Profil prędkości",
+        "state": {
+          "silent": "Cichy",
+          "standard": "Standardowy",
+          "sport": "Sportowy",
+          "ludicrous": "Ekstremalny"
+        },
+        "state_attributes": {
+          "modifier": {
+            "name": "Modyfikator"
+          }
+        }
+      },
+      "printer_name": {
+        "name": "Nazwa drukarki"
+      },
+      "stage": {
+        "name": "Aktualny stan",
+        "state": {
+          "offline": "Offline",
+          "printing": "Drukowanie",
+          "auto_bed_leveling": "Automatyczne poziomowanie stołu",
+          "heatbed_preheating": "Podgrzewanie stołu",
+          "sweeping_xy_mech_mode": "Czyszczenie osi XY",
+          "changing_filament": "Zmiana filamentu",
+          "m400_pause": "Pauza M400",
+          "paused_filament_runout": "Pauza - brak filamentu",
+          "heating_hotend": "Podgrzewanie hotendu",
+          "calibrating_extrusion": "Kalibracja ekstruzji",
+          "scanning_bed_surface": "Skanowanie powierzchni stołu",
+          "inspecting_first_layer": "Kontrola pierwszej warstwy",
+          "identifying_build_plate_type": "Identyfikacja typu płyty roboczej",
+          "calibrating_micro_lidar": "Kalibracja LiDAR",
+          "homing_toolhead": "Pozycjonowanie głowicy",
+          "cleaning_nozzle_tip": "Czyszczenie końcówki dyszy",
+          "checking_extruder_temperature": "Sprawdzanie temperatury głowicy",
+          "paused_user": "Pauza przez użytkownika",
+          "paused_front_cover_falling": "Pauza – opadnięcie przedniej pokrywy",
+          "calibrating_extrusion_flow": "Kalibracja przepływu ekstruzji",
+          "paused_nozzle_temperature_malfunction": "Pauza – błąd temperatury dyszy",
+          "paused_heat_bed_temperature_malfunction": "Pauza – błąd temperatury stołu",
+          "filament_unloading": "Wyładowywanie filamentu",
+          "paused_skipped_step": "Pauza – pominięte kroki",
+          "filament_loading": "Ładowanie filamentu",
+          "calibrating_motor_noise": "Kalibracja hałasu silnika",
+          "paused_ams_lost": "Pauza – utrata połączenia z AMS",
+          "paused_low_fan_speed_heat_break": "Pauza – niska prędkość wentylatora chłodzenia",
+          "paused_chamber_temperature_control_error": "Pauza – błąd kontroli temperatury komory",
+          "cooling_chamber": "Chłodzenie wnetrza komory",
+          "paused_user_gcode": "Pauza spowodowana poleceniem G-code",
+          "motor_noise_showoff": "Prezentacja pracy silników",
+          "paused_nozzle_filament_covered_detected": "Pauza – wykryto filament na dyszy",
+          "paused_cutter_error": "Pauza – błąd obcinacza",
+          "paused_first_layer_error": "Pauza – błąd pierwszej warstwy",
+          "paused_nozzle_clog": "Pauza – zatkana dysza",
+          "idle": "Bezczynny",
+          "check_absolute_accuracy_before_calibration": "Sprawdzenie dokładności wymiarowej (przed kalibracją)",
+          "absolute_accuracy_calibration": "Kalibracja dokładności wymiarowej",
+          "check_absolute_accuracy_after_calibration": "Sprawdzenie dokładności wymiarowej (po kalibracji)",
+          "calibrate_nozzle_offset": "Kalibracja przesunięcia dyszy",
+          "bed_level_high_temperature": "Poziomowanie stołu w wysokiej temperaturze",
+          "check_quick_release": "Auto test: mechanizm szybkiego zwalniania",
+          "check_door_and_cover": "Auto test: drzwi i pokrywa",
+          "laser_calibration": "Kalibracja modułu laserowego",
+          "check_plaform": "Auto test: Stół roboczy",
+          "check_birdeye_camera_position": "Auto test: pozycja kamery BirdEye",
+          "calibrate_birdeye_camera": "Kalibracja kamery BirdEye",
+          "bed_level_phase_1": "Auto -Bed Leveling - Faza 1",
+          "bed_level_phase_2": "Auto -Bed Leveling - faza 2",
+          "heating_chamber": "Komora grzewcza",
+          "heated_bedcooling": "Chłodzenie stołu",
+          "print_calibration_lines": "Wydruk kalibracyjny",
+          "check_material": "Automatyczna kontrola: Materiał",
+          "calibrating_live_view_camera": "Kalibracja kamery z podglądem na żywo",
+          "waiting_for_heatbed_temperature": "Oczekiwanie, aż podgrzewany stół osiągnie temperaturę docelową",
+          "check_material_position": "Automatyczna kontrola: pozycja materiału",
+          "calibrating_cutter_model_offset": "Kalibracja przesunięcia modułu tnącego",
+          "measuring_surface": "Powierzchnia pomiarowa",
+          "thermal_preconditioning": "Wstępne kondycjonowanie termiczne w celu optymalizacji pierwszej warstwy",
+          "homing_blade_holder": "Uchwyt ostrza samonaprowadzającego",
+          "calibrating_camera_offset": "Kalibracja przesunięcia kamery",
+          "calibrating_blade_holder_position": "Kalibracja położenia uchwytu ostrza",
+          "hotend_pick_place_test": "Test typu pick and place hotendu",
+          "waiting_chamber_temperature_equalize": "Czekamy aż temperatura w komorze się wyrówna",
+          "preparing_hotend": "Przygotowanie hotendu",
+          "calibrating_detection_nozzle_clumping": "Kalibracja pozycji wykrywania zlepiania się dysz",
+          "purifying_chamber_air": "Oczyszczanie powietrza w komorze",
+          "preparing_ams": "Przygotowanie AMS-u",
+          "measuring_rotary_attachment": "Pomiar mocowania obrotowego",
+          "moving_toolhead_above_purge_chute": "Ruchoma głowica narzędziowa nad rynną oczyszczającą",
+          "cooling_nozzle": "Dysza chłodząca",
+          "moving_toolhead_to_center_of_heatbed": "Przesuwanie głowicy narzędziowej na środek podgrzewanego stołu",
+          "active_arc_fitting": "Aktywne dopasowanie łuku",
+          "hotend_type_detection": "Wykrywanie typu hotendu",
+          "build_plate_alignment_detection": "Wykrywanie wyrównania płyty konstrukcyjnej",
+          "heatbed_surface_foreign_object_detection": "Wykrywanie ciał obcych na powierzchni podgrzewanego stołu",
+          "heatbed_underside_foreign_object_detection": "Wykrywanie ciał obcych pod podgrzewanym spodem stołu",
+          "pre_extrusion_before_printing": "Wstępne wytłaczanie przed drukiem",
+          "heatbed_stabilizing": "Stabilizujący stół grzewczy"
+        }
+      },
+      "print_progress": {
+        "name": "Postęp drukowania"
+      },
+      "print_status": {
+        "name": "Status druku",
+        "state": {
+          "failed": "Niepowodzenie",
+          "finish": "Zakończony",
+          "idle": "Bezczynny",
+          "offline": "Offline",
+          "prepare": "Przygotowanie",
+          "running": "Drukowanie",
+          "pause": "Pauza",
+          "slicing": "Cięcie",
+          "init": "Inicjalizacja"
+        }
+      },
+      "printable_objects": {
+        "name": "Elementy do druku"
+      },
+      "skipped_objects": {
+        "name": "Pominięte elementy"
+      },
+      "mqtt_mode": {
+        "name": "Tryb połączenia MQTT",
+        "state": {
+          "local": "Lokalny",
+          "bambu_cloud": "Chmura Bambu Lab"
+        }
+      },
+      "gcode_file": {
+        "name": "Nazwa pliku G-code"
+      },
+      "gcode_file_downloaded": {
+        "name": "Pobrany plik G-code"
+      },
+      "print_bed_type": {
+        "name": "Typ płyty",
+        "state": {
+          "textured_plate": "Textured plate",
+          "cool_plate": "Cool Plate / PLA Plate",
+          "hot_plate": "Smooth PEI Plate / High Temp Plate",
+          "eng_plate": "Engineering Plate",
+          "supertack_plate": "Cool SuperTack Plate"
+        }
+      },
+      "print_length": {
+        "name": "Długość filamentu"
+      },
+      "print_weight": {
+        "name": "Waga filamentu"
+      },
+      "subtask_name": {
+        "name": "Nazwa zadania"
+      },
+      "print_type": {
+        "name": "Typ druku",
+        "state": {
+          "local": "Lokalny",
+          "cloud": "Chmura",
+          "idle": "Bezczynny",
+          "unknown": "Nieznany"
+        }
+      },
+      "start_time": {
+        "name": "Czas rozpoczęcia"
+      },
+      "remaining_time": {
+        "name": "Pozostały czas"
+      },
+      "end_time": {
+        "name": "Czas zakończenia"
+      },
+      "total_usage_hours": {
+        "name": "Całkowity czas pracy"
+      },
+      "current_layer": {
+        "name": "Aktualna warstwa"
+      },
+      "total_layers": {
+        "name": "Łączna liczba warstw"
+      },
+      "active_tray": {
+        "name": "Aktywny slot",
+        "state": {
+          "none": "Nic"
+        }
+      },
+      "nozzle_diameter": {
+        "name": "Średnica dyszy"
+      },
+      "nozzle_type": {
+        "name": "Typ dyszy",
+        "state": {
+          "hardened_steel": "Stal hartowana",
+          "stainless_steel": "Stal nierdzewna",
+          "tungsten_carbide": "Węglenie wolframowe",
+          "high_flow_hardened_steel": "stalowa stal z dużym przepływem",
+          "high_flow_stainless_steel": "stal nierdzewna z dużym przepływem",
+          "high_flow_tungsten_carbide": "Węglenie wolframowe z dużym przepływem",
+          "unknown": "Nieznany",
+          "tpu_high_flow": "TPU o wysokim przepływie"
+        }
+      },
+      "ip_address": {
+        "name": "Adres IP"
+      },
+      "humidity_index": {
+        "name": "Indeks wilgotności"
+      },
+      "external_spool": {
+        "name": "Zewnętrzna szpula",
+        "state_attributes": {
+          "active": {
+            "name": "Aktywna"
+          },
+          "color": {
+            "name": "Kolor"
+          },
+          "cols": {
+            "name": "Kolory"
+          },
+          "empty": {
+            "name": "Brak"
+          },
+          "k_value": {
+            "name": "Wartość K"
+          },
+          "name": {
+            "name": "Nazwa"
+          },
+          "nozzle_temp_min": {
+            "name": "Minimalna temperatura dyszy"
+          },
+          "nozzle_temp_max": {
+            "name": "Maksymalna temperatura dyszy"
+          },
+          "remain": {
+            "name": "Pozostały filament"
+          },
+          "remain_enabled": {
+            "name": "Szacowanie pozostałego filamentu włączone"
+          },
+          "tag_uid": {
+            "name": "Numer seryjny szpuli"
+          },
+          "type": {
+            "name": "Typ"
+          },
+          "filament_id": {
+            "name": "ID filamentu"
+          },
+          "tray_weight": {
+            "name": "Maksymalna waga filamentu"
+          },
+          "bed_temp": {
+            "name": "Temperatura łóżka"
+          },
+          "ctype": {
+            "name": "Rodzaj koloru"
+          },
+          "dry_temp": {
+            "name": "Temperatura suszenia"
+          },
+          "dry_time": {
+            "name": "Czas suszenia"
+          },
+          "color_name": {
+            "name": "Nazwa koloru"
+          },
+          "in_extruder": {
+            "name": "W wytłaczarce"
+          }
+        }
+      },
+      "tray": {
+        "name": "Slot {tray_number}",
+        "state_attributes": {
+          "slot": {
+            "name": "Szczelina"
+          },
+          "active": {
+            "name": "Aktywna"
+          },
+          "bed_temp": {
+            "name": "Temperatura łóżka"
+          },
+          "color": {
+            "name": "Kolor"
+          },
+          "cols": {
+            "name": "Kolory"
+          },
+          "ctype": {
+            "name": "Rodzaj koloru"
+          },
+          "dry_temp": {
+            "name": "Temperatura suszenia"
+          },
+          "dry_time": {
+            "name": "Czas suszenia"
+          },
+          "empty": {
+            "name": "Pusty"
+          },
+          "k_value": {
+            "name": "Wartość K"
+          },
+          "name": {
+            "name": "Nazwa"
+          },
+          "nozzle_temp_min": {
+            "name": "Minimalna temperatura dyszy"
+          },
+          "nozzle_temp_max": {
+            "name": "Maksymalna temperatura dyszy"
+          },
+          "remain": {
+            "name": "Pozostały filament"
+          },
+          "remain_enabled": {
+            "name": "Szacowanie pozostałego filamentu włączone"
+          },
+          "tag_uid": {
+            "name": "Numer seryjny szpuli"
+          },
+          "tray_uuid": {
+            "name": "Tray UUID"
+          },
+          "type": {
+            "name": "Typ"
+          },
+          "filament_id": {
+            "name": "ID filamentu"
+          },
+          "tray_weight": {
+            "name": "Maksymalna waga filamentu"
+          },
+          "color_name": {
+            "name": "Nazwa koloru"
+          },
+          "in_extruder": {
+            "name": "W wytłaczarce"
+          }
+        }
+      },
+      "remaining_drying_time": {
+        "name": "Pozostały czas suszenia"
+      },
+      "ams_temp": {
+        "name": "Temperatura"
+      },
+      "humidity": {
+        "name": "Wilgotność"
+      },
+      "left_nozzle_temp": {
+        "name": "Temperatura dyszy lewej"
+      },
+      "left_target_nozzle_temp": {
+        "name": "Temperatura docelowa dyszy lewej"
+      },
+      "right_nozzle_temp": {
+        "name": "Temperatura dyszy prawej"
+      },
+      "right_target_nozzle_temp": {
+        "name": "Temperatura docelowa dyszy prawej"
+      },
+      "sdcard_status": {
+        "name": "Status karty SD",
+        "state": {
+          "missing": "Brak karty",
+          "normal": "Obecna, OK",
+          "abnormal": "Nieprawidłowy",
+          "readonly": "Tylko do odczytu",
+          "not_applicable": "Nie dotyczy"
+        }
+      },
+      "left_nozzle_diameter": {
+        "name": "Lewy rozmiar dyszy"
+      },
+      "left_nozzle_type": {
+        "name": "Lewy typ dyszy",
+        "state": {
+          "hardened_steel": "Stalowa stal",
+          "stainless_steel": "Stal nierdzewna",
+          "tungsten_carbide": "Węglenie wolframowe",
+          "high_flow_hardened_steel": "stalowa stal z dużym przepływem",
+          "high_flow_stainless_steel": "stal nierdzewna z dużym przepływem",
+          "high_flow_tungsten_carbide": "Węglenie wolframowe z dużym przepływem"
+        }
+      },
+      "right_nozzle_diameter": {
+        "name": "Właściwy rozmiar dyszy"
+      },
+      "right_nozzle_type": {
+        "name": "Rzeczy typu dyszy",
+        "state": {
+          "hardened_steel": "Stalowa stal",
+          "stainless_steel": "Stal nierdzewna",
+          "tungsten_carbide": "Węglenie wolframowe",
+          "high_flow_hardened_steel": "stalowa stal z dużym przepływem",
+          "high_flow_stainless_steel": "stal nierdzewna z dużym przepływem",
+          "high_flow_tungsten_carbide": "Węglenie wolframowe z dużym przepływem"
+        }
+      },
+      "model_download_percentage": {
+        "name": "Pobieranie modelu"
+      },
+      "serial": {
+        "name": "Numer seryjny"
+      },
+      "target_chamber_temp": {
+        "name": "Docelowa temperatura komory"
+      },
+      "hotend_rack_holder_position": {
+        "name": "Pozycja uchwytu",
+        "state": {
+          "unknown": "Nieznany",
+          "a_top": "Pozycja A",
+          "b_top": "Pozycja B",
+          "centre": "Centrum"
+        }
+      },
+      "hotend_rack_holder_state": {
+        "name": "Stan posiadacza",
+        "state": {
+          "unknown": "Nieznany",
+          "idle": "Bezczynny",
+          "hotend_centre": "Centrowanie hotendu",
+          "toolhead_centre": "Głowica centrująca",
+          "calibrate_hotend_rack": "Stojak kalibracyjny",
+          "cut_material": "Materiał do cięcia",
+          "unlock_hotend": "Odblokowanie hotendu",
+          "lift_hotend_rack": "Podnośnik",
+          "place_hotend": "Umieszczenie hotendu",
+          "pick_hotend": "Wybieranie hotendu",
+          "lock_hotend": "Blokowanie hotendu"
+        }
+      },
+      "hotend_rack_hotend": {
+        "name": "Hotend {hotend_id}",
+        "state": {
+          "mounted": "Zmontowany",
+          "docked": "Zadokowany",
+          "empty": "Pusty"
+        },
+        "state_attributes": {
+          "slot": {
+            "name": "Szczelina"
+          },
+          "nozzle_type": {
+            "name": "Typ dyszy",
+            "state": {
+              "hardened_steel": "Stal hartowana",
+              "stainless_steel": "Stal nierdzewna",
+              "tungsten_carbide": "Węglik wolframu",
+              "high_flow_hardened_steel": "Stal hartowana o wysokiej płynności",
+              "high_flow_stainless_steel": "Stal nierdzewna o wysokim przepływie",
+              "high_flow_tungsten_carbide": "Węglik wolframu o wysokiej płynności",
+              "unknown": "Nieznany"
+            }
+          },
+          "nozzle_diameter": {
+            "name": "Średnica dyszy"
+          },
+          "serial": {
+            "name": "Numer seryjny"
+          },
+          "max_temp": {
+            "name": "Maksymalna temperatura"
+          },
+          "wear": {
+            "name": "Nosić"
+          },
+          "status": {
+            "name": "Status",
+            "state": {
+              "normal": "Normalna",
+              "abnormal": "Nieprawidłowy",
+              "unknown": "Nieznany"
+            }
+          },
+          "color": {
+            "name": "Kolor"
+          },
+          "filament_id": {
+            "name": "Identyfikator włókna"
+          },
+          "filament_name": {
+            "name": "Nazwa włókna"
+          }
+        }
+      },
+      "airduct_mode": {
+        "name": "Tryb kanałowy",
+        "state": {
+          "cooling": "Chłodzenie",
+          "heating": "Ogrzewanie",
+          "laser": "Laser"
+        }
+      },
+      "drying_temperature": {
+        "name": "Temperatura suszenia"
+      },
+      "drying_duration": {
+        "name": "Czas suszenia"
+      },
+      "drying_filament": {
+        "name": "Suszenie włókna"
+      },
+      "hotend_rack_hotend_used_time": {
+        "name": "Hotend {hotend_id} wykorzystał czas"
+      },
+      "makerworld_boosts_received": {
+        "name": "Otrzymane wzmocnienia"
+      },
+      "makerworld_prints_total": {
+        "name": "Druki m.in. wydrukować profile"
+      },
+      "makerworld_downloads_total": {
+        "name": "Pliki do pobrania m.in. wydrukować profile"
+      },
+      "makerworld_points": {
+        "name": "Zwrotnica"
+      },
+      "makerworld_points_earned": {
+        "name": "Zdobyte punkty"
+      },
+      "makerworld_points_spent": {
+        "name": "Wydane punkty"
+      },
+      "makerworld_points_exclusive": {
+        "name": "Ekskluzywne punkty"
+      },
+      "makerworld_boost_tokens": {
+        "name": "Tokeny wzmocnienia"
+      },
+      "makerworld_boosts_used": {
+        "name": "Wykorzystane wzmocnienia"
+      },
+      "makerworld_boosts_expired": {
+        "name": "Boosty wygasły"
+      },
+      "makerworld_downloads": {
+        "name": "Pliki do pobrania"
+      },
+      "makerworld_instance_downloads": {
+        "name": "Drukuj pliki do pobrania profilu"
+      },
+      "makerworld_prints": {
+        "name": "Drukuje"
+      },
+      "makerworld_instance_prints": {
+        "name": "Drukuj wydruki profili"
+      },
+      "makerworld_designs": {
+        "name": "Opublikowane modele"
+      },
+      "makerworld_likes": {
+        "name": "Upodobania"
+      },
+      "makerworld_collections": {
+        "name": "Zbiera"
+      },
+      "makerworld_followers": {
+        "name": "Świta"
+      },
+      "makerworld_following": {
+        "name": "Następny"
+      },
+      "makerworld_level": {
+        "name": "Poziom"
+      },
+      "active_nozzle": {
+        "name": "Aktywna dysza",
+        "state": {
+          "left": "Lewy",
+          "right": "Prawidłowy"
+        }
+      },
+      "ams_status": {
+        "name": "Status",
+        "state": {
+          "idle": "Bezczynny",
+          "changing_filament": "Zmiana włókna",
+          "heating_nozzle": "Dysza grzewcza",
+          "cutting_filament": "Cięcie włókna",
+          "pulling_back_filament": "Odciąganie bieżącego żarnika",
+          "pushing_new_filament": "Wciskanie nowego żarnika",
+          "purging_old_filament": "Czyszczenie starego żarnika",
+          "checking_position": "Sprawdzanie położenia żarnika",
+          "rfid_identifying": "Identyfikacja RFID",
+          "filament_loaded": "Załadowano żarnik",
+          "calibration": "Kalibrowanie",
+          "cold_pull": "Zimne pociągnięcie",
+          "self_check": "Samokontrola",
+          "debug": "Odpluskwić",
+          "unknown": "Nieznany"
+        }
+      },
+      "track_switch_input": {
+        "name": "Wejście przełącznika toru {input_number}",
+        "state": {
+          "left": "Lewa dysza",
+          "right": "Prawa dysza",
+          "empty": "Pusty"
+        }
+      },
+      "connected_nozzle": {
+        "name": "Podłączona dysza",
+        "state": {
+          "left": "Lewy",
+          "right": "Prawidłowy",
+          "track_switch": "Przełącznik toru"
+        }
+      },
+      "part_fan_speed": {
+        "name": "Częściowa prędkość wentylatora"
+      },
+      "left_aux_fan_speed": {
+        "name": "Prędkość lewego dodatkowego wentylatora"
+      },
+      "right_aux_fan_speed": {
+        "name": "Prędkość prawego wentylatora dodatkowego"
+      },
+      "exhaust_fan_speed": {
+        "name": "Prędkość wentylatora wyciągowego"
+      },
+      "external_storage_connection": {
+        "name": "Połączenie z pamięcią zewnętrzną",
+        "state": {
+          "connected": "Połączony",
+          "disconnected": "Bezładny"
+        }
+      },
+      "external_storage_total": {
+        "name": "Całkowita pamięć zewnętrzna"
+      },
+      "external_storage_used": {
+        "name": "Używana pamięć zewnętrzna"
+      },
+      "external_storage_free": {
+        "name": "Pamięć zewnętrzna bezpłatna"
+      },
+      "zone_temperature": {
+        "name": "Temperatura w strefie {zone_number}",
+        "state_attributes": {
+          "zone": {
+            "name": "Strefa"
+          },
+          "zone_id": {
+            "name": "Identyfikator strefy"
+          },
+          "slots": {
+            "name": "Sloty"
+          },
+          "dry_setting": {
+            "name": "Ustawienie suszenia"
+          }
+        }
+      },
+      "zone_humidity": {
+        "name": "Wilgotność strefy {zone_number}",
+        "state_attributes": {
+          "zone": {
+            "name": "Strefa"
+          },
+          "zone_id": {
+            "name": "Identyfikator strefy"
+          },
+          "slots": {
+            "name": "Sloty"
+          },
+          "dry_setting": {
+            "name": "Ustawienie suszenia"
+          }
+        }
+      },
+      "air_purifier_pm25": {
+        "name": "PM2,5"
+      },
+      "air_purifier_fan_speed": {
+        "name": "Prędkość wentylatora"
+      },
+      "hotend_rack_swaptek_holder_position": {
+        "name": "Pozycja Swaptek (surowa)"
+      },
+      "hotend_rack_swaptek_holder_state": {
+        "name": "Stan Swaptek (surowy)"
+      },
+      "hotend_rack_printtool": {
+        "name": "Narzędzie do drukowania {tool_number}",
+        "state": {
+          "mounted": "Zmontowany",
+          "docked": "Zadokowany",
+          "empty": "Pusty"
+        },
+        "state_attributes": {
+          "tool": {
+            "name": "Narzędzie"
+          },
+          "filament_diameter": {
+            "name": "Średnica włókna"
+          },
+          "filament_name": {
+            "name": "Nazwa włókna"
+          },
+          "filament_type": {
+            "name": "Typ włókna"
+          },
+          "remaining_weight_g": {
+            "name": "Pozostała masa żarnika"
+          },
+          "remaining_percent": {
+            "name": "Pozostały włókno"
+          },
+          "ams_id": {
+            "name": "Identyfikator AMS"
+          },
+          "ams_slot": {
+            "name": "gniazdo AMS"
+          },
+          "nozzle_diameter": {
+            "name": "Średnica dyszy"
+          },
+          "nozzle_type": {
+            "name": "Typ dyszy"
+          },
+          "nozzle_type_code": {
+            "name": "Kod typu dyszy"
+          },
+          "max_temperature": {
+            "name": "Maksymalna temperatura"
+          },
+          "serial": {
+            "name": "Numer seryjny"
+          },
+          "filament_id": {
+            "name": "Identyfikator włókna"
+          },
+          "color": {
+            "name": "Kolor"
+          },
+          "wear": {
+            "name": "Nosić"
+          },
+          "status_raw": {
+            "name": "Stan (surowy)"
+          }
+        }
+      },
+      "hotend_rack_printtool_temperature": {
+        "name": "Temperatura narzędzia PrintTool {tool_number}"
+      },
+      "hotend_rack_printtool_target_temperature": {
+        "name": "Temperatura docelowa PrintTool {tool_number}"
+      },
+      "hotend_rack_printtool_used_time": {
+        "name": "Czas drukowania PrintTool {tool_number}"
+      },
+      "filament_inventory": {
+        "name": "Inwentarz włókien",
+        "state_attributes": {
+          "spools": {
+            "name": "Szpule"
+          },
+          "groups": {
+            "name": "Grupy włókien"
+          },
+          "total_remaining_g": {
+            "name": "Całkowity pozostały włókno"
+          }
+        }
+      },
+      "processing_material": {
+        "name": "Materiał do cięcia laserowego/tnącego"
+      },
+      "check_in_remaining": {
+        "name": "Pozostała odprawa laserowa"
+      },
+      "print_elapsed_time": {
+        "name": "Wydrukuj czas, który upłynął"
+      },
+      "last_timelapse": {
+        "name": "Ostatni timelapse"
+      },
+      "filament_change_status": {
+        "name": "Stan wymiany żarnika",
+        "state": {
+          "idle": "Bezczynny",
+          "changing_filament": "Zmiana włókna",
+          "heating_nozzle": "Dysza grzewcza",
+          "cutting_filament": "Cięcie włókna",
+          "pulling_back_filament": "Odciąganie bieżącego żarnika",
+          "pushing_new_filament": "Wciskanie nowego żarnika",
+          "purging_old_filament": "Czyszczenie starego żarnika",
+          "checking_position": "Sprawdzanie położenia żarnika",
+          "rfid_identifying": "Identyfikacja RFID",
+          "filament_loaded": "Załadowano żarnik",
+          "calibration": "Kalibrowanie",
+          "cold_pull": "Zimne pociągnięcie",
+          "self_check": "Samokontrola",
+          "debug": "Odpluskwić",
+          "unknown": "Nieznany"
+        }
+      },
+      "filament_inventory_total_remaining": {
+        "name": "Pozostały zapasy żarnika"
+      },
+      "left_extruder_tray": {
+        "name": "Lewa taca ekstrudera",
+        "state": {
+          "none": "Nic"
+        }
+      },
+      "right_extruder_tray": {
+        "name": "Prawa taca ekstrudera",
+        "state": {
+          "none": "Nic"
+        }
+      },
+      "makerworld_badges": {
+        "name": "Odznaki"
+      },
+      "makerworld_featured_designs": {
+        "name": "Polecane modele"
+      },
+      "makerworld_contest_wins": {
+        "name": "Konkurs wygrywa"
+      },
+      "makerworld_creator_membership_levels": {
+        "name": "Poziomy członkostwa twórców"
+      },
+      "makerworld_commercial_license": {
+        "name": "Stan licencji komercyjnej"
+      },
+      "makerworld_cash_redeemable": {
+        "name": "Gotówka do wykorzystania"
+      },
+      "makerworld_wallet_balance": {
+        "name": "Saldo portfela"
+      },
+      "makerworld_wallet_income": {
+        "name": "Całkowity dochód portfela"
+      },
+      "makerworld_wallet_pending": {
+        "name": "Portfel oczekuje na dochód"
+      },
+      "makerworld_wallet_transferred": {
+        "name": "Portfel przeniesiony"
+      },
+      "makerworld_wallet_withdrawing": {
+        "name": "Wycofanie portfela"
+      },
+      "makerworld_commission_income": {
+        "name": "Dochód z prowizji"
+      },
+      "makerworld_exclusive_point_income": {
+        "name": "Ekskluzywny dochód punktowy"
+      },
+      "makerworld_model_sales_income": {
+        "name": "Modelowy dochód ze sprzedaży"
+      },
+      "panda_pwr_voltage": {
+        "name": "Woltaż"
+      },
+      "panda_pwr_current": {
+        "name": "Aktualny"
+      },
+      "panda_pwr_power": {
+        "name": "Moc"
+      },
+      "panda_pwr_energy": {
+        "name": "Energia"
+      },
+      "panda_status_printer_state": {
+        "name": "Stan drukarki"
+      },
+      "panda_breath_chamber_temperature": {
+        "name": "Temperatura komory"
+      },
+      "panda_breath_heater_temperature": {
+        "name": "Temperatura elementu grzejnego"
+      },
+      "panda_breath_drying_remaining_time": {
+        "name": "Pozostały czas suszenia"
+      },
+      "panda_breath_heater_sensor_status": {
+        "name": "Stan czujnika nagrzewnicy",
+        "state": {
+          "ok": "OK",
+          "open_circuit": "Obwód otwarty",
+          "short_circuit": "Zwarcie"
+        }
+      },
+      "drying_blocked": {
+        "name": "Suszenie zablokowane przez",
+        "state": {
+          "none": "Nic",
+          "task_occupied": "Trwa drukowanie lub inne zadanie",
+          "insufficient_power": "Za mało mocy",
+          "ams_busy": "AMS jest zajęty",
+          "filament_at_ams_outlet": "Filament znajduje się w gniazdku AMS",
+          "initiating_drying": "Rozpoczyna się suszenie",
+          "not_supported_in_2d_mode": "Niedostępne w trybie 2D",
+          "drying_in_progress": "Już suszę",
+          "upgrading": "Trwa aktualizacja oprogramowania sprzętowego",
+          "insufficient_power_need_plugin_power": "Za mało mocy: potrzebne zasilanie z wtyczki",
+          "closing_drying": "Suszenie zostaje zatrzymane",
+          "filament_at_ams_outlet_manual_unload": "Filament znajduje się w wylocie AMS: wyładuj go ręcznie",
+          "unknown": "Nieznany powód"
+        }
+      }
+    },
+    "camera": {
+      "camera": {
+        "name": "Kamera"
+      }
+    },
+    "switch": {
+      "camera": {
+        "name": "Włącz kamerę"
+      },
+      "imagecamera": {
+        "name": "Użyj kamery obrazu"
+      },
+      "prompt_sound": {
+        "name": "Włącz dźwięk powiadomień"
+      },
+      "ams_heater_drying": {
+        "name": "Tryb suszenia grzejnikowego"
+      },
+      "ams_heater_power": {
+        "name": "Moc grzejnika"
+      },
+      "panda_pwr_power_output": {
+        "name": "Moc wyjściowa"
+      },
+      "panda_pwr_usb_output": {
+        "name": "Wyjście USB"
+      },
+      "panda_status_idle_light": {
+        "name": "Światło bezczynności"
+      },
+      "panda_breath_power": {
+        "name": "Podgrzewacz"
+      },
+      "panda_breath_drying": {
+        "name": "Suszenie włókien"
+      }
+    },
+    "update": {
+      "firmware_update": {
+        "name": "Aktualizacja oprogramowania"
+      }
+    }
+  },
+  "selector": {
+    "configuration_type": {
+      "options": {
+        "bambu": "Chmura Bambu Lab",
+        "lan": "Tryb Lan",
+        "makerworld": "Konto MakerWorld",
+        "ams_heater": "Zewnętrzny grzejnik lub suszarka AMS (inteligentna wtyczka)",
+        "filament_inventory": "Inwentarz włókien",
+        "panda_devices": "Urządzenia BIQU Panda (Breath, Status, PWR)",
+        "account_printers": "Drukarki na Twoim koncie Bambu"
+      }
+    }
+  },
+  "issues": {
+    "authentication_failed": {
+      "title": "Uwierzytelnienie nie powiodło się",
+      "description": "Próba połączenia z Bambu Lab nie powiodła się dla {device}. Proszę ponownie skonfigurować integrację i podać nowe dane uwierzytelniające."
+    },
+    "no_external_storage": {
+      "title": "Nie wykryto USB ani karty SD",
+      "description": "{device} nie ma podłączonego USB ani karty SD. Jest to potrzebne w przypadku wszystkich funkcji zależnych od połączenia FTP z drukarką, takich jak obraz okładki, pomijanie obiektów i historia drukowania."
+    },
+    "live_view_disabled": {
+      "title": "Podgląd na żywo wyłączony",
+      "description": "{device} ma wyłączony podgląd na żywo w ustawieniach drukarki. Włącz tę opcję, aby móc korzystać z funkcji aparatu."
+    },
+    "mqtt_encryption_enabled": {
+      "title": "Szyfrowanie MQTT włączone",
+      "description": "{device} ma połączenie z chmurą i włączone szyfrowanie mqtt. Dzięki tej integracji można kontrolować wyłącznie światło. Wszystkie inne elementy sterujące są niedostępne. Aby umożliwić sterowanie z poziomu asystenta domowego, drukarka musi być ustawiona na tryb LAN programisty."
+    },
+    "hybrid_mode_blocking": {
+      "title": "Sterowanie hybrydowymi blokami połączeń",
+      "description": "{device} jest połączone z chmurą, ale dzięki integracji ma lokalne połączenie mqtt. Blokuje to ustawienie temperatur i ponowne wydrukowanie historii. Przełącz połączenie na czystą chmurę, aby umożliwić pełną kontrolę."
+    },
+    "access_code_rejected": {
+      "title": "Kod dostępu odrzucony",
+      "description": "Drukarka odrzuciła skonfigurowany kod dostępu dla {device}. Zwykle oznacza to, że kod został zregenerowany, na przykład poprzez przywrócenie ustawień fabrycznych. Przeczytaj nowy kod dostępu z ekranu ustawień sieciowych drukarki i ponownie skonfiguruj z nim integrację."
+    },
+    "file_cache_not_persistent": {
+      "title": "Folder multimediów nie znajduje się w pamięci trwałej",
+      "description": "Folder multimediów Home Assistant `{media_dir}` nie znajduje się na zamontowanym woluminie, więc wszystko, co się w nim znajduje, zostanie utracone po ponownym utworzeniu kontenera, na przykład w celu aktualizacji Home Assistant. Dlatego plik wydruku Bambu Lab i pamięć podręczna timelapse są przechowywane w `{cache_dir}`, gdzie nie są wyświetlane w przeglądarce multimediów i są uwzględniane w kopiach zapasowych konfiguracji.\n\nAby zachować pamięć podręczną w folderze multimediów, zmapuj `{media_dir}` do folderu na hoście (w przypadku Dockera dodaj wolumin taki jak `-v /path/on/host:{media_dir}`) i uruchom ponownie Home Assistant. Pamięć podręczna zostanie tam przeniesiona automatycznie, a komunikat zostanie usunięty."
+    },
+    "printer_not_on_account": {
+      "title": "{name} nie jest już na Twoim koncie Bambu",
+      "description": "Drukarki {name} ({serial}) nie było na liście drukarek na Twoim koncie Bambu. Jeżeli usunąłeś go z konta, usuń jego wpis z integracji Bambu Lab. Jeśli nadal należy do Ciebie, sprawdź, czy jest powiązany z tym samym kontem."
+    }
+  }
+}

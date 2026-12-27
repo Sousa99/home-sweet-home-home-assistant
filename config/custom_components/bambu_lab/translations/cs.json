@@ -1,0 +1,1568 @@
+{
+  "device_automation": {
+    "trigger_type": {
+      "event_print_canceled": "Tisk zrušen",
+      "event_print_failed": "Tisk selhal",
+      "event_print_finished": "Tisk dokončen",
+      "event_print_started": "Tisk zahájen",
+      "event_print_error": "Chyba tisku",
+      "event_print_error_cleared": "Chyba tisku vyřešena",
+      "event_printer_error": "Chyba HMS",
+      "event_printer_error_cleared": "Chyba HMS vyřešena",
+      "event_printer_missing_sdcard": "Chybí SD karta",
+      "event_timelapse_downloaded": "Timelapse stažen",
+      "event_print_layer_changed": "Vrstva tisku změněna",
+      "event_active_tray_changed": "Aktivní zásobník změněn",
+      "event_print_paused": "Tisk pozastaven"
+    }
+  },
+  "config": {
+    "abort": {
+      "already_configured": "Zařízení je již nakonfigurováno",
+      "no_printers": "Na účtu nebyly nalezeny žádné nenakonfigurované tiskárny.",
+      "cloudflare": "Cloudflare zablokoval pokus o připojení.",
+      "curl_unavailable": "Knihovna curl_cffi není k dispozici.",
+      "no_working_credentials": "Pro tento účet nejsou k dispozici žádné funkční přihlašovací údaje k tiskárně Bambu Cloud.",
+      "reconfigure_not_supported": "Tímto způsobem lze překonfigurovat pouze položky účtu MakerWorld.",
+      "reconfigure_successful": "Přihlašovací údaje MakerWorld byly aktualizovány.",
+      "device_not_found": "Tato tiskárna není v účtu Bambu Cloud. Zkuste to znovu a přihlaste se pomocí účtu, ke kterému je tiskárna vázána.",
+      "device_list_failed": "Nepodařilo se získat seznam tiskáren z Bambu Cloud. Zkontrolujte protokol Home Assistant a zkuste to znovu.",
+      "already_configured_updated": "Tato tiskárna je již nastavena. Jeho adresa a přístupový kód byly aktualizovány."
+    },
+    "error": {
+      "cannot_connect": "Nepodařilo se připojit. Zkontrolujte přihlašovací údaje.",
+      "cannot_connect_cloud_timeout": "Časový limit pro připojení ke cloudu Bambu Lab vypršel.",
+      "cannot_connect_cloud_access_denied": "Přístup zamítnut cloudem Bambu Lab.",
+      "cannot_connect_cloud_connection_refused": "Připojení odmítnuto cloudem Bambu Lab.",
+      "cannot_connect_cloud_address_unreachable": "Adresa cloudu Bambu Lab je nedostupná.",
+      "cannot_connect_cloud_unknown": "Neznámá chyba při připojování ke cloudu Bambu Lab.",
+      "cannot_connect_local_timeout": "Nepodařilo se připojit. Časový limit vypršel.",
+      "cannot_connect_local_access_denied": "Nepodařilo se připojit. Přístup odepřen - zkontrolujte přístupový kód.",
+      "cannot_connect_local_incorrect_serial": "Nepodařilo se připojit. Spojení bylo uzavřeno tiskárnou - zkontrolujte sériové číslo.",
+      "cannot_connect_local_incorrect_address": "Nepodařilo se připojit. Spojení odmítnuto - zkontrolujte IP adresu.",
+      "cannot_connect_local_address_unreachable": "Nepodařilo se připojit. Adresa nedostupná - zkontrolujte připojení k síti.",
+      "cannot_connect_local_unknown": "Nepodařilo se připojit. Zkontrolujte zadaná nastavení.",
+      "invalid_auth": "Neplatné ověření.",
+      "unknown": "Neočekávaná chyba.",
+      "code_needed": "Musí být poskytnut ověřovací kód.",
+      "verifyCode": "Je vyžadován ověřovací kód. Zkontrolujte svůj e-mail nebo telefon.",
+      "code_expired": "Platnost ověřovacího kódu vypršela. Byl vyžádán nový kód. Zkontrolujte svůj e-mail nebo telefon.",
+      "code_incorrect": "Ověřovací kód byl nesprávný. Zadejte jej prosím znovu.",
+      "tfaCode": "Je vyžadován 2FA kód. Zadejte jej nyní.",
+      "tfa_csrf_fallback": "Koncový bod dvoufaktorové autentizace společnosti Bambu Lab aktuálně odmítá požadavky. Místo toho byl na váš e-mail nebo telefon odeslán ověřovací kód – zadejte jej níže.",
+      "incorrect_password": "Bambu Lab heslo odmítla. Musí to být heslo vašeho účtu Bambu Lab, které je oddělené od vašeho hesla Google, Apple nebo Facebook. Pokud jej nemáte, ponechte heslo prázdné, abyste se mohli přihlásit pomocí ověřovacího kódu."
+    },
+    "step": {
+      "user": {
+        "description": "Konfigurace přes cloud Bambu Lab je nejjednodušší a nejrychlejší. Účty sociálních médií bez hesla nejsou podporovány.\n\rMůžete také znovu použít funkční ověřovací údaje z jiných tiskáren. Pokud budou nalezeny, budou uvedeny podle e-mailové adresy.\n\rNebo se můžete připojit ručním zadáním údajů o místním připojení tiskárny. To je vyžadováno pro tiskárnu v režimu LAN.",
+        "data": {
+          "printer_mode": "Režim konfigurace tiskárny:"
+        }
+      },
+      "Bambu": {
+        "title": "Připojení ke cloudu Bambu Lab",
+        "description": "Zadejte své přihlašovací údaje Bambu Lab:",
+        "data": {
+          "region": "Region účtu:",
+          "email": "E-mailová adresa nebo telefonní číslo",
+          "password": "Heslo",
+          "newCode": "Vyžádat nový kód",
+          "verifyCode": "Ověřovací kód z e-mailu nebo telefonu",
+          "tfaCode": "Kód dvoufaktorového ověření"
+        },
+        "data_description": {
+          "password": "Ponechte prázdné, chcete-li se přihlásit pomocí ověřovacího kódu zaslaného na váš e-mail nebo telefon, například pokud se přihlásíte do Bambu Lab pomocí Google, Apple nebo Facebooku."
+        }
+      },
+      "Bambu_Choose_Device": {
+        "title": "Výběr tiskárny",
+        "data": {
+          "serial": "Vyberte tiskárnu k přidání:"
+        }
+      },
+      "Bambu_Lan": {
+        "title": "Nastavení místního připojení",
+        "description": "Můžete zvolit přímé připojení k MQTT tiskárny namísto cloudu Bambu Lab. To poskytuje odolnost vůči výpadkům cloudu Bambu Lab, ale Bambu Lab má v tomto hybridním režimu omezenou kontrolu nad tiskárnou, takže některé ovládací prvky nebudou dostupné.\n\rBez ohledu na tuto volbu integrace získá IP adresu tiskárny z cloudu Bambu Lab a potvrdí, že se k ní může připojit, protože to je vyžadováno pro podporu kamery, historie tisku a časosběru. Pokud je vaše tiskárna pro Home Assistant nedostupná, můžete tuto kontrolu zakázat, ale přijdete o tyto funkce.",
+        "data": {
+          "local_mqtt": "Připojit přímo k MQTT tiskárny:",
+          "skip_local_mqtt": "Přeskočit test místního připojení MQTT (nedoporučuje se):",
+          "host": "Lokální IP adresa tiskárny:",
+          "access_code": "Přístupový kód:",
+          "print_cache_count": "Počet modelů k uložení do mezipaměti Home Assistant (-1 pro neomezeně):",
+          "timelapse_cache_count": "Počet časosběrných videí k uložení do mezipaměti Home Assistant (-1 pro neomezeně):",
+          "usage_hours": "Aktuální počet provozních hodin (volitelné):",
+          "print_cache_max_mb": "Maximální celková velikost modelů uložených v mezipaměti v MB (0 bez omezení velikosti):"
+        },
+        "sections": {
+          "advanced": {
+            "name": "Pokročilé možnosti",
+            "description": "Tyto možnosti jsou potřeba pouze v případě, že máte nestandardní nastavení.",
+            "data": {
+              "disable_ssl_verify": "Zakázat ověřování SSL",
+              "enable_firmware_update": "Povolit podporu aktualizace firmwaru",
+              "register_cards": "Přidejte karty Bambu Lab do zdrojů řídicího panelu (zůstanou, dokud je tato tiskárna zapnutá):"
+            }
+          }
+        }
+      },
+      "Lan": {
+        "title": "Připojení v režimu LAN",
+        "description": "Zadejte prosím lokální IP adresu tiskárny, sériové číslo a přístupový kód. Přístupový kód naleznete na obrazovce tiskárny v nastavení sítě (WLAN). Sériové číslo (SN) naleznete v nastavení zařízení.",
+        "data": {
+          "serial": "Sériové číslo:",
+          "host": "Lokální IP adresa tiskárny:",
+          "access_code": "Přístupový kód:",
+          "print_cache_count": "Počet modelů k uložení do mezipaměti Home Assistant (-1 pro neomezeně):",
+          "timelapse_cache_count": "Počet časosběrných videí k uložení do mezipaměti Home Assistant (-1 pro neomezeně):",
+          "usage_hours": "Aktuální počet provozních hodin (volitelné):",
+          "print_cache_max_mb": "Maximální celková velikost modelů uložených v mezipaměti v MB (0 bez omezení velikosti):"
+        },
+        "sections": {
+          "advanced": {
+            "name": "Pokročilé možnosti",
+            "description": "Tyto možnosti jsou potřeba pouze v případě, že máte nestandardní nastavení.",
+            "data": {
+              "disable_ssl_verify": "Zakázat ověřování SSL",
+              "enable_firmware_update": "Povolit podporu aktualizace firmwaru",
+              "register_cards": "Přidejte karty Bambu Lab do zdrojů řídicího panelu (zůstanou, dokud je tato tiskárna zapnutá):"
+            }
+          }
+        }
+      },
+      "makerworld": {
+        "title": "Účet MakerWorld",
+        "description": "Použijte funkční přihlašovací údaje Bambu Cloud z existující položky tiskárny. Není vyžadováno žádné další přihlášení.",
+        "data": {
+          "username": "Účet Bambu:"
+        }
+      },
+      "filament_inventory": {
+        "title": "Inventář vláken",
+        "description": "Použijte funkční přihlašovací údaje Bambu Cloud z existující položky tiskárny. Není vyžadováno žádné další přihlášení.",
+        "data": {
+          "username": "Účet Bambu:",
+          "credential_source": "Zdroj pověření:",
+          "filament_inventory_interval": "Interval obnovy inventáře vláken (minuty):"
+        }
+      },
+      "account_printer": {
+        "title": "Přidat {name}?",
+        "description": "Tiskárna {name} ({model}) je na účtu Bambu, který Home Assistant již používá. Přidat jej v cloudovém režimu se stejným přihlášením?"
+      }
+    },
+    "flow_title": "{name}"
+  },
+  "options": {
+    "abort": {
+      "cloudflare": "Cloudflare zablokoval pokus o připojení.",
+      "curl_unavailable": "Knihovna curl_cffi není k dispozici.",
+      "no_working_credentials": "Pro tento účet nejsou k dispozici žádné funkční přihlašovací údaje k tiskárně Bambu Cloud.",
+      "no_ams": "Na této tiskárně nebyl dosud identifikován žádný AMS. Počkejte, až se tiskárna připojí a nahlásí své jednotky AMS, a zkuste to znovu.",
+      "device_not_found": "Tato tiskárna není v účtu Bambu Cloud. Zkuste to znovu a přihlaste se pomocí účtu, ke kterému je tiskárna vázána.",
+      "device_list_failed": "Nepodařilo se získat seznam tiskáren z Bambu Cloud. Pokud platnost vašeho uloženého přihlášení vypršela, proveďte znovu konfiguraci a pro přihlášení zvolte cloud Bambu Lab. Jinak zkontrolujte protokol Home Assistant a zkuste to znovu."
+    },
+    "error": {
+      "cannot_connect": "Nepodařilo se připojit",
+      "cannot_connect_cloud_timeout": "Časový limit pro připojení ke cloudu Bambu Lab vypršel.",
+      "cannot_connect_cloud_access_denied": "Přístup zamítnut cloudem Bambu Lab.",
+      "cannot_connect_cloud_connection_refused": "Připojení odmítnuto cloudem Bambu Lab.",
+      "cannot_connect_cloud_address_unreachable": "Adresa cloudu Bambu Lab je nedostupná.",
+      "cannot_connect_cloud_unknown": "Neznámá chyba při připojování ke cloudu Bambu Lab.",
+      "cannot_connect_local_timeout": "Nepodařilo se připojit. Časový limit vypršel.",
+      "cannot_connect_local_access_denied": "Nepodařilo se připojit. Přístup odepřen - zkontrolujte přístupový kód.",
+      "cannot_connect_local_incorrect_serial": "Nepodařilo se připojit. Spojení bylo uzavřeno tiskárnou - zkontrolujte sériové číslo.",
+      "cannot_connect_local_incorrect_address": "Nepodařilo se připojit. Spojení odmítnuto - zkontrolujte IP adresu.",
+      "cannot_connect_local_address_unreachable": "Nepodařilo se připojit. Adresa nedostupná - zkontrolujte připojení k síti.",
+      "cannot_connect_local_unknown": "Nepodařilo se připojit. Zkontrolujte zadaná nastavení.",
+      "invalid_auth": "Neplatné ověření.",
+      "unknown": "Neočekávaná chyba.",
+      "code_needed": "Musí být poskytnut ověřovací kód.",
+      "verifyCode": "Je vyžadován ověřovací kód. Zkontrolujte svůj e-mail nebo telefon.",
+      "code_expired": "Platnost ověřovacího kódu vypršela. Byl vyžádán nový kód. Zkontrolujte svůj e-mail nebo telefon.",
+      "code_incorrect": "Ověřovací kód byl nesprávný. Zadejte jej prosím znovu.",
+      "tfaCode": "Je vyžadován 2FA kód. Zadejte jej nyní.",
+      "tfa_csrf_fallback": "Koncový bod dvoufaktorové autentizace společnosti Bambu Lab aktuálně odmítá požadavky. Místo toho byl na váš e-mail nebo telefon odeslán ověřovací kód – zadejte jej níže.",
+      "incorrect_password": "Bambu Lab heslo odmítla. Musí to být heslo vašeho účtu Bambu Lab, které je oddělené od vašeho hesla Google, Apple nebo Facebook. Pokud jej nemáte, ponechte heslo prázdné, abyste se mohli přihlásit pomocí ověřovacího kódu.",
+      "saved_login_failed": "Bambu Cloud nepřijal uložené přihlášení pro tuto tiskárnu. Chcete-li se znovu přihlásit, vyberte cloud Bambu Lab nebo režim LAN, chcete-li tiskárnu ponechat pouze na místním připojení.",
+      "panda_cannot_connect": "Na této adrese neodpovědělo žádné zařízení tohoto typu. Zkontrolujte IP adresu nebo název hostitele a zda je ve stejné síti.",
+      "panda_invalid_host": "Zadejte pouze IP adresu nebo název hostitele, například 192.168.1.50.",
+      "panda_duplicate_host": "Každé zařízení Panda potřebuje svou vlastní adresu."
+    },
+    "step": {
+      "init": {
+        "title": "Upravit nastavení připojení",
+        "description": "Konfigurace přes cloud Bambu Lab je nejjednodušší a nejrychlejší. Účty sociálních médií bez hesla nejsou podporovány.\n\rMůžete také znovu použít funkční ověřovací údaje z jiných tiskáren. Pokud budou nalezeny, budou uvedeny podle e-mailové adresy.\n\rNebo se můžete připojit ručním zadáním údajů o místním připojení tiskárny. To je vyžadováno pro tiskárnu v režimu LAN.",
+        "data": {
+          "printer_mode": "Režim konfigurace tiskárny:"
+        }
+      },
+      "Bambu": {
+        "title": "Připojení ke cloudu Bambu Lab",
+        "description": "Zadejte své přihlašovací údaje Bambu Lab:",
+        "data": {
+          "region": "Region účtu:",
+          "email": "E-mailová adresa nebo telefonní číslo",
+          "password": "Heslo",
+          "newCode": "Vyžádat nový kód",
+          "verifyCode": "Ověřovací kód z e-mailu nebo telefonu",
+          "tfaCode": "Kód dvoufaktorového ověření"
+        },
+        "data_description": {
+          "password": "Ponechte prázdné, chcete-li se přihlásit pomocí ověřovacího kódu zaslaného na váš e-mail nebo telefon, například pokud se přihlásíte do Bambu Lab pomocí Google, Apple nebo Facebooku."
+        }
+      },
+      "Bambu_Lan": {
+        "title": "Upravit konfiguraci tiskárny",
+        "description": "Můžete zvolit přímé připojení k MQTT tiskárny namísto cloudu Bambu Lab. To poskytuje odolnost vůči výpadkům cloudu Bambu Lab, ale Bambu Lab má v tomto hybridním režimu omezenou kontrolu nad tiskárnou, takže některé ovládací prvky nebudou dostupné.\n\rBez ohledu na tuto volbu integrace získá IP adresu tiskárny z cloudu Bambu Lab a potvrdí, že se k ní může připojit, protože to je vyžadováno pro podporu kamery, historie tisku a časosběru. Pokud je vaše tiskárna pro Home Assistant nedostupná, můžete tuto kontrolu zakázat, ale přijdete o tyto funkce.",
+        "data": {
+          "serial": "Upravit nastavení pro:",
+          "host": "Lokální IP adresa tiskárny:",
+          "access_code": "Přístupový kód:",
+          "local_mqtt": "Připojit přímo k MQTT tiskárny:",
+          "skip_local_mqtt": "Přeskočit test místního připojení MQTT (nedoporučuje se):",
+          "print_cache_count": "Počet modelů k uložení do mezipaměti Home Assistant (-1 pro neomezeně):",
+          "timelapse_cache_count": "Počet časosběrných videí k uložení do mezipaměti Home Assistant (-1 pro neomezeně):",
+          "usage_hours": "Aktuální počet provozních hodin (volitelné):",
+          "print_cache_max_mb": "Maximální celková velikost modelů uložených v mezipaměti v MB (0 bez omezení velikosti):"
+        },
+        "sections": {
+          "advanced": {
+            "name": "Pokročilé možnosti",
+            "description": "Tyto pokročilé možnosti jsou rané nebo riskantní funkce. Přečtěte si dokumentaci a používejte je na vlastní nebezpečí.",
+            "data": {
+              "disable_ssl_verify": "Zakázat ověřování SSL",
+              "enable_firmware_update": "Povolit podporu aktualizace firmwaru",
+              "register_cards": "Přidejte karty Bambu Lab do zdrojů řídicího panelu (zůstanou, dokud je tato tiskárna zapnutá):"
+            }
+          }
+        }
+      },
+      "Lan": {
+        "title": "Připojení v režimu LAN",
+        "description": "Zadejte prosím lokální IP adresu tiskárny a přístupový kód. Přístupový kód naleznete na obrazovce tiskárny v nastavení sítě (WLAN).",
+        "data": {
+          "host": "Lokální IP adresa tiskárny:",
+          "access_code": "Přístupový kód:",
+          "print_cache_count": "Počet modelů k uložení do mezipaměti Home Assistant (-1 pro neomezeně):",
+          "timelapse_cache_count": "Počet časosběrných videí k uložení do mezipaměti Home Assistant (-1 pro neomezeně):",
+          "usage_hours": "Aktuální počet provozních hodin (volitelné):",
+          "print_cache_max_mb": "Maximální celková velikost modelů uložených v mezipaměti v MB (0 bez omezení velikosti):"
+        },
+        "sections": {
+          "advanced": {
+            "name": "Pokročilé možnosti",
+            "description": "Tyto pokročilé možnosti jsou rané nebo riskantní funkce. Přečtěte si dokumentaci a používejte je na vlastní nebezpečí.",
+            "data": {
+              "disable_ssl_verify": "Zakázat ověřování SSL",
+              "enable_firmware_update": "Povolit podporu aktualizace firmwaru",
+              "register_cards": "Přidejte karty Bambu Lab do zdrojů řídicího panelu (zůstanou, dokud je tato tiskárna zapnutá):"
+            }
+          }
+        }
+      },
+      "ams_heater": {
+        "title": "Externí ohřívač nebo sušička AMS",
+        "description": "Přídavná ohřívače a sušičky AMS, jako je SUNLU AMS Heater a EIBOS Series X (Dyas/Tetras), nemají připojení k síti, takže Home Assistant je ovládá přepínáním chytré zástrčky, ze které je napájen.\n\nVyberte tuto zástrčku pro každý AMS, který má nainstalovaný ohřívač, nebo ji nechte prázdnou. Každý připojený AMS získá režim sušení ohřívače, výkon ohřívače, prahovou hodnotu vlhkosti, teplotní přerušení a omezení doby provozu.\n\nNastavte ohřívač nebo sušičku tak, aby začala ohřívat, když je zapnutá, takže přepnutím zástrčky skutečně začne sušit."
+      },
+      "makerworld": {
+        "title": "Účet MakerWorld",
+        "description": "Použijte funkční přihlašovací údaje Bambu Cloud z existující položky tiskárny. Není vyžadováno žádné další přihlášení.",
+        "data": {
+          "username": "Účet Bambu:",
+          "credential_source": "Účet Bambu:"
+        }
+      },
+      "filament_inventory": {
+        "title": "Inventář vláken",
+        "description": "Použijte funkční přihlašovací údaje Bambu Cloud z existující položky tiskárny. Není vyžadováno žádné další přihlášení.",
+        "data": {
+          "username": "Účet Bambu:",
+          "credential_source": "Zdroj pověření:",
+          "filament_inventory_interval": "Interval obnovy inventáře vláken (minuty):"
+        }
+      },
+      "panda_devices": {
+        "title": "Zařízení BIQU Panda",
+        "description": "Zadejte IP adresu nebo název hostitele každého zařízení BIQU Panda, které chcete zobrazit a ovládat pomocí této tiskárny. Chcete-li toto zařízení odpojit, nechte pole prázdné.\n\nTato zařízení nemají na svém místním připojení žádné heslo, takže jej používejte pouze v síti, které důvěřujete. Panda Sense Pro není uvedena, protože se sama hlásí Home Assistant přes MQTT.",
+        "data": {
+          "panda_breath_host": "Ohřívač dechu Panda",
+          "panda_status_host": "Panda Status nebo Panda Aura light",
+          "panda_pwr_host": "Vypínač Panda PWR"
+        },
+        "data_description": {
+          "panda_breath_host": "Například 192.168.1.50 nebo PandaBreath.local",
+          "panda_pwr_host": "Obvykle přepínač, do kterého je tiskárna zapojena. Vypnutím výstupního napájení se tiskárna vypne."
+        }
+      },
+      "account_printers": {
+        "title": "Tiskárny na vašem účtu Bambu",
+        "description": "Home Assistant jednou denně zkontroluje váš účet Bambu, zda neobsahuje tiskárny, které ještě nejsou nastaveny, a každou z nich vám nabídne k přidání v části Objeveno.\n\nZapněte toto, chcete-li je místo toho přidávat automaticky v cloudovém režimu s přihlášením této tiskárny. Nastavení platí pro každou tiskárnu na tomto účtu Bambu.",
+        "data": {
+          "auto_add_account_printers": "Přidat nové tiskárny automaticky"
+        }
+      }
+    }
+  },
+  "entity": {
+    "binary_sensor": {
+      "active_ams": {
+        "name": "Aktivní"
+      },
+      "drying": {
+        "name": "Sušení"
+      },
+      "developer_lan_mode": {
+        "name": "Vývojářský LAN režim"
+      },
+      "door_open": {
+        "name": "Dvířka krytu"
+      },
+      "timelapse": {
+        "name": "Nahrávání časosběru"
+      },
+      "hms_errors": {
+        "name": "Chyby HMS"
+      },
+      "print_error": {
+        "name": "Chyba tisku"
+      },
+      "online": {
+        "name": "Online"
+      },
+      "mqtt_encryption": {
+        "name": "Firmware šifrování MQTT"
+      },
+      "hybrid_mode_blocks_control": {
+        "name": "Hybridní MQTT blokuje ovládání"
+      },
+      "firmware_update": {
+        "name": "Aktualizace firmwaru"
+      },
+      "extruder_filament_state": {
+        "name": "Stav filamentu v extruderu"
+      },
+      "left_extruder_filament_state": {
+        "name": "Levé vlákno extrudéru"
+      },
+      "right_extruder_filament_state": {
+        "name": "Pravé vlákno extrudéru"
+      },
+      "top_cover_open": {
+        "name": "Horní kryt"
+      },
+      "p1s_upgrade_installed": {
+        "name": "Instalována sada pro upgrade P1S"
+      }
+    },
+    "button": {
+      "pause": {
+        "name": "Pozastavit tisk"
+      },
+      "resume": {
+        "name": "Obnovit tisk"
+      },
+      "stop": {
+        "name": "Zastavit tisk"
+      },
+      "refresh": {
+        "name": "Vynutit obnovení dat"
+      },
+      "dev": {
+        "name": "Ladění"
+      },
+      "buzzer_silence": {
+        "name": "Bzučák - Ticho"
+      },
+      "buzzer_fire_alarm": {
+        "name": "Bzučák - Požární poplach"
+      },
+      "buzzer_beeping": {
+        "name": "Bzučák - Pípání"
+      },
+      "hotend_rack_raise": {
+        "name": "Zvedněte stojan"
+      },
+      "hotend_rack_lower": {
+        "name": "Spodní stojan"
+      },
+      "retry_load_filament": {
+        "name": "Zkuste načíst vlákno znovu"
+      },
+      "done_load_filament": {
+        "name": "Vlákno nabité"
+      }
+    },
+    "fan": {
+      "chamber_fan": {
+        "name": "Ventilátor komory"
+      },
+      "part_fan": {
+        "name": "Část ventilátoru"
+      },
+      "left_aux_fan": {
+        "name": "Levý pomocný ventilátor"
+      },
+      "right_aux_fan": {
+        "name": "Pravý pomocný ventilátor"
+      },
+      "exhaust_fan": {
+        "name": "Výfukový ventilátor"
+      },
+      "air_purifier": {
+        "name": "Čistička vzduchu",
+        "state_attributes": {
+          "preset_mode": {
+            "state": {
+              "auto": "Auto",
+              "silent": "Tichý",
+              "standard": "Norma",
+              "max": "Max"
+            }
+          }
+        }
+      }
+    },
+    "image": {
+      "p1p_camera": {
+        "name": "Kamera"
+      },
+      "cover_image": {
+        "name": "Obrázek obálky"
+      },
+      "pick_image": {
+        "name": "Vybrat obrázek"
+      },
+      "print_snapshot": {
+        "name": "Tisk snímku"
+      }
+    },
+    "light": {
+      "chamber_light": {
+        "name": "Světlo komory"
+      },
+      "camera_light": {
+        "name": "Světlo kamery"
+      },
+      "heatbed_light": {
+        "name": "Světlo vyhřívané podložky"
+      }
+    },
+    "number": {
+      "target_bed_temperature": {
+        "name": "Cílová teplota podložky"
+      },
+      "target_nozzle_temperature": {
+        "name": "Cílová teplota trysky"
+      },
+      "target_chamber_temperature": {
+        "name": "Cílová teplota komory"
+      },
+      "ams_heater_humidity_on": {
+        "name": "Vlhkost při zapnutí ohřívače"
+      },
+      "ams_heater_humidity_off": {
+        "name": "Vlhkost při vypnutí ohřívače"
+      },
+      "ams_heater_max_temperature": {
+        "name": "Vypnutí teploty ohřívače"
+      },
+      "ams_heater_max_runtime": {
+        "name": "Maximální doba chodu ohřívače"
+      },
+      "print_snapshot_interval": {
+        "name": "Interval tisku snímku"
+      },
+      "panda_breath_target_temperature": {
+        "name": "Cílová teplota"
+      },
+      "panda_breath_auto_trigger_bed_temperature": {
+        "name": "Spouštěč teploty lůžka v automatickém režimu"
+      },
+      "panda_breath_drying_temperature": {
+        "name": "Teplota sušení"
+      },
+      "panda_breath_drying_time": {
+        "name": "Doba schnutí"
+      }
+    },
+    "select": {
+      "printing_speed": {
+        "name": "Rychlost tisku",
+        "state": {
+          "silent": "Tichá",
+          "standard": "Standardní",
+          "sport": "Sportovní",
+          "ludicrous": "Šílená"
+        }
+      },
+      "airduct_mode": {
+        "name": "Režim vzduchovodu",
+        "state": {
+          "cooling": "Chlazení",
+          "heating": "Topení"
+        }
+      },
+      "liveview_camera": {
+        "name": "Kamera s živým náhledem",
+        "state": {
+          "main": "Hlavní fotoaparát",
+          "birdseye": "Kamera BirdsEye"
+        }
+      },
+      "panda_status_light_effect": {
+        "name": "Světelný efekt",
+        "state": {
+          "music": "Hudba",
+          "h2d": "H2D"
+        }
+      },
+      "panda_breath_mode": {
+        "name": "Režim",
+        "state": {
+          "auto": "Auto",
+          "always_on": "Vždy zapnuto",
+          "filament_drying": "Sušení vlákna"
+        }
+      }
+    },
+    "sensor": {
+      "tool_module": {
+        "name": "Nástrojový modul",
+        "state": {
+          "none": "Není namontován",
+          "laser10": "Laser (10W)",
+          "laser40": "Laser (40W)",
+          "cutter": "Řezačka"
+        }
+      },
+      "wifi_signal": {
+        "name": "Signál Wi-Fi"
+      },
+      "bed_temp": {
+        "name": "Teplota podložky"
+      },
+      "target_bed_temp": {
+        "name": "Cílová teplota podložky"
+      },
+      "chamber_temp": {
+        "name": "Teplota komory"
+      },
+      "target_nozzle_temp": {
+        "name": "Cílová teplota trysky"
+      },
+      "nozzle_temp": {
+        "name": "Teplota trysky"
+      },
+      "left_nozzle_temp": {
+        "name": "Teplota levé trysky"
+      },
+      "left_target_nozzle_temp": {
+        "name": "Cílová teplota levé trysky"
+      },
+      "right_nozzle_temp": {
+        "name": "Teplota pravé trysky"
+      },
+      "right_target_nozzle_temp": {
+        "name": "Cílová teplota pravé trysky"
+      },
+      "chamber_fan_speed": {
+        "name": "Rychlost ventilátoru komory"
+      },
+      "heatbreak_fan_speed": {
+        "name": "Rychlost ventilátoru heatbreaku"
+      },
+      "model_download_percentage": {
+        "name": "Stažení modelu"
+      },
+      "speed_profile": {
+        "name": "Profil rychlosti",
+        "state": {
+          "silent": "Tichý",
+          "standard": "Standardní",
+          "sport": "Sportovní",
+          "ludicrous": "Šílený"
+        },
+        "state_attributes": {
+          "modifier": {
+            "name": "Modifikátor"
+          }
+        }
+      },
+      "printer_name": {
+        "name": "Název tiskárny"
+      },
+      "stage": {
+        "name": "Aktuální fáze",
+        "state": {
+          "offline": "Offline",
+          "printing": "Tisk",
+          "auto_bed_leveling": "Automatické vyrovnání podložky",
+          "heatbed_preheating": "Předehřev podložky",
+          "sweeping_xy_mech_mode": "Testování mechaniky XY",
+          "changing_filament": "Výměna filamentu",
+          "m400_pause": "M400 pauza",
+          "paused_filament_runout": "Pozastaveno z důvodu dojití filamentu",
+          "heating_hotend": "Zahřívání hotendu",
+          "calibrating_extrusion": "Kalibrace extruze",
+          "scanning_bed_surface": "Skenování povrchu podložky",
+          "inspecting_first_layer": "Kontrola první vrstvy",
+          "identifying_build_plate_type": "Identifikace typu tiskové podložky",
+          "calibrating_micro_lidar": "Kalibrace mikro LiDARu",
+          "homing_toolhead": "Parkování tiskové hlavy",
+          "cleaning_nozzle_tip": "Čištění špičky trysky",
+          "checking_extruder_temperature": "Kontrola teploty extruderu",
+          "paused_user": "Tisk byl pozastaven uživatelem",
+          "paused_front_cover_falling": "Pauza - pád předního krytu",
+          "calibrating_extrusion_flow": "Kalibrace průtoku extruze",
+          "paused_nozzle_temperature_malfunction": "Pozastaveno z důvodu poruchy teploty trysky",
+          "paused_heat_bed_temperature_malfunction": "Pozastaveno z důvodu poruchy teploty podložky",
+          "filament_unloading": "Vysouvání filamentu",
+          "paused_skipped_step": "Pozastaveno z důvodu přeskočení kroků",
+          "filament_loading": "Zavádění filamentu",
+          "calibrating_motor_noise": "Kalibrace hluku motoru",
+          "paused_ams_lost": "Pozastaveno - ztráta AMS",
+          "paused_low_fan_speed_heat_break": "Pozastaveno kvůli nízké rychlosti ventilátoru heatbreaku",
+          "paused_chamber_temperature_control_error": "Pozastaveno kvůli chybě regulace teploty komory",
+          "cooling_chamber": "Chlazení komory",
+          "paused_user_gcode": "Pozastaveno uživatelskou instrukcí v G-code",
+          "motor_noise_showoff": "Ukázka hluku motoru",
+          "paused_nozzle_filament_covered_detected": "Pozastaveno - detekováno zakrytí trysky filamentem",
+          "paused_cutter_error": "Pozastaveno kvůli chybě řezačky",
+          "paused_first_layer_error": "Pozastaveno kvůli chybě první vrstvy",
+          "paused_nozzle_clog": "Pozastaveno kvůli ucpání trysky",
+          "check_absolute_accuracy_before_calibration": "Kontrola absolutní přesnosti tiskárny před kalibrací",
+          "absolute_accuracy_calibration": "Kalibrace absolutní přesnosti",
+          "check_absolute_accuracy_after_calibration": "Kontrola absolutní přesnosti tiskárny po kalibraci",
+          "calibrate_nozzle_offset": "Kalibrace ofsetu trysky",
+          "bed_level_high_temperature": "Vysokoteplotní automatické vyrovnání podložky",
+          "check_quick_release": "Automatická kontrola: Páčka rychlého uvolnění",
+          "check_door_and_cover": "Automatická kontrola: Dvířka a horní kryt",
+          "laser_calibration": "Kalibrace laseru",
+          "check_plaform": "Automatická kontrola: Platforma",
+          "check_birdeye_camera_position": "Automatická kontrola: Pozice kamery z ptačí perspektivy",
+          "calibrate_birdeye_camera": "Kalibrace kamery z ptačí perspektivy",
+          "bed_level_phase_1": "Automatické vyrovnání podložky - fáze 1",
+          "bed_level_phase_2": "Automatické vyrovnání podložky - fáze 2",
+          "heating_chamber": "Zahřívání komory",
+          "heated_bedcooling": "Chlazení vyhřívané podložky",
+          "print_calibration_lines": "Tisk kalibračních čar",
+          "idle": "Nečinnost",
+          "check_material": "Automatická kontrola: Materiál",
+          "calibrating_live_view_camera": "Kalibrace kamery s živým náhledem",
+          "waiting_for_heatbed_temperature": "Čekání, až vyhřívaná podložka dosáhne cílové teploty",
+          "check_material_position": "Automatická kontrola: Poloha materiálu",
+          "calibrating_cutter_model_offset": "Kalibrace offsetu řezacího modulu",
+          "measuring_surface": "Měřicí plocha",
+          "thermal_preconditioning": "Tepelná předúprava pro optimalizaci první vrstvy",
+          "homing_blade_holder": "Držák naváděcí čepele",
+          "calibrating_camera_offset": "Kalibrace offsetu kamery",
+          "calibrating_blade_holder_position": "Kalibrace polohy držáku čepele",
+          "hotend_pick_place_test": "Test výběru a umístění hotendu",
+          "waiting_chamber_temperature_equalize": "Čekání na vyrovnání teploty komory",
+          "preparing_hotend": "Příprava hotendu",
+          "calibrating_detection_nozzle_clumping": "Kalibrace polohy detekce shlukování trysky",
+          "purifying_chamber_air": "Čistící komorový vzduch",
+          "preparing_ams": "Příprava AMS",
+          "measuring_rotary_attachment": "Měřící otočný nástavec",
+          "moving_toolhead_above_purge_chute": "Přesouvání nástrojové hlavy nad čistící skluz",
+          "cooling_nozzle": "Chladicí tryska",
+          "moving_toolhead_to_center_of_heatbed": "Přesunutí nástrojové hlavy do středu vyhřívaného lože",
+          "active_arc_fitting": "Aktivní oblouková armatura",
+          "hotend_type_detection": "Detekce typu Hotend",
+          "build_plate_alignment_detection": "Detekce zarovnání desky sestavení",
+          "heatbed_surface_foreign_object_detection": "Detekce cizích předmětů na povrchu vyhřívané podložky",
+          "heatbed_underside_foreign_object_detection": "Detekce cizích předmětů na spodní straně vyhřívané podložky",
+          "pre_extrusion_before_printing": "Předběžné vytlačování před tiskem",
+          "heatbed_stabilizing": "Stabilizační vyhřívaná postel"
+        }
+      },
+      "sdcard_status": {
+        "name": "Stav SD karty",
+        "state": {
+          "missing": "Chybí",
+          "normal": "Normální",
+          "abnormal": "Abnormální",
+          "readonly": "Pouze pro čtení",
+          "not_applicable": "Nelze použít"
+        }
+      },
+      "print_progress": {
+        "name": "Průběh tisku"
+      },
+      "print_status": {
+        "name": "Stav tisku",
+        "state": {
+          "failed": "Selhal",
+          "finish": "Dokončen",
+          "idle": "Nečinnost",
+          "offline": "Offline",
+          "prepare": "Příprava",
+          "running": "Běží",
+          "pause": "Pauza",
+          "slicing": "Slicování",
+          "init": "Inicializace"
+        }
+      },
+      "printable_objects": {
+        "name": "Tisknutelné objekty"
+      },
+      "skipped_objects": {
+        "name": "Přeskočené objekty"
+      },
+      "mqtt_mode": {
+        "name": "Režim připojení MQTT",
+        "state": {
+          "local": "Lokální",
+          "bambu_cloud": "Bambu Lab cloud"
+        }
+      },
+      "gcode_file": {
+        "name": "Název Gcode souboru"
+      },
+      "gcode_file_downloaded": {
+        "name": "Gcode soubor stažen"
+      },
+      "remaining_drying_time": {
+        "name": "Zbývající čas sušení"
+      },
+      "ams_temp": {
+        "name": "Teplota"
+      },
+      "humidity": {
+        "name": "Vlhkost"
+      },
+      "print_bed_type": {
+        "name": "Typ tiskové podložky",
+        "state": {
+          "textured_plate": "Texturovaná podložka",
+          "cool_plate": "Studená podložka / PLA podložka",
+          "hot_plate": "Hladká PEI podložka / Vysokoteplotní podložka",
+          "eng_plate": "Inženýrská podložka",
+          "supertack_plate": "Studená podložka SuperTack"
+        }
+      },
+      "print_length": {
+        "name": "Délka tisku"
+      },
+      "print_weight": {
+        "name": "Hmotnost tisku"
+      },
+      "subtask_name": {
+        "name": "Název úlohy"
+      },
+      "print_type": {
+        "name": "Typ tisku",
+        "state": {
+          "local": "Lokální",
+          "cloud": "Cloud",
+          "idle": "Nečinnost",
+          "unknown": "Neznámý"
+        }
+      },
+      "start_time": {
+        "name": "Čas zahájení"
+      },
+      "remaining_time": {
+        "name": "Zbývající čas"
+      },
+      "end_time": {
+        "name": "Čas ukončení"
+      },
+      "total_usage_hours": {
+        "name": "Celkové využití"
+      },
+      "current_layer": {
+        "name": "Aktuální vrstva"
+      },
+      "total_layers": {
+        "name": "Celkový počet vrstev"
+      },
+      "active_tray": {
+        "name": "Aktivní slot",
+        "state": {
+          "none": "Žádný"
+        }
+      },
+      "nozzle_diameter": {
+        "name": "Velikost trysky"
+      },
+      "nozzle_type": {
+        "name": "Typ trysky",
+        "state": {
+          "hardened_steel": "Tvrzená ocel",
+          "stainless_steel": "Nerezová ocel",
+          "tungsten_carbide": "Karbid wolframu",
+          "high_flow_hardened_steel": "Tvrzená ocel High Flow",
+          "high_flow_stainless_steel": "Nerezová ocel High Flow",
+          "high_flow_tungsten_carbide": "Karbid wolframu High Flow",
+          "unknown": "Neznámý",
+          "tpu_high_flow": "TPU High-Flow"
+        }
+      },
+      "left_nozzle_diameter": {
+        "name": "Velikost levé trysky"
+      },
+      "left_nozzle_type": {
+        "name": "Typ levé trysky",
+        "state": {
+          "hardened_steel": "Tvrzená ocel",
+          "stainless_steel": "Nerezová ocel",
+          "tungsten_carbide": "Karbid wolframu",
+          "high_flow_hardened_steel": "Tvrzená ocel High Flow",
+          "high_flow_stainless_steel": "Nerezová ocel High Flow",
+          "high_flow_tungsten_carbide": "Karbid wolframu High Flow"
+        }
+      },
+      "right_nozzle_diameter": {
+        "name": "Velikost pravé trysky"
+      },
+      "right_nozzle_type": {
+        "name": "Typ pravé trysky",
+        "state": {
+          "hardened_steel": "Tvrzená ocel",
+          "stainless_steel": "Nerezová ocel",
+          "tungsten_carbide": "Karbid wolframu",
+          "high_flow_hardened_steel": "Tvrzená ocel High Flow",
+          "high_flow_stainless_steel": "Nerezová ocel High Flow",
+          "high_flow_tungsten_carbide": "Karbid wolframu High Flow"
+        }
+      },
+      "ip_address": {
+        "name": "IP adresa"
+      },
+      "serial": {
+        "name": "Sériové číslo"
+      },
+      "humidity_index": {
+        "name": "Index vlhkosti"
+      },
+      "external_spool": {
+        "name": "Externí cívka",
+        "state_attributes": {
+          "active": {
+            "name": "Aktivní"
+          },
+          "color": {
+            "name": "Barva"
+          },
+          "cols": {
+            "name": "Barvy"
+          },
+          "empty": {
+            "name": "Prázdná"
+          },
+          "k_value": {
+            "name": "Hodnota K"
+          },
+          "name": {
+            "name": "Název"
+          },
+          "nozzle_temp_min": {
+            "name": "Min. teplota trysky"
+          },
+          "nozzle_temp_max": {
+            "name": "Max. teplota trysky"
+          },
+          "remain": {
+            "name": "Zbývající filament"
+          },
+          "remain_enabled": {
+            "name": "Odhad zbývajícího filamentu povolen"
+          },
+          "tag_uid": {
+            "name": "Sériové číslo cívky"
+          },
+          "type": {
+            "name": "Typ"
+          },
+          "filament_id": {
+            "name": "ID Filamentu"
+          },
+          "tray_weight": {
+            "name": "Maximální hmotnost filamentu"
+          },
+          "bed_temp": {
+            "name": "Teplota postele"
+          },
+          "ctype": {
+            "name": "Typ barvy"
+          },
+          "dry_temp": {
+            "name": "Teplota sušení"
+          },
+          "dry_time": {
+            "name": "Doba schnutí"
+          },
+          "color_name": {
+            "name": "Název barvy"
+          },
+          "in_extruder": {
+            "name": "V extruderu"
+          }
+        }
+      },
+      "tray": {
+        "name": "Slot {tray_number}",
+        "state_attributes": {
+          "slot": {
+            "name": "Slot"
+          },
+          "active": {
+            "name": "Aktivní"
+          },
+          "bed_temp": {
+            "name": "Teplota postele"
+          },
+          "color": {
+            "name": "Barva"
+          },
+          "cols": {
+            "name": "Barvy"
+          },
+          "ctype": {
+            "name": "Typ barvy"
+          },
+          "dry_temp": {
+            "name": "Teplota sušení"
+          },
+          "dry_time": {
+            "name": "Doba schnutí"
+          },
+          "empty": {
+            "name": "Prázdná"
+          },
+          "k_value": {
+            "name": "Hodnota K"
+          },
+          "name": {
+            "name": "Název"
+          },
+          "nozzle_temp_min": {
+            "name": "Min. teplota trysky"
+          },
+          "nozzle_temp_max": {
+            "name": "Max. teplota trysky"
+          },
+          "remain": {
+            "name": "Zbývající filament"
+          },
+          "remain_enabled": {
+            "name": "Odhad zbývajícího filamentu povolen"
+          },
+          "tag_uid": {
+            "name": "Sériové číslo cívky"
+          },
+          "tray_uuid": {
+            "name": "Tray UUID"
+          },
+          "type": {
+            "name": "Typ"
+          },
+          "filament_id": {
+            "name": "ID Filamentu"
+          },
+          "tray_weight": {
+            "name": "Maximální hmotnost filamentu"
+          },
+          "color_name": {
+            "name": "Název barvy"
+          },
+          "in_extruder": {
+            "name": "V extruderu"
+          }
+        }
+      },
+      "target_chamber_temp": {
+        "name": "Cílová teplota komory"
+      },
+      "hotend_rack_holder_position": {
+        "name": "Pozice držáku",
+        "state": {
+          "unknown": "Neznámý",
+          "a_top": "Pozice A",
+          "b_top": "Pozice B",
+          "centre": "Centrum"
+        }
+      },
+      "hotend_rack_holder_state": {
+        "name": "Stav držitele",
+        "state": {
+          "unknown": "Neznámý",
+          "idle": "Líný",
+          "hotend_centre": "Centrovací hotend",
+          "toolhead_centre": "Centrovací hlava nástroje",
+          "calibrate_hotend_rack": "Kalibrační stojan",
+          "cut_material": "Řezný materiál",
+          "unlock_hotend": "Odblokování hotendu",
+          "lift_hotend_rack": "Zvedací stojan",
+          "place_hotend": "Umístění hotendu",
+          "pick_hotend": "Vybíráme hotend",
+          "lock_hotend": "Uzamykání hotendu"
+        }
+      },
+      "hotend_rack_hotend": {
+        "name": "Hotend {hotend_id}",
+        "state": {
+          "mounted": "Jízdní",
+          "docked": "Ukotveno",
+          "empty": "Prázdný"
+        },
+        "state_attributes": {
+          "slot": {
+            "name": "Slot"
+          },
+          "nozzle_type": {
+            "name": "Typ trysky",
+            "state": {
+              "hardened_steel": "Kalená ocel",
+              "stainless_steel": "Nerez",
+              "tungsten_carbide": "Karbid wolframu",
+              "high_flow_hardened_steel": "Kalená ocel s vysokým průtokem",
+              "high_flow_stainless_steel": "Nerezová ocel s vysokým průtokem",
+              "high_flow_tungsten_carbide": "Vysoce tekutý karbid wolframu",
+              "unknown": "Neznámý"
+            }
+          },
+          "nozzle_diameter": {
+            "name": "Průměr trysky"
+          },
+          "serial": {
+            "name": "Sériové číslo"
+          },
+          "max_temp": {
+            "name": "Maximální teplota"
+          },
+          "wear": {
+            "name": "Nosit"
+          },
+          "status": {
+            "name": "Postavení",
+            "state": {
+              "normal": "Normální",
+              "abnormal": "Abnormální",
+              "unknown": "Neznámý"
+            }
+          },
+          "color": {
+            "name": "Barva"
+          },
+          "filament_id": {
+            "name": "ID vlákna"
+          },
+          "filament_name": {
+            "name": "Název vlákna"
+          }
+        }
+      },
+      "airduct_mode": {
+        "name": "Režim vzduchovodu",
+        "state": {
+          "cooling": "Chlazení",
+          "heating": "Topení",
+          "laser": "Laser"
+        }
+      },
+      "drying_temperature": {
+        "name": "Teplota sušení"
+      },
+      "drying_duration": {
+        "name": "Doba sušení"
+      },
+      "drying_filament": {
+        "name": "Sušící vlákno"
+      },
+      "hotend_rack_hotend_used_time": {
+        "name": "Hotend {hotend_id} využil čas"
+      },
+      "makerworld_boosts_received": {
+        "name": "Přijaté posily"
+      },
+      "makerworld_prints_total": {
+        "name": "Tisky vč. tiskových profilů"
+      },
+      "makerworld_downloads_total": {
+        "name": "Stahování vč. tiskových profilů"
+      },
+      "makerworld_points": {
+        "name": "Body"
+      },
+      "makerworld_points_earned": {
+        "name": "Získané body"
+      },
+      "makerworld_points_spent": {
+        "name": "Utracené body"
+      },
+      "makerworld_points_exclusive": {
+        "name": "Exkluzivní body"
+      },
+      "makerworld_boost_tokens": {
+        "name": "Zvyšte tokeny"
+      },
+      "makerworld_boosts_used": {
+        "name": "Použity posilovače"
+      },
+      "makerworld_boosts_expired": {
+        "name": "Platnost posílení vypršela"
+      },
+      "makerworld_downloads": {
+        "name": "Stahování"
+      },
+      "makerworld_instance_downloads": {
+        "name": "Tisk profilu ke stažení"
+      },
+      "makerworld_prints": {
+        "name": "Tisky"
+      },
+      "makerworld_instance_prints": {
+        "name": "Tisk profilu"
+      },
+      "makerworld_designs": {
+        "name": "Publikované modely"
+      },
+      "makerworld_likes": {
+        "name": "Líbí se"
+      },
+      "makerworld_collections": {
+        "name": "Sbírá"
+      },
+      "makerworld_followers": {
+        "name": "Následovníci"
+      },
+      "makerworld_following": {
+        "name": "Následující"
+      },
+      "makerworld_level": {
+        "name": "Úroveň"
+      },
+      "active_nozzle": {
+        "name": "Aktivní tryska",
+        "state": {
+          "left": "Vlevo",
+          "right": "Právo"
+        }
+      },
+      "ams_status": {
+        "name": "Postavení",
+        "state": {
+          "idle": "Líný",
+          "changing_filament": "Výměna vlákna",
+          "heating_nozzle": "Ohřívací tryska",
+          "cutting_filament": "Řezací vlákno",
+          "pulling_back_filament": "Vytažení vlákna proudu zpět",
+          "pushing_new_filament": "Zatlačení nového vlákna",
+          "purging_old_filament": "Čištění starého vlákna",
+          "checking_position": "Kontrola polohy vlákna",
+          "rfid_identifying": "Identifikace RFID",
+          "filament_loaded": "Vlákno nabité",
+          "calibration": "Kalibrace",
+          "cold_pull": "Studený tah",
+          "self_check": "Vlastní kontrola",
+          "debug": "Ladit",
+          "unknown": "Neznámý"
+        }
+      },
+      "track_switch_input": {
+        "name": "Vstup přepínače kolejí {input_number}",
+        "state": {
+          "left": "Levá tryska",
+          "right": "Pravá tryska",
+          "empty": "Prázdný"
+        }
+      },
+      "connected_nozzle": {
+        "name": "Připojená tryska",
+        "state": {
+          "left": "Vlevo",
+          "right": "Právo",
+          "track_switch": "Traťový spínač"
+        }
+      },
+      "part_fan_speed": {
+        "name": "Rychlost ventilátoru části"
+      },
+      "left_aux_fan_speed": {
+        "name": "Rychlost levého pomocného ventilátoru"
+      },
+      "right_aux_fan_speed": {
+        "name": "Rychlost pravého pomocného ventilátoru"
+      },
+      "exhaust_fan_speed": {
+        "name": "Rychlost výfukového ventilátoru"
+      },
+      "external_storage_connection": {
+        "name": "Připojení externího úložiště",
+        "state": {
+          "connected": "Připojeno",
+          "disconnected": "Odpojeno"
+        }
+      },
+      "external_storage_total": {
+        "name": "Externí úložiště celkem"
+      },
+      "external_storage_used": {
+        "name": "Použito externí úložiště"
+      },
+      "external_storage_free": {
+        "name": "Externí úložiště zdarma"
+      },
+      "zone_temperature": {
+        "name": "Teplota zóny {zone_number}",
+        "state_attributes": {
+          "zone": {
+            "name": "Zóna"
+          },
+          "zone_id": {
+            "name": "ID zóny"
+          },
+          "slots": {
+            "name": "Sloty"
+          },
+          "dry_setting": {
+            "name": "Nastavení sušení"
+          }
+        }
+      },
+      "zone_humidity": {
+        "name": "Vlhkost zóny {zone_number}",
+        "state_attributes": {
+          "zone": {
+            "name": "Zóna"
+          },
+          "zone_id": {
+            "name": "ID zóny"
+          },
+          "slots": {
+            "name": "Sloty"
+          },
+          "dry_setting": {
+            "name": "Nastavení sušení"
+          }
+        }
+      },
+      "air_purifier_pm25": {
+        "name": "PM2,5"
+      },
+      "air_purifier_fan_speed": {
+        "name": "Rychlost ventilátoru"
+      },
+      "hotend_rack_swaptek_holder_position": {
+        "name": "Pozice swaptek (raw)"
+      },
+      "hotend_rack_swaptek_holder_state": {
+        "name": "Stav Swaptek (raw)"
+      },
+      "hotend_rack_printtool": {
+        "name": "PrintTool {tool_number}",
+        "state": {
+          "mounted": "Jízdní",
+          "docked": "Ukotveno",
+          "empty": "Prázdný"
+        },
+        "state_attributes": {
+          "tool": {
+            "name": "Nástroj"
+          },
+          "filament_diameter": {
+            "name": "Průměr vlákna"
+          },
+          "filament_name": {
+            "name": "Název vlákna"
+          },
+          "filament_type": {
+            "name": "Typ vlákna"
+          },
+          "remaining_weight_g": {
+            "name": "Zbývající hmotnost vlákna"
+          },
+          "remaining_percent": {
+            "name": "Zbývající vlákno"
+          },
+          "ams_id": {
+            "name": "ID AMS"
+          },
+          "ams_slot": {
+            "name": "Slot AMS"
+          },
+          "nozzle_diameter": {
+            "name": "Průměr trysky"
+          },
+          "nozzle_type": {
+            "name": "Typ trysky"
+          },
+          "nozzle_type_code": {
+            "name": "Kód typu trysky"
+          },
+          "max_temperature": {
+            "name": "Maximální teplota"
+          },
+          "serial": {
+            "name": "Sériové číslo"
+          },
+          "filament_id": {
+            "name": "ID vlákna"
+          },
+          "color": {
+            "name": "Barva"
+          },
+          "wear": {
+            "name": "Nosit"
+          },
+          "status_raw": {
+            "name": "Stav (nezpracovaný)"
+          }
+        }
+      },
+      "hotend_rack_printtool_temperature": {
+        "name": "Teplota PrintTool {tool_number}"
+      },
+      "hotend_rack_printtool_target_temperature": {
+        "name": "Cílová teplota PrintTool {tool_number}"
+      },
+      "hotend_rack_printtool_used_time": {
+        "name": "Čas tisku PrintTool {tool_number}"
+      },
+      "filament_inventory": {
+        "name": "Inventář vláken",
+        "state_attributes": {
+          "spools": {
+            "name": "Cívky"
+          },
+          "groups": {
+            "name": "Skupiny vláken"
+          },
+          "total_remaining_g": {
+            "name": "Celkové zbývající vlákno"
+          }
+        }
+      },
+      "processing_material": {
+        "name": "Laserový/řezací materiál"
+      },
+      "check_in_remaining": {
+        "name": "Zbývá laserové odbavení"
+      },
+      "print_elapsed_time": {
+        "name": "Vytisknout uplynulý čas"
+      },
+      "last_timelapse": {
+        "name": "Poslední časosběr"
+      },
+      "filament_change_status": {
+        "name": "Stav změny vlákna",
+        "state": {
+          "idle": "Líný",
+          "changing_filament": "Výměna vlákna",
+          "heating_nozzle": "Ohřívací tryska",
+          "cutting_filament": "Řezací vlákno",
+          "pulling_back_filament": "Vytažení vlákna proudu zpět",
+          "pushing_new_filament": "Zatlačení nového vlákna",
+          "purging_old_filament": "Čištění starého vlákna",
+          "checking_position": "Kontrola polohy vlákna",
+          "rfid_identifying": "Identifikace RFID",
+          "filament_loaded": "Vlákno nabité",
+          "calibration": "Kalibrace",
+          "cold_pull": "Studený tah",
+          "self_check": "Vlastní kontrola",
+          "debug": "Ladit",
+          "unknown": "Neznámý"
+        }
+      },
+      "filament_inventory_total_remaining": {
+        "name": "Zbývající zásoby vláken"
+      },
+      "left_extruder_tray": {
+        "name": "Levý zásobník extrudéru",
+        "state": {
+          "none": "Žádný"
+        }
+      },
+      "right_extruder_tray": {
+        "name": "Pravý zásobník extrudéru",
+        "state": {
+          "none": "Žádný"
+        }
+      },
+      "makerworld_badges": {
+        "name": "Odznaky"
+      },
+      "makerworld_featured_designs": {
+        "name": "Doporučené modely"
+      },
+      "makerworld_contest_wins": {
+        "name": "Soutěž vyhrává"
+      },
+      "makerworld_creator_membership_levels": {
+        "name": "Úrovně členství pro tvůrce"
+      },
+      "makerworld_commercial_license": {
+        "name": "Stav komerční licence"
+      },
+      "makerworld_cash_redeemable": {
+        "name": "Splatná hotovost"
+      },
+      "makerworld_wallet_balance": {
+        "name": "Zůstatek v peněžence"
+      },
+      "makerworld_wallet_income": {
+        "name": "Celkový příjem peněženky"
+      },
+      "makerworld_wallet_pending": {
+        "name": "Peněženka čekající na příjem"
+      },
+      "makerworld_wallet_transferred": {
+        "name": "Peněženka převedena"
+      },
+      "makerworld_wallet_withdrawing": {
+        "name": "Výběr peněženky"
+      },
+      "makerworld_commission_income": {
+        "name": "Příjem z provize"
+      },
+      "makerworld_exclusive_point_income": {
+        "name": "Exkluzivní bodový příjem"
+      },
+      "makerworld_model_sales_income": {
+        "name": "Modelový příjem z prodeje"
+      },
+      "panda_pwr_voltage": {
+        "name": "Napětí"
+      },
+      "panda_pwr_current": {
+        "name": "Proud"
+      },
+      "panda_pwr_power": {
+        "name": "Moc"
+      },
+      "panda_pwr_energy": {
+        "name": "Energie"
+      },
+      "panda_status_printer_state": {
+        "name": "Stav tiskárny"
+      },
+      "panda_breath_chamber_temperature": {
+        "name": "Teplota v komoře"
+      },
+      "panda_breath_heater_temperature": {
+        "name": "Teplota topného článku"
+      },
+      "panda_breath_drying_remaining_time": {
+        "name": "Zbývající doba sušení"
+      },
+      "panda_breath_heater_sensor_status": {
+        "name": "Stav čidla topení",
+        "state": {
+          "ok": "OK",
+          "open_circuit": "Otevřený okruh",
+          "short_circuit": "Zkrat"
+        }
+      },
+      "drying_blocked": {
+        "name": "Sušení blokováno",
+        "state": {
+          "none": "Nic",
+          "task_occupied": "Probíhá tisk nebo jiná úloha",
+          "insufficient_power": "Nedostatek energie",
+          "ams_busy": "AMS je zaneprázdněn",
+          "filament_at_ams_outlet": "Vlákno je ve výstupu AMS",
+          "initiating_drying": "Začíná sušení",
+          "not_supported_in_2d_mode": "Není k dispozici v režimu 2D",
+          "drying_in_progress": "Již schne",
+          "upgrading": "Probíhá aktualizace firmwaru",
+          "insufficient_power_need_plugin_power": "Nedostatek energie: je potřeba zásuvné napájení",
+          "closing_drying": "Sušení se zastavuje",
+          "filament_at_ams_outlet_manual_unload": "Vlákno je ve výstupu AMS: vyjměte jej ručně",
+          "unknown": "Neznámý důvod"
+        }
+      }
+    },
+    "camera": {
+      "camera": {
+        "name": "Kamera"
+      }
+    },
+    "switch": {
+      "camera": {
+        "name": "Povolit kameru"
+      },
+      "imagecamera": {
+        "name": "Použít kameru obrazového senzoru"
+      },
+      "prompt_sound": {
+        "name": "Povolit zvukové upozornění"
+      },
+      "ams_heater_drying": {
+        "name": "Režim sušení ohřívače"
+      },
+      "ams_heater_power": {
+        "name": "Výkon ohřívače"
+      },
+      "panda_pwr_power_output": {
+        "name": "Výstupní výkon"
+      },
+      "panda_pwr_usb_output": {
+        "name": "USB výstup"
+      },
+      "panda_status_idle_light": {
+        "name": "Nečinné světlo"
+      },
+      "panda_breath_power": {
+        "name": "Ohřívač"
+      },
+      "panda_breath_drying": {
+        "name": "Sušení vlákna"
+      }
+    },
+    "update": {
+      "firmware_update": {
+        "name": "Aktualizace firmwaru"
+      }
+    }
+  },
+  "selector": {
+    "configuration_type": {
+      "options": {
+        "bambu": "Bambu Lab cloud",
+        "lan": "LAN Režim",
+        "makerworld": "Účet MakerWorld",
+        "ams_heater": "Externí ohřívač nebo sušička AMS (chytrá zástrčka)",
+        "filament_inventory": "Inventář vláken",
+        "panda_devices": "Zařízení BIQU Panda (Breath, Status, PWR)",
+        "account_printers": "Tiskárny na vašem účtu Bambu"
+      }
+    }
+  },
+  "issues": {
+    "authentication_failed": {
+      "title": "Ověření selhalo",
+      "description": "Pokus o připojení k Bambu Lab pro {device} selhal. Znovu nakonfigurujte integraci a zadejte nové přihlašovací údaje."
+    },
+    "no_external_storage": {
+      "title": "USB nebo SD karta nebyla detekována",
+      "description": "{device} nemá připojené USB ani SD kartu. To je potřeba pro všechny funkce, které závisí na FTP připojení k tiskárně, jako je obrázek obálky, přeskakování objektů a historie tisku."
+    },
+    "live_view_disabled": {
+      "title": "Živý náhled zakázán",
+      "description": "{device} má v nastavení tiskárny zakázán živý náhled. Pro použití funkcí kamery jej prosím povolte."
+    },
+    "mqtt_encryption_enabled": {
+      "title": "Šifrování MQTT povoleno",
+      "description": "{device} je připojen ke cloudu se zapnutým šifrováním MQTT. Touto integrací lze ovládat pouze světlo. Všechny ostatní ovládací prvky jsou nedostupné. Aby bylo možné tiskárnu ovládat z Home Assistant, musí být nastavena do vývojářského LAN režimu."
+    },
+    "hybrid_mode_blocking": {
+      "title": "Hybridní připojení blokuje ovládání",
+      "description": "{device} je připojeno ke cloudu, ale s místním připojením mqtt integrací. To blokuje nastavení teplot a opakovaný tisk z historie. Přepněte připojení na čistý cloud, abyste měli plnou kontrolu."
+    },
+    "access_code_rejected": {
+      "title": "Přístupový kód zamítnut",
+      "description": "Tiskárna odmítla nakonfigurovaný přístupový kód pro {device}. To obvykle znamená, že kód byl znovu vygenerován, například obnovením továrního nastavení. Přečtěte si nový přístupový kód z obrazovky nastavení sítě tiskárny a překonfigurujte s ním integraci."
+    },
+    "file_cache_not_persistent": {
+      "title": "Složka médií není na trvalém úložišti",
+      "description": "Složka médií `{media_dir}` aplikace Home Assistant není na připojeném svazku, takže při opětovném vytvoření kontejneru je vše v ní ztraceno, například při aktualizaci aplikace Home Assistant. Tiskový soubor Bambu Lab a mezipaměť timelapse jsou proto místo toho uchovávány v `{cache_dir}`, kde se nezobrazují v prohlížeči médií a jsou zahrnuty v zálohách konfigurace.\n\nChcete-li zachovat mezipaměť ve složce médií, namapujte `{media_dir}` na složku na hostiteli (pro Docker přidejte svazek, jako je `-v /cesta/na/hostitel:{media_dir}`) a restartujte Home Assistant. Mezipaměť se tam přesune automaticky a tato zpráva zmizí."
+    },
+    "printer_not_on_account": {
+      "title": "{name} již není na vašem účtu Bambu",
+      "description": "Tiskárna {name} ({serial}) nebyla v seznamu tiskáren vašeho účtu Bambu. Pokud jste jej odstranili z účtu, odstraňte jeho záznam z integrace Bambu Lab. Pokud je stále váš, zkontrolujte, zda je vázán na stejný účet."
+    }
+  }
+}

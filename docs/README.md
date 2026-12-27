@@ -255,6 +255,11 @@ Marketplace component.
 ConnectLife is vendored at `config/custom_components/connectlife/` (v1.5.0) and is configured under
 **Settings → Devices & services → Add integration → ConnectLife**.
 
+Bambu Lab is vendored at `config/custom_components/bambu_lab/` (v3.0.2) and is configured under
+**Settings → Devices & services → Bambu Lab** in Bambu Cloud mode. Its `MQTT Encryption Enabled`
+repair is ignored because cloud mode keeps Bambu Handy working while newer firmware restricts
+third-party controls.
+
 ## Home Sweet Home Agent conversation adapter
 
 Assist text and voice requests use the tracked custom integration at

@@ -78,7 +78,8 @@ The image is consumed by the `home-sweet-lab` cluster. That repository seeds the
 volume. The image package must stay public so the cluster can pull it without credentials.
 
 The image also contains the tracked custom integrations under `config/custom_components/`:
-`home_sweet_home_agent/` (Assist adapter) and `connectlife/` (ConnectLife appliances).
+`home_sweet_home_agent/` (Assist adapter), `connectlife/` (ConnectLife appliances), and
+`bambu_lab/` (Bambu Lab 3D printer).
 `COPY config/ /config-seed/` includes them automatically, and the cluster seed installs them into
 `/config/custom_components/` on pod start. Rebuild the image and let Flux roll out the new tag after
 changing a tracked integration; `.storage`, databases, and backups on the PVC are preserved.
@@ -110,7 +111,8 @@ config/
 ├── scenes.yaml          # Named device states
 └── custom_components/
     ├── home_sweet_home_agent/   # Assist conversation adapter
-    └── connectlife/             # ConnectLife appliances (vendored v1.5.0)
+    ├── connectlife/             # ConnectLife appliances (vendored v1.5.0)
+    └── bambu_lab/               # Bambu Lab 3D printer (vendored v3.0.2)
 ```
 
 Runtime state, databases, media, and credentials belong in the Home Assistant data directory and
@@ -168,6 +170,17 @@ are included in state bundles.
 Updates replace the vendored files with the newer release and rebuild the image. Do not update it
 from the Marketplace: the seed restores the tracked version on the next pod start, so the Marketplace
 copy would be overwritten.
+
+## Bambu Lab integration
+
+`config/custom_components/bambu_lab/` vendors Bambu Lab v3.0.2 from
+[`greghesp/ha-bambulab`](https://github.com/greghesp/ha-bambulab). The seed installs it on pod start,
+so a rebuilt or new instance loads it automatically instead of depending on a Marketplace install.
+
+The printer stays in Bambu Cloud mode so the Bambu Handy app keeps working. Newer firmware requires
+signed MQTT commands in cloud mode, so the integration can read status and control the chamber light
+but not other printer controls. The `MQTT Encryption Enabled` repair is therefore expected and is
+ignored on the instance; dismiss it again if a blocked control action recreates it.
 
 ## Quality checks
 

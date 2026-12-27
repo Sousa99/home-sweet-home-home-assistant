@@ -1,0 +1,1568 @@
+{
+  "device_automation": {
+    "trigger_type": {
+      "event_print_canceled": "Impressió cancel·lada",
+      "event_print_failed": "Impressió fallida",
+      "event_print_finished": "Impressió finalitzada",
+      "event_print_started": "Impressió iniciada",
+      "event_print_error": "Error d'impressió",
+      "event_print_error_cleared": "Error d'impressió esborrat",
+      "event_printer_error": "Error d'HMS",
+      "event_printer_error_cleared": "Error d'HMS esborrat",
+      "event_printer_missing_sdcard": "Falta la targeta SD",
+      "event_timelapse_downloaded": "Timelapse descarregat",
+      "event_print_layer_changed": "S'ha canviat la capa d'impressió",
+      "event_active_tray_changed": "S'ha canviat la safata activa",
+      "event_print_paused": "Impressió en pausa"
+    }
+  },
+  "config": {
+    "abort": {
+      "already_configured": "El dispositiu ja estava configurat",
+      "no_printers": "No s'han trobat impressores configurades al compte.",
+      "cloudflare": "Cloudflare ha bloquejat l'intent de connexió.",
+      "curl_unavailable": "La llibreria curl_cffi no està disponible.",
+      "no_working_credentials": "No hi ha cap credencial d'impressora de Bambu Cloud disponible per a aquest compte.",
+      "reconfigure_not_supported": "Només es poden reconfigurar d'aquesta manera les entrades del compte MakerWorld.",
+      "reconfigure_successful": "S'han actualitzat les credencials de MakerWorld.",
+      "device_not_found": "Aquesta impressora no es troba al compte de Bambu Cloud. Torneu-ho a provar i inicieu la sessió amb el compte al qual està vinculada la impressora.",
+      "device_list_failed": "No s'ha pogut obtenir la llista d'impressores de Bambu Cloud. Comproveu el registre de Home Assistant i torneu-ho a provar.",
+      "already_configured_updated": "Aquesta impressora ja està configurada. S'han actualitzat la seva adreça i codi d'accés."
+    },
+    "error": {
+      "cannot_connect": "Error de connexió. Revisa les credencials.",
+      "invalid_auth": "Autenticació invàlida.",
+      "unknown": "Error inesperat.",
+      "code_needed": "S'ha de proporcionar el codi de verificació.",
+      "verifyCode": "Cal un codi de verificació. Comproveu el vostre correu electrònic o telèfon.",
+      "code_expired": "El codi de verificació ha caducat. S'ha sol·licitat un codi nou. Comproveu el vostre correu electrònic o telèfon.",
+      "code_incorrect": "El codi de verificació és incorrecte. Si us plau, introdueix-lo de nou.",
+      "tfaCode": "Cal codi 2FA. Si us plau, introdueix-ho.",
+      "cannot_connect_local_timeout": "No s'ha pogut connectar. La connexió s'ha esgotat.",
+      "cannot_connect_local_access_denied": "No s'ha pogut connectar. Accés denegat: comproveu el codi d'accés.",
+      "cannot_connect_local_incorrect_serial": "No s'ha pogut connectar. La connexió va ser tancada per la impressora: comproveu el número de sèrie.",
+      "cannot_connect_local_incorrect_address": "No s'ha pogut connectar. Connexió rebutjada: comproveu l'adreça IP.",
+      "cannot_connect_local_address_unreachable": "No s'ha pogut connectar. Adreça inaccessible: comproveu la connexió de xarxa.",
+      "cannot_connect_cloud_timeout": "S'ha esgotat el temps d'intent de connectar-se al núvol de Bambu Lab.",
+      "cannot_connect_cloud_access_denied": "Accés denegat pel núvol de Bambu Lab.",
+      "cannot_connect_cloud_connection_refused": "Connexió rebutjada pel núvol de Bambu Lab.",
+      "cannot_connect_cloud_address_unreachable": "L'adreça del núvol de Bambu Lab no és accessible.",
+      "cannot_connect_cloud_unknown": "Error desconegut en connectar-se al núvol de Bambu Lab.",
+      "cannot_connect_local_unknown": "No s'ha pogut connectar. Comproveu la configuració proporcionada.",
+      "tfa_csrf_fallback": "Actualment, el punt final d'autenticació de dos factors de Bambu Lab està rebutjant sol·licituds. S'ha enviat un codi de verificació al vostre correu electrònic o telèfon; introduïu-lo a continuació.",
+      "incorrect_password": "Bambu Lab va rebutjar la contrasenya. Aquesta ha de ser la contrasenya del compte de Bambu Lab, que és independent de la contrasenya de Google, Apple o Facebook. Si no en teniu cap, deixeu la contrasenya en blanc per iniciar sessió amb un codi de verificació."
+    },
+    "step": {
+      "user": {
+        "description": "La configuració a través del núvol Bambu Lab és la més senzilla i ràpida. Els comptes de xarxes socials sense contrasenya no són compatibles.\n\rTambé podeu reutilitzar les credencials d'autenticació que funcionen d'altres impressores. En cas de trobar-los, es mostraran a l'adreça de correu electrònic.\n\rO podeu connectar-vos proporcionant manualment els detalls de connexió local de la impressora. Això és necessari per a una impressora en mode Lan.",
+        "data": {
+          "printer_mode": "Mode de configuració de la impressora:"
+        }
+      },
+      "Bambu": {
+        "title": "Connexió al núvol de Bambu Lab",
+        "description": "Si us plau, proporciona les teves credencials de Bambu Lab:",
+        "data": {
+          "region": "Regió del compte:",
+          "email": "Direcció de Correu Electrònic o Número de Telèfon",
+          "password": "Contrasenya",
+          "newCode": "Sol·licita un codi nou",
+          "verifyCode": "Codi de verificació per correu electrònic o telèfon",
+          "tfaCode": "Codi d'autenticació de dos factors"
+        },
+        "data_description": {
+          "password": "Deixa en blanc per iniciar sessió amb un codi de verificació enviat al teu correu electrònic o telèfon, per exemple, si inicies sessió a Bambu Lab amb Google, Apple o Facebook."
+        }
+      },
+      "Bambu_Choose_Device": {
+        "title": "Selecció d'Impresora",
+        "data": {
+          "serial": "Trieu la impressora per afegir:"
+        }
+      },
+      "Bambu_Lan": {
+        "title": "Configuració de Connexió Local",
+        "description": "Podeu triar connectar-vos directament a la impressora mqtt en lloc del núvol Bambu Lab. Això dóna resistència a les interrupcions del núvol de Bambu Lab, però Bambu Lab ha restringit el control de la impressora quan està en aquest mode híbrid, de manera que alguns controls no estaran disponibles.\n\rIndependentment d'aquesta elecció, la integració obtindrà l'adreça IP de la impressora del núvol Bambu Lab i confirmarà que es pot connectar a ella, ja que això és necessari per a la càmera, l'historial d'impressió i el suport de timelapse. Si la vostra impressora no és accessible al vostre Home Assistant, podeu desactivar aquesta comprovació, però perdràs aquestes funcions.",
+        "data": {
+          "local_mqtt": "Connecteu-vos directament a la impressora mqtt:",
+          "host": "Adreça IP Local de la Impressora:",
+          "access_code": "Codi d'accés:",
+          "usage_hours": "Quantitat d'hores d'ús (opcional):",
+          "print_cache_count": "Nombre de models a la memòria cau a l'assistent domèstic (-1 per a il·limitada):",
+          "timelapse_cache_count": "Nombre de vídeos de Timelapse a Cache to Home Assistant (-1 per a il·limitats):",
+          "skip_local_mqtt": "Omet la prova de connexió mqtt local (no recomanat):",
+          "print_cache_max_mb": "Mida total màxima dels models a la memòria cau en MB (0 sense límit de mida):"
+        },
+        "sections": {
+          "advanced": {
+            "name": "Opcions avançades",
+            "description": "Aquestes opcions només són necessàries si teniu una configuració no estàndard.",
+            "data": {
+              "disable_ssl_verify": "Desactiva la verificació SSL",
+              "enable_firmware_update": "Activa l'assistència d'actualització del firmware",
+              "register_cards": "Afegiu les targetes Bambu Lab als recursos del tauler (es queden mentre qualsevol impressora ho tingui activada):"
+            }
+          }
+        }
+      },
+      "Lan": {
+        "title": "Quantitat d'hores d'ús (opcional)",
+        "description": "Si us plau, proporciona l'adreça IP local de la impressora, el número de sèrie i el codi d'accés. El codi d'accés el pots trobar a la pantalla de la impressora, a la configuració de xarxa (WLAN). El número de sèrie (SN) el pots trobar a la configuració del dispositiu.",
+        "data": {
+          "serial": "Número de Serie:",
+          "host": "Adreça IP Local de la Impressora:",
+          "access_code": "Codi d'accés:",
+          "usage_hours": "Quantitat d'hores d'ús (opcional):",
+          "print_cache_count": "Nombre de models a la memòria cau a l'assistent domèstic (-1 per a il·limitada):",
+          "timelapse_cache_count": "Nombre de vídeos de Timelapse a Cache to Home Assistant (-1 per a il·limitats):",
+          "print_cache_max_mb": "Mida total màxima dels models a la memòria cau en MB (0 sense límit de mida):"
+        },
+        "sections": {
+          "advanced": {
+            "name": "Opcions avançades",
+            "description": "Aquestes opcions només són necessàries si teniu una configuració no estàndard.",
+            "data": {
+              "disable_ssl_verify": "Desactiva la verificació SSL",
+              "enable_firmware_update": "Activa l'assistència d'actualització del firmware",
+              "register_cards": "Afegiu les targetes Bambu Lab als recursos del tauler (es queden mentre qualsevol impressora ho tingui activada):"
+            }
+          }
+        }
+      },
+      "makerworld": {
+        "title": "Compte de MakerWorld",
+        "description": "Utilitzeu les credencials de Bambu Cloud que funcionin des d'una entrada d'impressora existent. No es requereix cap inici de sessió addicional.",
+        "data": {
+          "username": "Compte Bambu:"
+        }
+      },
+      "filament_inventory": {
+        "title": "Inventari de filaments",
+        "description": "Utilitzeu les credencials de Bambu Cloud que funcionin des d'una entrada d'impressora existent. No es requereix cap inici de sessió addicional.",
+        "data": {
+          "username": "Compte Bambu:",
+          "credential_source": "Font de la credencial:",
+          "filament_inventory_interval": "Interval d'actualització de l'inventari de filaments (minuts):"
+        }
+      },
+      "account_printer": {
+        "title": "Vols afegir {name}?",
+        "description": "La impressora {name} ({model}) es troba al compte de Bambu que Home Assistant ja utilitza. Vols afegir-lo en mode núvol amb el mateix inici de sessió?"
+      }
+    },
+    "flow_title": "{name}"
+  },
+  "options": {
+    "abort": {
+      "cloudflare": "Cloudflare ha bloquejat l'intent de connexió.",
+      "curl_unavailable": "La llibreria curl_cffi no està disponible.",
+      "no_working_credentials": "No hi ha cap credencial d'impressora de Bambu Cloud disponible per a aquest compte.",
+      "no_ams": "Encara no s'ha identificat cap AMS en aquesta impressora. Espereu que la impressora es connecti i informi de les seves unitats AMS i, a continuació, torneu-ho a provar.",
+      "device_not_found": "Aquesta impressora no es troba al compte de Bambu Cloud. Torneu-ho a provar i inicieu la sessió amb el compte al qual està vinculada la impressora.",
+      "device_list_failed": "No s'ha pogut obtenir la llista d'impressores de Bambu Cloud. Si el vostre inici de sessió desat ha caducat, torneu a configurar-lo i seleccioneu Bambu Lab cloud per iniciar la sessió. En cas contrari, comproveu el registre de Home Assistant i torneu-ho a provar."
+    },
+    "error": {
+      "cannot_connect": "Error de connexió.",
+      "invalid_auth": "Autenticació invàlida.",
+      "unknown": "Error inesperat.",
+      "code_needed": "S'ha de proporcionar el codi de verificació.",
+      "verifyCode": "Cal un codi de verificació. Comproveu el vostre correu electrònic o telèfon.",
+      "code_expired": "El codi de verificació ha caducat. S'ha sol·licitat un codi nou. Comproveu el vostre correu electrònic o telèfon.",
+      "code_incorrect": "El codi de verificació era incorrecte. Si us plau, introdueix-lo de nou.",
+      "tfaCode": "Cal codi 2FA. Si us plau, introdueix-lo.",
+      "cannot_connect_local_timeout": "No s'ha pogut connectar. La connexió s'ha esgotat.",
+      "cannot_connect_local_access_denied": "No s'ha pogut connectar. Accés denegat: comproveu el codi d'accés.",
+      "cannot_connect_local_incorrect_serial": "No s'ha pogut connectar. La connexió va ser tancada per la impressora: comproveu el número de sèrie.",
+      "cannot_connect_local_incorrect_address": "No s'ha pogut connectar. Connexió rebutjada: comproveu l'adreça IP.",
+      "cannot_connect_local_address_unreachable": "No s'ha pogut connectar. Adreça inaccessible: comproveu la connexió de xarxa.",
+      "cannot_connect_cloud_timeout": "S'ha esgotat el temps d'intent de connectar-se al núvol de Bambu Lab.",
+      "cannot_connect_cloud_access_denied": "Accés denegat pel núvol de Bambu Lab.",
+      "cannot_connect_cloud_connection_refused": "Connexió rebutjada pel núvol de Bambu Lab.",
+      "cannot_connect_cloud_address_unreachable": "L'adreça del núvol de Bambu Lab no és accessible.",
+      "cannot_connect_cloud_unknown": "Error desconegut en connectar-se al núvol de Bambu Lab.",
+      "cannot_connect_local_unknown": "No s'ha pogut connectar. Comproveu la configuració proporcionada.",
+      "tfa_csrf_fallback": "Actualment, el punt final d'autenticació de dos factors de Bambu Lab està rebutjant sol·licituds. S'ha enviat un codi de verificació al vostre correu electrònic o telèfon; introduïu-lo a continuació.",
+      "incorrect_password": "Bambu Lab va rebutjar la contrasenya. Aquesta ha de ser la contrasenya del compte de Bambu Lab, que és independent de la contrasenya de Google, Apple o Facebook. Si no en teniu cap, deixeu la contrasenya en blanc per iniciar sessió amb un codi de verificació.",
+      "saved_login_failed": "Bambu Cloud no va acceptar l'inici de sessió desat per a aquesta impressora. Trieu el núvol Bambu Lab per iniciar la sessió de nou o el mode Lan per mantenir la impressora només en una connexió local.",
+      "panda_cannot_connect": "Cap dispositiu d'aquest tipus no va respondre a aquesta adreça. Comproveu l'adreça IP o el nom d'amfitrió i que estigui a la mateixa xarxa.",
+      "panda_invalid_host": "Introduïu només l'adreça IP o el nom d'amfitrió, per exemple 192.168.1.50.",
+      "panda_duplicate_host": "Cada dispositiu Panda necessita la seva pròpia adreça."
+    },
+    "step": {
+      "init": {
+        "title": "Ajusta la configuració de connexió",
+        "description": "La configuració a través del núvol Bambu Lab és la més senzilla i ràpida. Els comptes de xarxes socials sense contrasenya no són compatibles.\n\rTambé podeu reutilitzar les credencials d'autenticació que funcionen d'altres impressores. En cas de trobar-los, es mostraran a l'adreça de correu electrònic.\n\rO podeu connectar-vos proporcionant manualment els detalls de connexió local de la impressora. Això és necessari per a una impressora en mode Lan.",
+        "data": {
+          "printer_mode": "Mode de configuració de la impressora:"
+        }
+      },
+      "Bambu": {
+        "title": "Connexió al núvol de Bambu Lab",
+        "description": "Si us plau, proporciona les teves credencials de Bambu Lab:",
+        "data": {
+          "region": "Regió del compte:",
+          "email": "Adreça de Correu Electrònic o Número de Telèfon",
+          "password": "Contrasenya",
+          "newCode": "Sol·licita un codi nou",
+          "verifyCode": "Codi de verificació per correu electrònic o telèfon",
+          "tfaCode": "Codi d'autenticació de dos factors"
+        },
+        "data_description": {
+          "password": "Deixa en blanc per iniciar sessió amb un codi de verificació enviat al teu correu electrònic o telèfon, per exemple, si inicies sessió a Bambu Lab amb Google, Apple o Facebook."
+        }
+      },
+      "Bambu_Lan": {
+        "title": "Ajusta la configuració de connexió",
+        "description": "Podeu triar connectar-vos directament a la impressora mqtt en lloc del núvol Bambu Lab. Això dóna resistència a les interrupcions del núvol de Bambu Lab, però Bambu Lab ha restringit el control de la impressora quan està en aquest mode híbrid, de manera que alguns controls no estaran disponibles.\n\rIndependentment d'aquesta elecció, la integració obtindrà l'adreça IP de la impressora del núvol Bambu Lab i confirmarà que es pot connectar a ella, ja que això és necessari per a la càmera, l'historial d'impressió i el suport de timelapse. Si la vostra impressora no és accessible al vostre Home Assistant, podeu desactivar aquesta comprovació, però perdràs aquestes funcions.",
+        "data": {
+          "serial": "Ajusteu la configuració per a:",
+          "host": "Adreça IP Local de la Impressora:",
+          "access_code": "Codi d'accés:",
+          "local_mqtt": "Connecteu-vos directament a la impressora mqtt:",
+          "usage_hours": "Quantitat d'hores d'ús (opcional):",
+          "print_cache_count": "Nombre de models a la memòria cau a l'assistent domèstic (-1 per a il·limitada):",
+          "timelapse_cache_count": "Nombre de vídeos de Timelapse a Cache to Home Assistant (-1 per a il·limitats):",
+          "skip_local_mqtt": "Omet la prova de connexió mqtt local (no recomanat):",
+          "print_cache_max_mb": "Mida total màxima dels models a la memòria cau en MB (0 sense límit de mida):"
+        },
+        "sections": {
+          "advanced": {
+            "name": "Opcions avançades",
+            "description": "Aquestes opcions avançades són una funcionalitat precoç o arriscada. Llegiu la documentació i utilitzeu -les pel vostre propi risc.",
+            "data": {
+              "disable_ssl_verify": "Desactiva la verificació SSL",
+              "enable_firmware_update": "Activa l'assistència d'actualització del firmware",
+              "register_cards": "Afegiu les targetes Bambu Lab als recursos del tauler (es queden mentre qualsevol impressora ho tingui activada):"
+            }
+          }
+        }
+      },
+      "Lan": {
+        "title": "Connexió a Mode LAN",
+        "description": "Introdueix l'adreça IP local de la impressora i el codi d'accés. El codi d'accés el podeu trobar a la pantalla de la impressora, a la configuració de xarxa (WLAN).",
+        "data": {
+          "host": "Adreça IP Local de la Impressora:",
+          "access_code": "Codi d'accés:",
+          "usage_hours": "Quantitat d'hores d'ús (opcional):",
+          "print_cache_count": "Nombre de models a la memòria cau a l'assistent domèstic (-1 per a il·limitada):",
+          "timelapse_cache_count": "Nombre de vídeos de Timelapse a Cache to Home Assistant (-1 per a il·limitats):",
+          "print_cache_max_mb": "Mida total màxima dels models a la memòria cau en MB (0 sense límit de mida):"
+        },
+        "sections": {
+          "advanced": {
+            "name": "Opcions avançades",
+            "description": "Aquestes opcions avançades són una funcionalitat precoç o arriscada. Llegiu la documentació i utilitzeu -les pel vostre propi risc.",
+            "data": {
+              "disable_ssl_verify": "Desactiva la verificació SSL",
+              "enable_firmware_update": "Activa l'assistència d'actualització del firmware",
+              "register_cards": "Afegiu les targetes Bambu Lab als recursos del tauler (es queden mentre qualsevol impressora ho tingui activada):"
+            }
+          }
+        }
+      },
+      "ams_heater": {
+        "title": "Escalfador o assecador AMS extern",
+        "description": "Els escalfadors i assecadors AMS addicionals, com ara l'escalfador SUNLU AMS i EIBOS Sèrie X (Dyas/Tetras) no tenen connexió de xarxa, de manera que Home Assistant en controla un canviant l'endoll intel·ligent des del qual s'alimenta.\n\nTrieu aquest endoll per a cada AMS que tingui instal·lat un escalfador o deixeu-lo buit. Cada AMS enllaçat obté entitats de mode d'assecat de l'escalfador, potència de l'escalfador, llindar d'humitat, tall de temperatura i límit de temps d'execució.\n\nConfigureu l'escalfador o l'assecadora perquè comenci a escalfar quan estigui encès, de manera que canviar l'endoll comença a assecar-se."
+      },
+      "makerworld": {
+        "title": "Compte de MakerWorld",
+        "description": "Utilitzeu les credencials de Bambu Cloud que funcionin des d'una entrada d'impressora existent. No es requereix cap inici de sessió addicional.",
+        "data": {
+          "username": "Compte Bambu:",
+          "credential_source": "Compte Bambu:"
+        }
+      },
+      "filament_inventory": {
+        "title": "Inventari de filaments",
+        "description": "Utilitzeu les credencials de Bambu Cloud que funcionin des d'una entrada d'impressora existent. No es requereix cap inici de sessió addicional.",
+        "data": {
+          "username": "Compte Bambu:",
+          "credential_source": "Font de la credencial:",
+          "filament_inventory_interval": "Interval d'actualització de l'inventari de filaments (minuts):"
+        }
+      },
+      "panda_devices": {
+        "title": "Dispositius BIQU Panda",
+        "description": "Introduïu l'adreça IP o el nom d'amfitrió de cada dispositiu BIQU Panda per mostrar-lo i controlar-lo amb aquesta impressora. Deixa un camp buit per desenllaçar aquest dispositiu.\n\nAquests dispositius no tenen contrasenya a la seva connexió local, així que només utilitzeu-la en una xarxa de confiança. El Panda Sense Pro no apareix a la llista perquè informa al propi Home Assistant mitjançant MQTT.",
+        "data": {
+          "panda_breath_host": "Escalfador de cambra Panda Breath",
+          "panda_status_host": "Llum Panda Status o Panda Aura",
+          "panda_pwr_host": "Interruptor d'alimentació Panda PWR"
+        },
+        "data_description": {
+          "panda_breath_host": "Per exemple, 192.168.1.50 o PandaBreath.local",
+          "panda_pwr_host": "Normalment l'interruptor al qual està connectada la impressora. Si apagueu la seva sortida d'energia, la impressora s'apaga."
+        }
+      },
+      "account_printers": {
+        "title": "Impressores al vostre compte Bambu",
+        "description": "Home Assistant comprova el vostre compte de Bambu una vegada al dia si hi ha impressores que encara no estiguin configurades i us ofereix cadascuna a Discovered perquè les afegiu.\n\nActiva aquesta opció per afegir-les automàticament, en mode núvol amb l'inici de sessió d'aquesta impressora. La configuració s'aplica a totes les impressores d'aquest compte Bambu.",
+        "data": {
+          "auto_add_account_printers": "Afegeix noves impressores automàticament"
+        }
+      }
+    }
+  },
+  "entity": {
+    "binary_sensor": {
+      "door_open": {
+        "name": "Porta de la carcassa"
+      },
+      "timelapse": {
+        "name": "Gravant timelapse"
+      },
+      "hms_errors": {
+        "name": "Errors HMS"
+      },
+      "print_error": {
+        "name": "Error d'impressió"
+      },
+      "online": {
+        "name": "En línia"
+      },
+      "firmware_update": {
+        "name": "Actualització de Firmware"
+      },
+      "extruder_filament_state": {
+        "name": "Estat de filament d'extrús"
+      },
+      "developer_lan_mode": {
+        "name": "Mode LAN desenvolupador"
+      },
+      "mqtt_encryption": {
+        "name": "Firmware de xifrat MQTT"
+      },
+      "active_ams": {
+        "name": "Activa"
+      },
+      "drying": {
+        "name": "Assecatge"
+      },
+      "hybrid_mode_blocks_control": {
+        "name": "Control híbrid de blocs MQTT"
+      },
+      "left_extruder_filament_state": {
+        "name": "Filament de l'extrusora esquerre"
+      },
+      "right_extruder_filament_state": {
+        "name": "Filament extrusor dret"
+      },
+      "top_cover_open": {
+        "name": "Coberta superior"
+      },
+      "p1s_upgrade_installed": {
+        "name": "Kit d'actualització P1S instal·lat"
+      }
+    },
+    "button": {
+      "pause": {
+        "name": "Pausar la impressió"
+      },
+      "resume": {
+        "name": "Continuar la impressió"
+      },
+      "stop": {
+        "name": "Aturar la impressió"
+      },
+      "refresh": {
+        "name": "Força l'actualització de les dades"
+      },
+      "dev": {
+        "name": "Anterioritat"
+      },
+      "buzzer_silence": {
+        "name": "Buzzer - Silenci"
+      },
+      "buzzer_fire_alarm": {
+        "name": "Buzzer: alarma d'incendi"
+      },
+      "buzzer_beeping": {
+        "name": "Buzzer: beeping"
+      },
+      "hotend_rack_raise": {
+        "name": "Aixecar el bastidor"
+      },
+      "hotend_rack_lower": {
+        "name": "Bastidor inferior"
+      },
+      "retry_load_filament": {
+        "name": "Torna a provar de carregar el filament"
+      },
+      "done_load_filament": {
+        "name": "Filament carregat"
+      }
+    },
+    "fan": {
+      "chamber_fan": {
+        "name": "Ventilador de la carcassa"
+      },
+      "part_fan": {
+        "name": "Ventilador parcial"
+      },
+      "left_aux_fan": {
+        "name": "Ventilador auxiliar esquerre"
+      },
+      "right_aux_fan": {
+        "name": "Ventilador auxiliar dret"
+      },
+      "exhaust_fan": {
+        "name": "Ventilador d'escapament"
+      },
+      "air_purifier": {
+        "name": "Purificador d'aire",
+        "state_attributes": {
+          "preset_mode": {
+            "state": {
+              "auto": "Automàtic",
+              "silent": "En silenci",
+              "standard": "Estàndard",
+              "max": "Màx"
+            }
+          }
+        }
+      }
+    },
+    "image": {
+      "p1p_camera": {
+        "name": "Cáàmara"
+      },
+      "cover_image": {
+        "name": "Imatge de portada"
+      },
+      "pick_image": {
+        "name": "Trieu la imatge"
+      },
+      "print_snapshot": {
+        "name": "Imprimeix una instantània"
+      }
+    },
+    "light": {
+      "chamber_light": {
+        "name": "Llum de la carcassa"
+      },
+      "camera_light": {
+        "name": "Llum de la càmera"
+      },
+      "heatbed_light": {
+        "name": "Llum de calor"
+      }
+    },
+    "number": {
+      "target_bed_temperature": {
+        "name": "Temperatura objectiu del llit"
+      },
+      "target_nozzle_temperature": {
+        "name": "Temperatura objectiu del broquet"
+      },
+      "target_chamber_temperature": {
+        "name": "Temperatura objectiu de la cambra"
+      },
+      "ams_heater_humidity_on": {
+        "name": "Humitat d'encesa de l'escalfador"
+      },
+      "ams_heater_humidity_off": {
+        "name": "Humitat d'apagada de l'escalfador"
+      },
+      "ams_heater_max_temperature": {
+        "name": "Tall de temperatura de l'escalfador"
+      },
+      "ams_heater_max_runtime": {
+        "name": "Temps de funcionament màxim de l'escalfador"
+      },
+      "print_snapshot_interval": {
+        "name": "Interval d'impressió de la instantània"
+      },
+      "panda_breath_target_temperature": {
+        "name": "Temperatura objectiu"
+      },
+      "panda_breath_auto_trigger_bed_temperature": {
+        "name": "Activador de la temperatura del llit en mode automàtic"
+      },
+      "panda_breath_drying_temperature": {
+        "name": "Temperatura d'assecat"
+      },
+      "panda_breath_drying_time": {
+        "name": "Temps d'assecat"
+      }
+    },
+    "select": {
+      "printing_speed": {
+        "name": "Velocitat d'impressió",
+        "state": {
+          "silent": "silenciós",
+          "standard": "Estàndar",
+          "sport": "Sport",
+          "ludicrous": "Ludicrous"
+        }
+      },
+      "airduct_mode": {
+        "name": "Mode conducte d'aire",
+        "state": {
+          "cooling": "Refrigeració",
+          "heating": "Calefacció"
+        }
+      },
+      "liveview_camera": {
+        "name": "Càmera de visualització en directe",
+        "state": {
+          "main": "Càmera principal",
+          "birdseye": "Càmera BirdsEye"
+        }
+      },
+      "panda_status_light_effect": {
+        "name": "Efecte de llum",
+        "state": {
+          "music": "Música",
+          "h2d": "H2D"
+        }
+      },
+      "panda_breath_mode": {
+        "name": "Mode",
+        "state": {
+          "auto": "Automàtic",
+          "always_on": "Sempre encès",
+          "filament_drying": "Assecat de filaments"
+        }
+      }
+    },
+    "sensor": {
+      "tool_module": {
+        "name": "Mòdul d'eines",
+        "state": {
+          "none": "No muntat",
+          "cutter": "Tallador",
+          "laser10": "Làser (10W)",
+          "laser40": "Làser (40W)"
+        }
+      },
+      "wifi_signal": {
+        "name": "Senyal Wi-Fi"
+      },
+      "bed_temp": {
+        "name": "Temperatura del llit"
+      },
+      "target_bed_temp": {
+        "name": "Temperatura objectiu del llit"
+      },
+      "chamber_temp": {
+        "name": "Temperatura de la carcassa"
+      },
+      "target_nozzle_temp": {
+        "name": "Temperatura objectiu del broquet"
+      },
+      "nozzle_temp": {
+        "name": "Temperatura del broquet"
+      },
+      "chamber_fan_speed": {
+        "name": "Velocitat del ventilador de la carcassa"
+      },
+      "heatbreak_fan_speed": {
+        "name": "Velocitat del ventilador del dissipador de calor"
+      },
+      "speed_profile": {
+        "name": "Perfil de velocitat",
+        "state": {
+          "silent": "silenciós",
+          "standard": "Estàndar",
+          "sport": "Sport",
+          "ludicrous": "Ludicrous"
+        },
+        "state_attributes": {
+          "modifier": {
+            "name": "Modificador"
+          }
+        }
+      },
+      "printer_name": {
+        "name": "Nom de la impressora"
+      },
+      "stage": {
+        "name": "Estat actual",
+        "state": {
+          "offline": "Fora de línia",
+          "printing": "Imprimint",
+          "auto_bed_leveling": "Anivellat de llit automàtic",
+          "heatbed_preheating": "Preescalfant del llit",
+          "sweeping_xy_mech_mode": "Mode mecànic d'escombrat XY",
+          "changing_filament": "Canvi de filament",
+          "m400_pause": "Pausa M400",
+          "paused_filament_runout": "Pausa a causa d'esgotament del filament",
+          "heating_hotend": "Escalfant el broquet",
+          "calibrating_extrusion": "Calibració de l'extrusió",
+          "scanning_bed_surface": "Escaneig de la superfície del llit",
+          "inspecting_first_layer": "Inspecció de la primera capa",
+          "identifying_build_plate_type": "Identificació del tipus de placa de construcció",
+          "calibrating_micro_lidar": "Calibrating micro lidar",
+          "homing_toolhead": "Retornant el capçal a l'origen",
+          "cleaning_nozzle_tip": "Netejant la punta del broquet",
+          "checking_extruder_temperature": "Comprovació de la temperatura de l'extrusora",
+          "paused_user": "Impressió pausada per l'usuari",
+          "paused_front_cover_falling": "Pausat deguta a la caiguda de la coberta frontal",
+          "calibrating_extrusion_flow": "Calibrar el flux d'extrusió",
+          "paused_nozzle_temperature_malfunction": "Pausat degut a una fallada amb la temperatura del broquet",
+          "paused_heat_bed_temperature_malfunction": "Pausat degut a una fallada amb la temperatura del llit",
+          "filament_unloading": "Descarregant el filament",
+          "paused_skipped_step": "Pausat degut a passos saltats",
+          "filament_loading": "Carregant el filament",
+          "calibrating_motor_noise": "Calibrant el soroll dels motors",
+          "paused_ams_lost": "Pausat degut a la desconnexió de l'AMS",
+          "paused_low_fan_speed_heat_break": "Pausat degut a la baixa velocitat del ventilador del bloc",
+          "paused_chamber_temperature_control_error": "Pausat degut a un error amb el control de temperatura de la carcassa",
+          "cooling_chamber": "Refredament de la carcassa",
+          "paused_user_gcode": "Pausat per una instrucció gcode agregada per l'usuari",
+          "motor_noise_showoff": "Desactivar el soroll del motor",
+          "paused_nozzle_filament_covered_detected": "Pausat degut a la detecció de filament cobrint el broquet",
+          "paused_cutter_error": "Pausat degut a un error amb el tallador de filament",
+          "paused_first_layer_error": "Pausat degut a un error amb la primera capa",
+          "paused_nozzle_clog": "Pausat degut a una obstrucció al broquet",
+          "idle": "Inactiu",
+          "check_absolute_accuracy_before_calibration": "Comproveu la precisió absoluta de la impressora abans de la calibració",
+          "absolute_accuracy_calibration": "Calibració de precisió absoluta",
+          "check_absolute_accuracy_after_calibration": "Comproveu la precisió absoluta de la impressora després de la calibració",
+          "calibrate_nozzle_offset": "Calibració de desplaçament de la boquilla",
+          "bed_level_high_temperature": "Anivellament de llit automàtic d'alta temperatura",
+          "check_quick_release": "Comprovació automàtica: palanca de llançament ràpid",
+          "check_door_and_cover": "Comprovació automàtica: porta i coberta superior",
+          "laser_calibration": "Calibració làser",
+          "check_plaform": "Comprovació automàtica: plataforma",
+          "check_birdeye_camera_position": "Comprovació automàtica: posició de la càmera d'ocell",
+          "calibrate_birdeye_camera": "Calibrar càmera d'ocells",
+          "bed_level_phase_1": "Anivellament del llit automàtic - Fase 1",
+          "bed_level_phase_2": "Anivellament del llit automàtic - Fase 2",
+          "heating_chamber": "Cambra de calefacció",
+          "heated_bedcooling": "Refrigeració del llit escalfat",
+          "print_calibration_lines": "Línies de calibració d'impressió",
+          "check_material": "Comprovació automàtica: material",
+          "calibrating_live_view_camera": "Calibració de la càmera de visualització en directe",
+          "waiting_for_heatbed_temperature": "Esperant que el llit calent arribi a la temperatura objectiu",
+          "check_material_position": "Comprovació automàtica: posició del material",
+          "calibrating_cutter_model_offset": "Calibració de l'offset del mòdul de tallador",
+          "measuring_surface": "Superfície de mesura",
+          "thermal_preconditioning": "Precondicionament tèrmic per a l'optimització de la primera capa",
+          "homing_blade_holder": "Porta fulles d'homing",
+          "calibrating_camera_offset": "Calibrant el desplaçament de la càmera",
+          "calibrating_blade_holder_position": "Calibració de la posició del suport de la fulla",
+          "hotend_pick_place_test": "Prova de selecció i lloc de hotend",
+          "waiting_chamber_temperature_equalize": "Esperant que la temperatura de la cambra s'iguali",
+          "preparing_hotend": "Preparant hotend",
+          "calibrating_detection_nozzle_clumping": "Calibració de la posició de detecció de l'aglomeració del broquet",
+          "purifying_chamber_air": "Purificant l'aire de la cambra",
+          "preparing_ams": "Preparant AMS",
+          "measuring_rotary_attachment": "Acoblament rotatiu de mesura",
+          "moving_toolhead_above_purge_chute": "Cap d'eina en moviment per sobre del canal de purga",
+          "cooling_nozzle": "Broquet de refrigeració",
+          "moving_toolhead_to_center_of_heatbed": "Moveu el cap d'eina al centre del llit calent",
+          "active_arc_fitting": "Encaix d'arc actiu",
+          "hotend_type_detection": "Detecció de tipus hotend",
+          "build_plate_alignment_detection": "Construeix detecció d'alineació de plaques",
+          "heatbed_surface_foreign_object_detection": "Detecció d'objectes estranys a la superfície del llit calent",
+          "heatbed_underside_foreign_object_detection": "Detecció d'objectes estranys a la part inferior del llit calent",
+          "pre_extrusion_before_printing": "Pre-extrusió abans de la impressió",
+          "heatbed_stabilizing": "Llit calent estabilitzador"
+        }
+      },
+      "print_progress": {
+        "name": "Progrés de la impressió"
+      },
+      "print_status": {
+        "name": "Estat de la Impressió",
+        "state": {
+          "failed": "Fallida",
+          "finish": "Finalitzada",
+          "idle": "Inactiva",
+          "offline": "Fora de línia",
+          "prepare": "Preparant",
+          "running": "En curs",
+          "pause": "Pausa",
+          "slicing": "Laminant",
+          "init": "Inicialitzant"
+        }
+      },
+      "mqtt_mode": {
+        "name": "Mode de connexió MQTT",
+        "state": {
+          "local": "Local",
+          "bambu_cloud": "Núvol Bambu Lab"
+        }
+      },
+      "gcode_file": {
+        "name": "Nom del Gcode"
+      },
+      "print_bed_type": {
+        "name": "Tipus de llit",
+        "state": {
+          "textured_plate": "Placa Texturitzada",
+          "cool_plate": "Placa Freda / Placa PLA",
+          "hot_plate": "Placa PEI llisa / Placa d'alta temperatura",
+          "eng_plate": "Placa d'Enginyeria",
+          "supertack_plate": "Cool Plate Supertack"
+        }
+      },
+      "print_length": {
+        "name": "Grandària de la impressió"
+      },
+      "print_weight": {
+        "name": "Pes de la impressió"
+      },
+      "subtask_name": {
+        "name": "Nom de la tasca"
+      },
+      "print_type": {
+        "name": "Tipus d'impressió",
+        "state": {
+          "local": "Local",
+          "cloud": "Cloud",
+          "idle": "Inactiva",
+          "unknown": "Desconegut"
+        }
+      },
+      "start_time": {
+        "name": "Temps d'inici"
+      },
+      "remaining_time": {
+        "name": "Temps restant"
+      },
+      "end_time": {
+        "name": "Temps de finalització"
+      },
+      "total_usage_hours": {
+        "name": "Temps de finalització"
+      },
+      "current_layer": {
+        "name": "Capa actual"
+      },
+      "total_layers": {
+        "name": "Quantitat total de capes"
+      },
+      "active_tray": {
+        "name": "Safata activa",
+        "state": {
+          "none": "Cap"
+        }
+      },
+      "nozzle_diameter": {
+        "name": "Grandària del broquet"
+      },
+      "nozzle_type": {
+        "name": "Tipus de broquet",
+        "state": {
+          "hardened_steel": "Acer endurit",
+          "stainless_steel": "Acer inoxidable",
+          "tungsten_carbide": "Carbur de tungstè",
+          "high_flow_hardened_steel": "Acer endurit amb un gran flux",
+          "high_flow_stainless_steel": "Acer inoxidable amb un gran flux",
+          "high_flow_tungsten_carbide": "Carbur de tungstè amb gran flux",
+          "unknown": "Desconegut",
+          "tpu_high_flow": "TPU d'alt flux"
+        }
+      },
+      "humidity_index": {
+        "name": "Índex d'humitat"
+      },
+      "external_spool": {
+        "name": "Bobina externa",
+        "state_attributes": {
+          "active": {
+            "name": "Activa"
+          },
+          "color": {
+            "name": "Color"
+          },
+          "cols": {
+            "name": "Colors"
+          },
+          "empty": {
+            "name": "Buida"
+          },
+          "k_value": {
+            "name": "Valor K"
+          },
+          "name": {
+            "name": "Nom"
+          },
+          "nozzle_temp_min": {
+            "name": "Temperatura mínima del broquet"
+          },
+          "nozzle_temp_max": {
+            "name": "Temperatura màxima del broquet"
+          },
+          "type": {
+            "name": "Tipus"
+          },
+          "remain": {
+            "name": "Filament restant"
+          },
+          "remain_enabled": {
+            "name": "L'estimació del filament restant ha activat"
+          },
+          "tag_uid": {
+            "name": "Número de sèrie de la bobina"
+          },
+          "filament_id": {
+            "name": "Identificador de filament"
+          },
+          "tray_weight": {
+            "name": "Pes màxim de filament"
+          },
+          "bed_temp": {
+            "name": "Temperatura del llit"
+          },
+          "ctype": {
+            "name": "Tipus de color"
+          },
+          "dry_temp": {
+            "name": "Temperatura d'assecat"
+          },
+          "dry_time": {
+            "name": "Temps d'assecat"
+          },
+          "color_name": {
+            "name": "Nom del color"
+          },
+          "in_extruder": {
+            "name": "En extrusora"
+          }
+        }
+      },
+      "tray": {
+        "name": "Safata {tray_number}",
+        "state_attributes": {
+          "slot": {
+            "name": "Ranura"
+          },
+          "active": {
+            "name": "Activa"
+          },
+          "bed_temp": {
+            "name": "Temperatura del llit"
+          },
+          "color": {
+            "name": "Color"
+          },
+          "cols": {
+            "name": "Colors"
+          },
+          "ctype": {
+            "name": "Tipus de color"
+          },
+          "dry_temp": {
+            "name": "Temperatura d'assecat"
+          },
+          "dry_time": {
+            "name": "Temps d'assecat"
+          },
+          "empty": {
+            "name": "Buida"
+          },
+          "k_value": {
+            "name": "Valor K"
+          },
+          "name": {
+            "name": "Nom"
+          },
+          "nozzle_temp_min": {
+            "name": "Temperatura mínima del broquet"
+          },
+          "nozzle_temp_max": {
+            "name": "Temperatura màxima del broquet"
+          },
+          "remain": {
+            "name": "Filament restant"
+          },
+          "remain_enabled": {
+            "name": "Estimació del filament restant activada"
+          },
+          "tag_uid": {
+            "name": "Número de sèrie de la bobina"
+          },
+          "tray_uuid": {
+            "name": "Tray UUID"
+          },
+          "type": {
+            "name": "Tipus"
+          },
+          "filament_id": {
+            "name": "ID del filament"
+          },
+          "tray_weight": {
+            "name": "Pes màxim del filament"
+          },
+          "color_name": {
+            "name": "Nom del color"
+          },
+          "in_extruder": {
+            "name": "En extrusora"
+          }
+        }
+      },
+      "ip_address": {
+        "name": "Adreça IP"
+      },
+      "printable_objects": {
+        "name": "Objectes imprimibles"
+      },
+      "skipped_objects": {
+        "name": "Objectes saltats"
+      },
+      "gcode_file_downloaded": {
+        "name": "El fitxer GCode descarregat"
+      },
+      "remaining_drying_time": {
+        "name": "Temps d'assecat restant"
+      },
+      "ams_temp": {
+        "name": "Temperatura"
+      },
+      "humidity": {
+        "name": "Humitat"
+      },
+      "left_nozzle_temp": {
+        "name": "Temperatura de la boquilla esquerra"
+      },
+      "left_target_nozzle_temp": {
+        "name": "Temperatura objectiu de la boquilla esquerra"
+      },
+      "right_nozzle_temp": {
+        "name": "Temperatura de la boquilla dreta"
+      },
+      "right_target_nozzle_temp": {
+        "name": "Temperatura objectiu de la boquilla dreta"
+      },
+      "sdcard_status": {
+        "name": "Estat de la targeta SD",
+        "state": {
+          "missing": "Perduda",
+          "normal": "Normal",
+          "abnormal": "Anormal",
+          "readonly": "Llegiu només",
+          "not_applicable": "No aplicable"
+        }
+      },
+      "left_nozzle_diameter": {
+        "name": "Mida de la boquilla esquerra"
+      },
+      "left_nozzle_type": {
+        "name": "Tipus de la boquilla esquerra",
+        "state": {
+          "hardened_steel": "Acer endurit",
+          "stainless_steel": "Acer inoxidable",
+          "tungsten_carbide": "Carbur de tungstè",
+          "high_flow_hardened_steel": "Acer endurit amb un gran flux",
+          "high_flow_stainless_steel": "Acer inoxidable amb un gran flux",
+          "high_flow_tungsten_carbide": "Carbur de tungstè amb gran flux"
+        }
+      },
+      "right_nozzle_diameter": {
+        "name": "Mida de la boquilla dreta"
+      },
+      "right_nozzle_type": {
+        "name": "Tipus de boquilla dreta",
+        "state": {
+          "hardened_steel": "Acer endurit",
+          "stainless_steel": "Acer inoxidable",
+          "tungsten_carbide": "Carbur de tungstè",
+          "high_flow_hardened_steel": "Acer endurit amb un gran flux",
+          "high_flow_stainless_steel": "Acer inoxidable amb un gran flux",
+          "high_flow_tungsten_carbide": "Carbur de tungstè amb gran flux"
+        }
+      },
+      "model_download_percentage": {
+        "name": "Descàrrega del model"
+      },
+      "serial": {
+        "name": "Número de sèrie"
+      },
+      "target_chamber_temp": {
+        "name": "Temperatura objectiu de la cambra"
+      },
+      "hotend_rack_holder_position": {
+        "name": "Posició del titular",
+        "state": {
+          "unknown": "Desconegut",
+          "a_top": "Posició A",
+          "b_top": "Posició B",
+          "centre": "Centre"
+        }
+      },
+      "hotend_rack_holder_state": {
+        "name": "Estat titular",
+        "state": {
+          "unknown": "Desconegut",
+          "idle": "Inactiu",
+          "hotend_centre": "Hotend centrat",
+          "toolhead_centre": "Cap d'eina de centratge",
+          "calibrate_hotend_rack": "Bastidor de calibratge",
+          "cut_material": "Material de tall",
+          "unlock_hotend": "S'està desbloquejant hotend",
+          "lift_hotend_rack": "Bastidor elevador",
+          "place_hotend": "Col·locació hotend",
+          "pick_hotend": "Escollint hotend",
+          "lock_hotend": "Hotend de bloqueig"
+        }
+      },
+      "hotend_rack_hotend": {
+        "name": "Hotend {hotend_id}",
+        "state": {
+          "mounted": "Muntat",
+          "docked": "Acoblat",
+          "empty": "Buit"
+        },
+        "state_attributes": {
+          "slot": {
+            "name": "Ranura"
+          },
+          "nozzle_type": {
+            "name": "Tipus de broquet",
+            "state": {
+              "hardened_steel": "Acer endurit",
+              "stainless_steel": "Acer inoxidable",
+              "tungsten_carbide": "Carbur de tungstè",
+              "high_flow_hardened_steel": "Acer endurit d'alt flux",
+              "high_flow_stainless_steel": "Acer inoxidable d'alt flux",
+              "high_flow_tungsten_carbide": "Carbur de tungstè d'alt flux",
+              "unknown": "Desconegut"
+            }
+          },
+          "nozzle_diameter": {
+            "name": "Diàmetre del broquet"
+          },
+          "serial": {
+            "name": "Número de sèrie"
+          },
+          "max_temp": {
+            "name": "Temperatura màxima"
+          },
+          "wear": {
+            "name": "Desgast"
+          },
+          "status": {
+            "name": "Estat",
+            "state": {
+              "normal": "Normal",
+              "abnormal": "Anormal",
+              "unknown": "Desconegut"
+            }
+          },
+          "color": {
+            "name": "Color"
+          },
+          "filament_id": {
+            "name": "ID del filament"
+          },
+          "filament_name": {
+            "name": "Nom del filament"
+          }
+        }
+      },
+      "airduct_mode": {
+        "name": "Mode conducte d'aire",
+        "state": {
+          "cooling": "Refrigeració",
+          "heating": "Calefacció",
+          "laser": "Làser"
+        }
+      },
+      "drying_temperature": {
+        "name": "Temperatura d'assecat"
+      },
+      "drying_duration": {
+        "name": "Durada de l'assecat"
+      },
+      "drying_filament": {
+        "name": "Filament d'assecat"
+      },
+      "hotend_rack_hotend_used_time": {
+        "name": "Hotend {hotend_id} temps utilitzat"
+      },
+      "makerworld_boosts_received": {
+        "name": "Impuls rebuts"
+      },
+      "makerworld_prints_total": {
+        "name": "Impressions incl. imprimir perfils"
+      },
+      "makerworld_downloads_total": {
+        "name": "Descàrregues incl. imprimir perfils"
+      },
+      "makerworld_points": {
+        "name": "Punts"
+      },
+      "makerworld_points_earned": {
+        "name": "Punts guanyats"
+      },
+      "makerworld_points_spent": {
+        "name": "Punts gastats"
+      },
+      "makerworld_points_exclusive": {
+        "name": "Punts exclusius"
+      },
+      "makerworld_boost_tokens": {
+        "name": "Potenciar fitxes"
+      },
+      "makerworld_boosts_used": {
+        "name": "Impuls utilitzats"
+      },
+      "makerworld_boosts_expired": {
+        "name": "Els impulsos han caducat"
+      },
+      "makerworld_downloads": {
+        "name": "Descàrregues"
+      },
+      "makerworld_instance_downloads": {
+        "name": "Imprimeix descàrregues de perfils"
+      },
+      "makerworld_prints": {
+        "name": "Estampats"
+      },
+      "makerworld_instance_prints": {
+        "name": "Imprimeix impressions de perfil"
+      },
+      "makerworld_designs": {
+        "name": "Models publicats"
+      },
+      "makerworld_likes": {
+        "name": "M'agrada"
+      },
+      "makerworld_collections": {
+        "name": "Recull"
+      },
+      "makerworld_followers": {
+        "name": "Seguidors"
+      },
+      "makerworld_following": {
+        "name": "Seguint"
+      },
+      "makerworld_level": {
+        "name": "Nivell"
+      },
+      "active_nozzle": {
+        "name": "Broquet actiu",
+        "state": {
+          "left": "Esquerra",
+          "right": "D'acord"
+        }
+      },
+      "ams_status": {
+        "name": "Estat",
+        "state": {
+          "idle": "Inactiu",
+          "changing_filament": "Canvi de filament",
+          "heating_nozzle": "Broquet de calefacció",
+          "cutting_filament": "Filament de tall",
+          "pulling_back_filament": "Tirant enrere el filament actual",
+          "pushing_new_filament": "Empenyent filament nou",
+          "purging_old_filament": "Purga del filament vell",
+          "checking_position": "Comprovació de la posició del filament",
+          "rfid_identifying": "Identificació RFID",
+          "filament_loaded": "Filament carregat",
+          "calibration": "Calibració",
+          "cold_pull": "Tirada freda",
+          "self_check": "Autocontrol",
+          "debug": "Depuració",
+          "unknown": "Desconegut"
+        }
+      },
+      "track_switch_input": {
+        "name": "Entrada de l'interruptor de pista {input_number}",
+        "state": {
+          "left": "Broquet esquerre",
+          "right": "Broquet dret",
+          "empty": "Buit"
+        }
+      },
+      "connected_nozzle": {
+        "name": "Broquet connectat",
+        "state": {
+          "left": "Esquerra",
+          "right": "D'acord",
+          "track_switch": "Interruptor de pista"
+        }
+      },
+      "part_fan_speed": {
+        "name": "Velocitat del ventilador parcial"
+      },
+      "left_aux_fan_speed": {
+        "name": "Velocitat del ventilador auxiliar esquerre"
+      },
+      "right_aux_fan_speed": {
+        "name": "Velocitat del ventilador auxiliar dret"
+      },
+      "exhaust_fan_speed": {
+        "name": "Velocitat del ventilador d'escapament"
+      },
+      "external_storage_connection": {
+        "name": "Connexió d'emmagatzematge extern",
+        "state": {
+          "connected": "Connectat",
+          "disconnected": "Desconnectat"
+        }
+      },
+      "external_storage_total": {
+        "name": "Emmagatzematge extern total"
+      },
+      "external_storage_used": {
+        "name": "Emmagatzematge extern utilitzat"
+      },
+      "external_storage_free": {
+        "name": "Emmagatzematge extern gratuït"
+      },
+      "zone_temperature": {
+        "name": "Temperatura de la zona {zone_number}",
+        "state_attributes": {
+          "zone": {
+            "name": "Zona"
+          },
+          "zone_id": {
+            "name": "ID de zona"
+          },
+          "slots": {
+            "name": "Ranures"
+          },
+          "dry_setting": {
+            "name": "Configuració d'assecat"
+          }
+        }
+      },
+      "zone_humidity": {
+        "name": "Humitat de la zona {zone_number}",
+        "state_attributes": {
+          "zone": {
+            "name": "Zona"
+          },
+          "zone_id": {
+            "name": "ID de zona"
+          },
+          "slots": {
+            "name": "Ranures"
+          },
+          "dry_setting": {
+            "name": "Configuració d'assecat"
+          }
+        }
+      },
+      "air_purifier_pm25": {
+        "name": "PM2.5"
+      },
+      "air_purifier_fan_speed": {
+        "name": "Velocitat del ventilador"
+      },
+      "hotend_rack_swaptek_holder_position": {
+        "name": "Posició Swaptek (en brut)"
+      },
+      "hotend_rack_swaptek_holder_state": {
+        "name": "Estat de Swaptek (en brut)"
+      },
+      "hotend_rack_printtool": {
+        "name": "PrintTool {tool_number}",
+        "state": {
+          "mounted": "Muntat",
+          "docked": "Acoblat",
+          "empty": "Buit"
+        },
+        "state_attributes": {
+          "tool": {
+            "name": "Eina"
+          },
+          "filament_diameter": {
+            "name": "Diàmetre del filament"
+          },
+          "filament_name": {
+            "name": "Nom del filament"
+          },
+          "filament_type": {
+            "name": "Tipus de filament"
+          },
+          "remaining_weight_g": {
+            "name": "Pes del filament restant"
+          },
+          "remaining_percent": {
+            "name": "Filament restant"
+          },
+          "ams_id": {
+            "name": "ID d'AMS"
+          },
+          "ams_slot": {
+            "name": "Ranura AMS"
+          },
+          "nozzle_diameter": {
+            "name": "Diàmetre del broquet"
+          },
+          "nozzle_type": {
+            "name": "Tipus de broquet"
+          },
+          "nozzle_type_code": {
+            "name": "Codi del tipus de broquet"
+          },
+          "max_temperature": {
+            "name": "Temperatura màxima"
+          },
+          "serial": {
+            "name": "Número de sèrie"
+          },
+          "filament_id": {
+            "name": "ID del filament"
+          },
+          "color": {
+            "name": "Color"
+          },
+          "wear": {
+            "name": "Desgast"
+          },
+          "status_raw": {
+            "name": "Estat (en brut)"
+          }
+        }
+      },
+      "hotend_rack_printtool_temperature": {
+        "name": "Temperatura de PrintTool {tool_number}"
+      },
+      "hotend_rack_printtool_target_temperature": {
+        "name": "Temperatura objectiu PrintTool {tool_number}"
+      },
+      "hotend_rack_printtool_used_time": {
+        "name": "PrintTool {tool_number} temps d'impressió"
+      },
+      "filament_inventory": {
+        "name": "Inventari de filaments",
+        "state_attributes": {
+          "spools": {
+            "name": "Bobines"
+          },
+          "groups": {
+            "name": "Grups de filaments"
+          },
+          "total_remaining_g": {
+            "name": "Filament restant total"
+          }
+        }
+      },
+      "processing_material": {
+        "name": "Material làser/tallador"
+      },
+      "check_in_remaining": {
+        "name": "Làser check-in restant"
+      },
+      "print_elapsed_time": {
+        "name": "Imprimeix el temps transcorregut"
+      },
+      "last_timelapse": {
+        "name": "Últim timelapse"
+      },
+      "filament_change_status": {
+        "name": "Estat de canvi de filament",
+        "state": {
+          "idle": "Inactiu",
+          "changing_filament": "Canvi de filament",
+          "heating_nozzle": "Broquet de calefacció",
+          "cutting_filament": "Filament de tall",
+          "pulling_back_filament": "Tirant enrere el filament actual",
+          "pushing_new_filament": "Empenyent filament nou",
+          "purging_old_filament": "Purgant filament vell",
+          "checking_position": "Comprovació de la posició del filament",
+          "rfid_identifying": "Identificació RFID",
+          "filament_loaded": "Filament carregat",
+          "calibration": "Calibració",
+          "cold_pull": "Tirada en fred",
+          "self_check": "Autocontrol",
+          "debug": "Depuració",
+          "unknown": "Desconegut"
+        }
+      },
+      "filament_inventory_total_remaining": {
+        "name": "Inventari de filaments restants"
+      },
+      "left_extruder_tray": {
+        "name": "Safata d'extrusora esquerra",
+        "state": {
+          "none": "Cap"
+        }
+      },
+      "right_extruder_tray": {
+        "name": "Safata d'extrusora dreta",
+        "state": {
+          "none": "Cap"
+        }
+      },
+      "makerworld_badges": {
+        "name": "Insígnies"
+      },
+      "makerworld_featured_designs": {
+        "name": "Models destacats"
+      },
+      "makerworld_contest_wins": {
+        "name": "Concurs guanya"
+      },
+      "makerworld_creator_membership_levels": {
+        "name": "Nivells de membres del creador"
+      },
+      "makerworld_commercial_license": {
+        "name": "Estat de la llicència comercial"
+      },
+      "makerworld_cash_redeemable": {
+        "name": "Efectiu bescanviable"
+      },
+      "makerworld_wallet_balance": {
+        "name": "Saldo de la cartera"
+      },
+      "makerworld_wallet_income": {
+        "name": "Ingressos totals de la cartera"
+      },
+      "makerworld_wallet_pending": {
+        "name": "Cartera pendent d'ingressos"
+      },
+      "makerworld_wallet_transferred": {
+        "name": "Cartera transferida"
+      },
+      "makerworld_wallet_withdrawing": {
+        "name": "Retirada de cartera"
+      },
+      "makerworld_commission_income": {
+        "name": "Ingressos per comissions"
+      },
+      "makerworld_exclusive_point_income": {
+        "name": "Punt d'ingressos exclusius"
+      },
+      "makerworld_model_sales_income": {
+        "name": "Model d'ingressos per vendes"
+      },
+      "panda_pwr_voltage": {
+        "name": "Tensió"
+      },
+      "panda_pwr_current": {
+        "name": "Actual"
+      },
+      "panda_pwr_power": {
+        "name": "Poder"
+      },
+      "panda_pwr_energy": {
+        "name": "Energia"
+      },
+      "panda_status_printer_state": {
+        "name": "Estat de la impressora"
+      },
+      "panda_breath_chamber_temperature": {
+        "name": "Temperatura de la cambra"
+      },
+      "panda_breath_heater_temperature": {
+        "name": "Temperatura de l'element calefactor"
+      },
+      "panda_breath_drying_remaining_time": {
+        "name": "Temps restant d'assecat"
+      },
+      "panda_breath_heater_sensor_status": {
+        "name": "Estat del sensor de l'escalfador",
+        "state": {
+          "ok": "D'acord",
+          "open_circuit": "Circuit obert",
+          "short_circuit": "Curtcircuit"
+        }
+      },
+      "drying_blocked": {
+        "name": "Assecat bloquejat per",
+        "state": {
+          "none": "Res",
+          "task_occupied": "S'està executant una impressió o una altra tasca",
+          "insufficient_power": "No hi ha prou potència",
+          "ams_busy": "AMS està ocupat",
+          "filament_at_ams_outlet": "El filament es troba a la sortida de l'AMS",
+          "initiating_drying": "Comença l'assecat",
+          "not_supported_in_2d_mode": "No disponible en mode 2D",
+          "drying_in_progress": "Ja s'està assecant",
+          "upgrading": "Actualització del firmware en curs",
+          "insufficient_power_need_plugin_power": "No hi ha prou potència: cal endoll",
+          "closing_drying": "L'assecat s'atura",
+          "filament_at_ams_outlet_manual_unload": "El filament es troba a la sortida de l'AMS: descarregueu-lo a mà",
+          "unknown": "Motiu desconegut"
+        }
+      }
+    },
+    "camera": {
+      "camera": {
+        "name": "Càmera"
+      }
+    },
+    "switch": {
+      "camera": {
+        "name": "Habilitar càmera"
+      },
+      "imagecamera": {
+        "name": "Usar càmera amb sensor d'imatge"
+      },
+      "prompt_sound": {
+        "name": "Permet el so ràpid"
+      },
+      "ams_heater_drying": {
+        "name": "Mode d'assecat per escalfador"
+      },
+      "ams_heater_power": {
+        "name": "Potència de l'escalfador"
+      },
+      "panda_pwr_power_output": {
+        "name": "Potència de sortida"
+      },
+      "panda_pwr_usb_output": {
+        "name": "Sortida USB"
+      },
+      "panda_status_idle_light": {
+        "name": "Llum inactiva"
+      },
+      "panda_breath_power": {
+        "name": "Escalfador"
+      },
+      "panda_breath_drying": {
+        "name": "Assecat de filaments"
+      }
+    },
+    "update": {
+      "firmware_update": {
+        "name": "Actualització del Firmware"
+      }
+    }
+  },
+  "selector": {
+    "configuration_type": {
+      "options": {
+        "bambu": "Núvol Bambu Lab",
+        "lan": "Mode LAN",
+        "makerworld": "Compte de MakerWorld",
+        "ams_heater": "Escalfador o assecador AMS extern (endoll intel·ligent)",
+        "filament_inventory": "Inventari de filaments",
+        "panda_devices": "Dispositius BIQU Panda (Breath, Status, PWR)",
+        "account_printers": "Impressores al vostre compte Bambu"
+      }
+    }
+  },
+  "issues": {
+    "authentication_failed": {
+      "title": "Ha fallat l'autenticació",
+      "description": "S'ha produït un error en intentar connectar-se a Bambu Lab per a {device}. Torneu a configurar la integració i proporcioneu credencials noves."
+    },
+    "no_external_storage": {
+      "title": "No s'ha detectat cap USB o targeta SD",
+      "description": "{device} no té una targeta USB o SD connectada. Això és necessari per a totes les funcions que depenen de l'ftp a la impressora, com ara la imatge de portada, ometre objectes i historial d'impressió."
+    },
+    "live_view_disabled": {
+      "title": "Visualització en directe desactivada",
+      "description": "{device} té la visualització en directe desactivada a la configuració de la impressora. Activeu-ho per utilitzar les funcions de la càmera."
+    },
+    "mqtt_encryption_enabled": {
+      "title": "Encriptació MQTT habilitat",
+      "description": "{device} està connectat al núvol amb el xifratge mqtt habilitat. Només la llum es pot controlar mitjançant aquesta integració. Tots els altres controls no estan disponibles. La impressora s'ha de configurar en mode LAN de desenvolupador per permetre el control des de l'assistent domèstic."
+    },
+    "hybrid_mode_blocking": {
+      "title": "Control de blocs de connexió híbrid",
+      "description": "{device} està connectat al núvol però amb connexió mqtt local per la integració. Això bloqueja la configuració de temperatures i la reimpressió de l'historial. Canvia la connexió al núvol pur per permetre el control total."
+    },
+    "access_code_rejected": {
+      "title": "Codi d'accés rebutjat",
+      "description": "La impressora ha rebutjat el codi d'accés configurat per a {device}. Això normalment significa que el codi s'ha regenerat, per exemple mitjançant un restabliment de fàbrica. Llegiu el nou codi d'accés des de la pantalla de configuració de xarxa de la impressora i torneu a configurar la integració amb ell."
+    },
+    "file_cache_not_persistent": {
+      "title": "La carpeta multimèdia no està en emmagatzematge persistent",
+      "description": "La carpeta multimèdia de Home Assistant `{media_dir}` no es troba en un volum muntat, de manera que qualsevol cosa que hi hagi es perd quan es recrea el contenidor, per exemple, per actualitzar Home Assistant. Per tant, el fitxer d'impressió de Bambu Lab i la memòria cau de timelapse es mantenen a `{cache_dir}`, on no es mostra al navegador multimèdia i s'inclou a les còpies de seguretat de configuració.\n\nPer mantenir la memòria cau a la carpeta multimèdia, assigneu `{media_dir}` a una carpeta de l'amfitrió (per a Docker, afegiu un volum com ara `-v /path/on/host:{media_dir}`) i reinicieu Home Assistant. La memòria cau es mou allà automàticament i aquest missatge s'esborra."
+    },
+    "printer_not_on_account": {
+      "title": "{name} ja no és al vostre compte de Bambu",
+      "description": "La impressora {name} ({serial}) no estava a la llista d'impressores del vostre compte Bambu. Si l'heu eliminat del compte, suprimiu-ne l'entrada de la integració de Bambu Lab. Si encara és vostre, comproveu que estigui vinculat al mateix compte."
+    }
+  }
+}
