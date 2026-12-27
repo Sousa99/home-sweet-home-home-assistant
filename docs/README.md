@@ -49,6 +49,11 @@ Home Assistant labels can target `notify.*` entities via `notify.send_message`, 
 accepts a title and message; it cannot carry the image/tag/action data used by these notifications.
 Use the notify group for rich mobile alerts.
 
+Printer completion alerts go to `notify.mobile_app_rodrigo_s_phone` and
+`notify.mobile_app_television` when the P1S `print_status` sensor reaches `finish` or `failed`.
+The television notification uses `continue_on_error` so a TV delivery failure does not block the
+phone alert.
+
 ## Connected Zigbee devices
 
 ### Living Room climate sensor
@@ -139,6 +144,26 @@ notifications, each with its own tag/ID so the later stages do not replace the i
 If the camera does not come up within 15 seconds, the automation sends a failure notification and
 skips the snapshot and recording. Camera notification failures use `continue_on_error` so a push or
 recording failure does not leave the privacy switch on.
+
+Repeated motion alerts have a 5-minute cooldown. Previous movement persistent notifications are
+dismissed when a new alert starts, when someone arrives home, and when Home Assistant starts. If
+Home Assistant restarts during a run, `movement-detection-cleanup` turns the camera back off and
+clears the active flag.
+
+### Window and away alerts
+
+`script.window_open_targets` discovers window sensors by `device_class: window` and returns either
+all open windows or only unacknowledged windows open for at least an hour. The reminder, response,
+close, rain, and away automations use it instead of duplicating entity lists. `window-open-reminder`
+also re-checks on Home Assistant start, and `window-open-rain-alert` re-evaluates when a window opens
+or Home Assistant starts. The away-window automation is `automation.door_open` with alias
+`windows-open-when-leaving`; it alerts on leaving or when a window opens while nobody is home, uses
+the same actionable notifications, and clears `windows_open_away` once all windows close.
+
+### Vacuum scripts
+
+The per-room vacuum scripts call `script.clean_regions`, which owns the map ID, map version, and
+region parameters. Change `pmap_id` or `user_pmapv_id` in one place when the Roomba map changes.
 
 `secrets.yaml` on the PVC contains the private values used by the camera automation and notifications:
 
@@ -258,7 +283,9 @@ ConnectLife is vendored at `config/custom_components/connectlife/` (v1.5.0) and 
 Bambu Lab is vendored at `config/custom_components/bambu_lab/` (v3.0.2) and is configured under
 **Settings → Devices & services → Bambu Lab** in Bambu Cloud mode. Its `MQTT Encryption Enabled`
 repair is ignored because cloud mode keeps Bambu Handy working while newer firmware restricts
-third-party controls.
+third-party controls. The AMS and External Spool devices belong to Office Isabel, while unused
+diagnostic and metadata entities are disabled to keep room views clean. The Tech Savy dashboard has
+storage-mode **Printer** and **Vacuum** views; keep them in backups and state bundles.
 
 ## Home Sweet Home Agent conversation adapter
 

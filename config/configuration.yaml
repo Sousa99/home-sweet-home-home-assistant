@@ -31,8 +31,11 @@ template:
 
 input_boolean:
   main_area_window_ack:
-    name: Main Area window acknowledged
+    name: Living Room window acknowledged
     icon: mdi:window-open-variant
+  movement_detection_camera_active:
+    name: Movement detection camera active
+    icon: mdi:cctv
   bedroom_window_ack:
     name: Bedroom window acknowledged
     icon: mdi:window-open-variant

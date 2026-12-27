@@ -182,6 +182,10 @@ signed MQTT commands in cloud mode, so the integration can read status and contr
 but not other printer controls. The `MQTT Encryption Enabled` repair is therefore expected and is
 ignored on the instance; dismiss it again if a blocked control action recreates it.
 
+`printer-print-finished` notifies Rodrigo's phone and the television when a print finishes or fails.
+Unused diagnostic and metadata entities are disabled, and the storage-mode Tech Savy dashboard has
+dedicated Printer and Vacuum views; keep those views in backups.
+
 ## Quality checks
 
 Before applying configuration changes:

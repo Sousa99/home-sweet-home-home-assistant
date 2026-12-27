@@ -122,6 +122,10 @@
         minutes: 0
         seconds: 0
       zone: zone.home
+  - condition: template
+    value_template: >-
+      {% set last = state_attr('automation.movement_detection', 'last_triggered') %}
+      {{ last is none or (now() - last).total_seconds() >= 300 }}
   actions:
   - variables:
       camera_switch: switch.main_area_small_brother_camera
@@ -131,6 +135,25 @@
         /config/media/camera/movement-{{ now().strftime('%Y%m%d-%H%M%S') }}.mp4
       snapshot_url: >-
         {{ states('sensor.ha_base_url') }}/local/camera/movement-latest.jpg?t={{ now().timestamp() | int }}
+  - action: persistent_notification.dismiss
+    data:
+      notification_id: movement_detection_alert
+  - action: persistent_notification.dismiss
+    data:
+      notification_id: movement_detection_snapshot
+  - action: persistent_notification.dismiss
+    data:
+      notification_id: movement_detection_recording
+  - action: persistent_notification.dismiss
+    data:
+      notification_id: movement_detection_failed
+  - if:
+      - condition: template
+        value_template: "{{ camera_state != 'on' }}"
+    then:
+      - action: input_boolean.turn_on
+        target:
+          entity_id: input_boolean.movement_detection_camera_active
   - action: persistent_notification.create
     data:
       title: "Movement Detected \U0001F6A8"
@@ -289,12 +312,18 @@
         continue_on_error: true
         target:
           entity_id: "{{ camera_switch }}"
+  - action: input_boolean.turn_off
+    target:
+      entity_id: input_boolean.movement_detection_camera_active
   mode: single
 - id: '1797172247862'
-  alias: door-open
-  description: ''
+  alias: windows-open-when-leaving
+  description: >-
+    Alerts when windows are open and everyone has left home, and clears the
+    alert once all windows are closed.
   triggers:
   - trigger: zone.left
+    id: leaving
     target:
       entity_id:
       - person.isabel_soares
@@ -306,30 +335,76 @@
         seconds: 0
       zone: zone.home
       behavior: all
-  conditions:
-  - condition: window.is_open
-    target:
-      entity_id:
-      - binary_sensor.main_area_window_status
-      - binary_sensor.bedroom_window_status
-      - binary_sensor.office_isabel_window_status
-      - binary_sensor.office_rodrigo_window_status
-    options:
-      for: 00:00:00
-      behavior: any
+  - trigger: state
+    id: window_opened
+    entity_id:
+    - binary_sensor.main_area_window_status
+    - binary_sensor.bedroom_window_status
+    - binary_sensor.office_isabel_window_status
+    - binary_sensor.office_rodrigo_window_status
+    from:
+    - 'off'
+    to:
+    - 'on'
+  - trigger: state
+    id: window_closed
+    entity_id:
+    - binary_sensor.main_area_window_status
+    - binary_sensor.bedroom_window_status
+    - binary_sensor.office_isabel_window_status
+    - binary_sensor.office_rodrigo_window_status
+    from:
+    - 'on'
+    to:
+    - 'off'
+  conditions: []
   actions:
-  - action: persistent_notification.create
-    data:
-      title: Windows Open
-      message: Windows were left open and nobody seems to be home!
-      notification_id: windows_open_away
-  - action: notify.notifiable_phones
-    data:
-      title: Windows Open
-      message: Windows were left open and nobody seems to be home!
-      data:
-        tag: windows_open_away
-  mode: single
+  - choose:
+    - conditions:
+      - condition: template
+        value_template: "{{ trigger.id in ['leaving', 'window_opened'] }}"
+      sequence:
+      - condition: template
+        value_template: >-
+          {{ trigger.id == 'leaving' or
+             (states.person | selectattr('state', 'eq', 'home') | list | count == 0) }}
+      - action: script.window_open_targets
+        data:
+          only_due: false
+        response_variable: open_result
+      - if:
+          - condition: template
+            value_template: "{{ open_result.targets != '' }}"
+        then:
+          - action: script.window_open_alert
+            data:
+              targets: "{{ open_result.targets }}"
+              title: Windows Open
+              reason: away
+              persistent_id: windows_open_away
+              tag: windows_open_away
+    - conditions:
+      - condition: template
+        value_template: "{{ trigger.id == 'window_closed' }}"
+      sequence:
+      - action: script.window_open_targets
+        data:
+          only_due: false
+        response_variable: open_result
+      - if:
+          - condition: template
+            value_template: "{{ open_result.targets == '' }}"
+        then:
+          - action: persistent_notification.dismiss
+            data:
+              notification_id: windows_open_away
+          - action: notify.notifiable_phones
+            data:
+              message: clear_notification
+              data:
+                tag: windows_open_away
+  mode: queued
+  max: 10
 - id: '1800000000001'
   alias: window-open-reminder
   description: Reminds about windows left open for over an hour.
@@ -357,26 +432,18 @@
     event_type: timer.finished
     event_data:
       entity_id: timer.window_open_grace
+  - trigger: homeassistant
+    id: startup
+    event: start
   conditions: []
   actions:
+  - action: script.window_open_targets
+    data:
+      only_due: true
+    response_variable: due_result
   - variables:
       reminder_count: "{{ states('input_number.window_open_reminder_count') | int(0) }}"
-      due_targets: >-
-        {% set windows = [
-          'binary_sensor.main_area_window_status',
-          'binary_sensor.bedroom_window_status',
-          'binary_sensor.office_isabel_window_status',
-          'binary_sensor.office_rodrigo_window_status'
-        ] %}
-        {% set ns = namespace(ids=[]) %}
-        {% for wid in windows %}
-          {% set st = states[wid] %}
-          {% set ack = 'input_boolean.' ~ (wid | replace('binary_sensor.', '') | replace('_window_status', '_window_ack')) %}
-          {% if st.state == 'on' and not is_state(ack, 'on') and (now() - st.last_changed).total_seconds() >= 3600 %}
-            {% set ns.ids = ns.ids + [wid] %}
-          {% endif %}
-        {% endfor %}
-        {{ ns.ids | join(',') }}
+      due_targets: "{{ due_result.targets }}"
   - choose:
     - conditions:
       - condition: template
@@ -385,30 +452,26 @@
       - action: script.window_open_reset
     - conditions:
       - condition: template
-        value_template: "{{ trigger.id == 'initial' }}"
+        value_template: "{{ trigger.id in ['initial', 'startup'] }}"
       sequence:
       - action: script.window_open_alert
         data:
           targets: "{{ due_targets }}"
           title: "Windows still open"
           reason: reminder
-      - if:
-          - condition: template
-            value_template: "{{ not is_state('timer.window_open_reminder', 'active') }}"
-        then:
-          - action: timer.cancel
-            target:
-              entity_id: timer.window_open_grace
-          - action: input_number.set_value
-            target:
-              entity_id: input_number.window_open_reminder_count
-            data:
-              value: 0
-          - action: timer.start
-            target:
-              entity_id: timer.window_open_reminder
-            data:
-              duration: "00:30:00"
+      - action: timer.cancel
+        target:
+          entity_id: timer.window_open_grace
+      - action: input_number.set_value
+        target:
+          entity_id: input_number.window_open_reminder_count
+        data:
+          value: 0
+      - action: timer.start
+        target:
+          entity_id: timer.window_open_reminder
+        data:
+          duration: "00:30:00"
     - conditions:
       - condition: template
         value_template: "{{ trigger.id == 'grace' }}"
@@ -498,30 +561,17 @@
                   entity_id: >-
                     input_boolean.{{ repeat.item | replace('binary_sensor.', '') | replace('_window_status', '_window_ack') }}
           - action: script.window_open_reset
-          - variables:
-              due_after: >-
-                {% set windows = [
-                  'binary_sensor.main_area_window_status',
-                  'binary_sensor.bedroom_window_status',
-                  'binary_sensor.office_isabel_window_status',
-                  'binary_sensor.office_rodrigo_window_status'
-                ] %}
-                {% set ns = namespace(ids=[]) %}
-                {% for wid in windows %}
-                  {% set st = states[wid] %}
-                  {% set ack = 'input_boolean.' ~ (wid | replace('binary_sensor.', '') | replace('_window_status', '_window_ack')) %}
-                  {% if st.state == 'on' and not is_state(ack, 'on') and (now() - st.last_changed).total_seconds() >= 3600 %}
-                    {% set ns.ids = ns.ids + [wid] %}
-                  {% endif %}
-                {% endfor %}
-                {{ ns.ids | join(',') }}
+          - action: script.window_open_targets
+            data:
+              only_due: true
+            response_variable: due_result
           - if:
               - condition: template
-                value_template: "{{ due_after != '' }}"
+                value_template: "{{ due_result.targets != '' }}"
             then:
               - action: script.window_open_alert
                 data:
-                  targets: "{{ due_after }}"
+                  targets: "{{ due_result.targets }}"
                   title: "Windows still open"
                   reason: reminder
               - action: input_number.set_value
@@ -570,28 +620,16 @@
   - variables:
       ack_entity: >-
         input_boolean.{{ trigger.entity_id | replace('binary_sensor.', '') | replace('_window_status', '_window_ack') }}
-      due_targets: >-
-        {% set windows = [
-          'binary_sensor.main_area_window_status',
-          'binary_sensor.bedroom_window_status',
-          'binary_sensor.office_isabel_window_status',
-          'binary_sensor.office_rodrigo_window_status'
-        ] %}
-        {% set ns = namespace(ids=[]) %}
-        {% for wid in windows %}
-          {% set st = states[wid] %}
-          {% set ack = 'input_boolean.' ~ (wid | replace('binary_sensor.', '') | replace('_window_status', '_window_ack')) %}
-          {% if st.state == 'on' and not is_state(ack, 'on') and (now() - st.last_changed).total_seconds() >= 3600 %}
-            {% set ns.ids = ns.ids + [wid] %}
-          {% endif %}
-        {% endfor %}
-        {{ ns.ids | join(',') }}
   - action: input_boolean.turn_off
     target:
       entity_id: "{{ ack_entity }}"
+  - action: script.window_open_targets
+    data:
+      only_due: true
+    response_variable: due_result
   - if:
       - condition: template
-        value_template: "{{ due_targets == '' }}"
+        value_template: "{{ due_result.targets == '' }}"
     then:
       - action: script.window_open_reset
   mode: queued
@@ -602,20 +640,17 @@
   triggers:
   - trigger: time_pattern
     minutes: "/30"
+  - trigger: template
+    value_template: >-
+      {{ states.binary_sensor | selectattr('attributes.device_class', 'eq', 'window')
+         | selectattr('state', 'eq', 'on') | list | count > 0 }}
+  - trigger: homeassistant
+    event: start
   conditions:
   - condition: template
     value_template: >-
-      {% set windows = [
-        'binary_sensor.main_area_window_status',
-        'binary_sensor.bedroom_window_status',
-        'binary_sensor.office_isabel_window_status',
-        'binary_sensor.office_rodrigo_window_status'
-      ] %}
-      {% set ns = namespace(open=false) %}
-      {% for wid in windows %}
-        {% if is_state(wid, 'on') %}{% set ns.open = true %}{% endif %}
-      {% endfor %}
-      {{ ns.open }}
+      {{ states.binary_sensor | selectattr('attributes.device_class', 'eq', 'window')
+         | selectattr('state', 'eq', 'on') | list | count > 0 }}
   - condition: template
     value_template: >-
       {% set last = states('input_datetime.window_open_rain_last_alert') %}
@@ -627,21 +662,12 @@
     data:
       type: hourly
     response_variable: weather_forecast
+  - action: script.window_open_targets
+    data:
+      only_due: false
+    response_variable: open_result
   - variables:
-      open_targets: >-
-        {% set windows = [
-          'binary_sensor.main_area_window_status',
-          'binary_sensor.bedroom_window_status',
-          'binary_sensor.office_isabel_window_status',
-          'binary_sensor.office_rodrigo_window_status'
-        ] %}
-        {% set ns = namespace(ids=[]) %}
-        {% for wid in windows %}
-          {% if is_state(wid, 'on') %}
-            {% set ns.ids = ns.ids + [wid] %}
-          {% endif %}
-        {% endfor %}
-        {{ ns.ids | join(',') }}
+      open_targets: "{{ open_result.targets }}"
       rain_expected: >-
         {% set forecast = weather_forecast['weather.forecast_home']['forecast'] %}
         {% set rainy = ['rainy', 'pouring', 'lightning-rainy', 'snowy-rainy', 'hail'] %}
@@ -683,4 +709,84 @@
   conditions: []
   actions:
   - action: shell_command.prune_camera_recordings
+  mode: single
+- id: '1800000000007'
+  alias: movement-detection-cleanup
+  description: >-
+    Clears stale movement alerts on arrival and turns off the camera after an
+    interrupted run.
+  triggers:
+  - trigger: homeassistant
+    id: startup
+    event: start
+  - trigger: template
+    id: arrived
+    value_template: >-
+      {{ states.person | selectattr('state', 'eq', 'home') | list | count > 0 }}
+  conditions: []
+  actions:
+  - choose:
+    - conditions:
+      - condition: template
+        value_template: "{{ trigger.id == 'startup' }}"
+      - condition: state
+        entity_id: input_boolean.movement_detection_camera_active
+        state: 'on'
+      sequence:
+      - action: switch.turn_off
+        continue_on_error: true
+        target:
+          entity_id: switch.main_area_small_brother_camera
+      - action: input_boolean.turn_off
+        target:
+          entity_id: input_boolean.movement_detection_camera_active
+  - choose:
+    - conditions:
+      - condition: template
+        value_template: "{{ trigger.id in ['startup', 'arrived'] }}"
+      sequence:
+      - action: persistent_notification.dismiss
+        data:
+          notification_id: movement_detection_alert
+      - action: persistent_notification.dismiss
+        data:
+          notification_id: movement_detection_snapshot
+      - action: persistent_notification.dismiss
+        data:
+          notification_id: movement_detection_recording
+      - action: persistent_notification.dismiss
+        data:
+          notification_id: movement_detection_failed
+  mode: single
+- id: '1800000000006'
+  alias: printer-print-finished
+  description: >-
+    Notifies Rodrigo's phone and the television when a print finishes or fails.
+  triggers:
+  - trigger: state
+    entity_id: sensor.p1s_01p00d671201537_print_status
+    to:
+    - finish
+    - failed
+  conditions:
+  - condition: template
+    value_template: "{{ trigger.from_state is not none and trigger.from_state.state not in ['unknown', 'unavailable'] }}"
+  actions:
+  - variables:
+      outcome: "{{ 'finished' if trigger.to_state.state == 'finish' else 'failed' }}"
+      job: >-
+        {% set name = states('sensor.p1s_01p00d671201537_task_name') %}
+        {{ 'Your print' if name in ['unknown', 'unavailable', ''] else name }}
+  - action: notify.mobile_app_rodrigo_s_phone
+    data:
+      title: "Printer {{ outcome }}"
+      message: "{{ job }} {{ outcome }}."
+      data:
+        tag: printer_status
+        group: printer
+  - action: notify.mobile_app_television
+    continue_on_error: true
+    data:
+      title: "Printer {{ outcome }}"
+      message: "{{ job }} {{ outcome }}."
   mode: single
