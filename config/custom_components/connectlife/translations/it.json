@@ -659,6 +659,9 @@
       "doorstatus": {
         "name": "Porta"
       },
+      "dryfilterremindflag": {
+        "name": "Pulire il filtro per lanugine"
+      },
       "eco_mode": {
         "name": "Modalit\u00e0 ECO"
       },
@@ -2422,12 +2425,23 @@
           "level_5": "Livello 5"
         }
       },
+      "downlight_lighttime": {
+        "name": "Durata luce del cestello",
+        "state": {
+          "1_min": "1 min",
+          "2_min": "2 min",
+          "3_min": "3 min"
+        }
+      },
       "drain": {
         "name": "Scarico",
         "state": {
           "pump": "Pompa",
           "valve": "Valvola"
         }
+      },
+      "drumcleancycle_runsnumber": {
+        "name": "Promemoria pulizia cestello (lavaggi)"
       },
       "dry_level": {
         "name": "Livello di asciugatura",
@@ -2603,16 +2617,28 @@
           "stop": "Arresta"
         }
       },
+      "screensavertime": {
+        "name": "Tempo salvaschermo",
+        "state": {
+          "2_min": "2 min",
+          "4_min": "4 min",
+          "6_min": "6 min"
+        }
+      },
       "selected_program_id": {
         "name": "Seleziona programma",
         "state": {
+          "ai_super_wash": "Super lavaggio IA",
           "allergy_care": "Anti-allergie",
           "auto": "Auto",
           "baby_care": "Bambino",
           "bedding": "Lenzuola",
           "clean_dry_60": "Pulito e asciutto 60",
+          "cool_air": "Aria fredda",
           "cotton": "Cotone",
           "cotton_dry": "Cotone asciutto",
+          "daily_wash": "Lavaggio quotidiano",
+          "dark_clothes": "Capi scuri",
           "delicates": "Delicati",
           "down": "Piumini",
           "drum_clean": "Pulizia cestello",
@@ -2630,6 +2656,7 @@
           "power_30": "Power 30",
           "power_39": "Power 39",
           "power_49": "Power 49",
+          "power_speed_79": "Rapido 79",
           "quick_15": "Rapido 15",
           "quick_30": "Rapido 30",
           "rack_dry": "Asciugatura su griglia",
@@ -2644,8 +2671,10 @@
           "time": "Tempo",
           "time_dry": "Asciugatura a tempo",
           "towels": "Asciugamani",
+          "warm_dry": "Asciugatura calda",
           "wash_and_dry_49": "Lavaggio e asciugatura 49",
           "wash_and_dry_60": "Lavaggio e asciugatura 60",
+          "wash_and_dry_96": "Lavaggio e asciugatura 96",
           "wool": "Lana"
         }
       },
@@ -2668,6 +2697,7 @@
           "curtains": "Tende",
           "dark_clothes": "Capi scuri",
           "delicates": "Delicati",
+          "down": "Piumini",
           "down_feathers": "Piumini d'oca",
           "draining": "Scarico",
           "drum_clean": "Pulizia cestello",
@@ -2870,6 +2900,20 @@
           "800": "800 giri/min",
           "none": "Nessuno",
           "off": "Off"
+        }
+      },
+      "stain_removal": {
+        "name": "Rimozione macchie",
+        "state": {
+          "blood": "Sangue",
+          "coffee": "Caff\u00e8",
+          "grass": "Erba",
+          "juice": "Succo",
+          "milk": "Latte",
+          "oil": "Olio",
+          "soil": "Terra",
+          "sweat": "Sudore",
+          "wine": "Vino"
         }
       },
       "steam_123": {
@@ -4475,6 +4519,7 @@
           "error_f18": "F18 - Asciugatura anomala",
           "error_f23": "F23 - Guasto del modulo elettronico",
           "error_f24": "F24 - Troppopieno livello acqua",
+          "error_f29": "F29 - Allarme filtro per lanugine",
           "none": "Nessuno",
           "unbalance_alarm": "Allarme di squilibrio"
         }
@@ -5902,6 +5947,7 @@
       "selected_program_id": {
         "name": "Seleziona programma",
         "state": {
+          "air_refresh": "Rinfresco ad aria",
           "allergy_care": "Anti-allergie",
           "auto": "Auto",
           "baby_care": "Bambino",
@@ -5917,10 +5963,13 @@
           "fast89": "Veloce 89",
           "full_load_49": "Carico completo 49",
           "iron": "Stiratura",
+          "jackets_coats": "Giacche/cappotti",
           "jeans": "Jeans",
           "mix": "Misto",
           "none": "Nessuno",
           "pets": "Animali domestici",
+          "pillow": "Cuscino",
+          "plush_toys": "Peluche",
           "power_30": "Power 30",
           "power_49": "Power 49",
           "quick_15": "Rapido 15",
@@ -5930,12 +5979,15 @@
           "sensitive": "Delicati",
           "shirts": "Camice",
           "silk_delicate": "Seta/Delicati",
+          "sneakers_slippers": "Sneaker/pantofole",
           "spin": "Centrifuga",
           "sportswear": "Sport",
           "standard": "Standard",
           "synthetic": "Sintetico",
           "synthetic_dry": "Asciugatura sintetici",
           "time": "Tempo",
+          "towels": "Asciugamani",
+          "underwear": "Biancheria intima",
           "wool": "Lana"
         }
       },
@@ -8867,6 +8919,9 @@
       },
       "dose_assist_status": {
         "name": "Assistenza dosaggio"
+      },
+      "downlight": {
+        "name": "Luce del cestello"
       },
       "drum_illumination": {
         "name": "Luce cestello"

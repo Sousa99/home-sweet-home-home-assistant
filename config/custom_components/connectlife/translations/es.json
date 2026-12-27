@@ -659,6 +659,9 @@
       "doorstatus": {
         "name": "Puerta"
       },
+      "dryfilterremindflag": {
+        "name": "Limpiar el filtro de pelusas"
+      },
       "eco_mode": {
         "name": "Modo ECO"
       },
@@ -2422,12 +2425,23 @@
           "level_5": "Nivel 5"
         }
       },
+      "downlight_lighttime": {
+        "name": "Duraci\u00f3n de la luz del tambor",
+        "state": {
+          "1_min": "1 min",
+          "2_min": "2 min",
+          "3_min": "3 min"
+        }
+      },
       "drain": {
         "name": "Desag\u00fce",
         "state": {
           "pump": "Bomba",
           "valve": "V\u00e1lvula"
         }
+      },
+      "drumcleancycle_runsnumber": {
+        "name": "Recordatorio de limpieza del tambor (lavados)"
       },
       "dry_level": {
         "name": "Nivel Secado",
@@ -2603,16 +2617,28 @@
           "stop": "Detener"
         }
       },
+      "screensavertime": {
+        "name": "Tiempo del salvapantallas",
+        "state": {
+          "2_min": "2 min",
+          "4_min": "4 min",
+          "6_min": "6 min"
+        }
+      },
       "selected_program_id": {
         "name": "Programa seleccionado",
         "state": {
+          "ai_super_wash": "Superlavado IA",
           "allergy_care": "Antialergias",
           "auto": "Auto",
           "baby_care": "Ropa beb\u00e9",
           "bedding": "Ropa de cama",
           "clean_dry_60": "Lavado Secado 60\u00b4",
+          "cool_air": "Aire fr\u00edo",
           "cotton": "Algodon",
           "cotton_dry": "Secado Agod\u00f3n",
+          "daily_wash": "Lavado diario",
+          "dark_clothes": "Ropa oscura",
           "delicates": "Delicados",
           "down": "Plum\u00f3n",
           "drum_clean": "Limpieza Tambor",
@@ -2630,6 +2656,7 @@
           "power_30": "Potencia 30",
           "power_39": "Power 39",
           "power_49": "Power 49",
+          "power_speed_79": "Rapido 79\u00b4",
           "quick_15": "Rapido 15\u00b4",
           "quick_30": "Rapido 30\u00b4",
           "rack_dry": "Secado en rejilla",
@@ -2643,9 +2670,11 @@
           "synthetic_dry": "Secado Sinteticos",
           "time": "Secado por tiempo",
           "time_dry": "Tiempo de secado",
-          "towels": "Toalas",
+          "towels": "Toallas",
+          "warm_dry": "Secado con calor",
           "wash_and_dry_49": "Lavado y secado 49",
           "wash_and_dry_60": "Lavado y secado 60",
+          "wash_and_dry_96": "Lavado y secado 96",
           "wool": "Lana"
         }
       },
@@ -2668,6 +2697,7 @@
           "curtains": "Cortinas",
           "dark_clothes": "Ropa oscura",
           "delicates": "Delicados",
+          "down": "Plum\u00f3n",
           "down_feathers": "Plum\u00f3n",
           "draining": "Desag\u00fce",
           "drum_clean": "Limpieza Tambor",
@@ -2870,6 +2900,20 @@
           "800": "800 rpm",
           "none": "No centrifugar",
           "off": "Apagado"
+        }
+      },
+      "stain_removal": {
+        "name": "Eliminaci\u00f3n de manchas",
+        "state": {
+          "blood": "Sangre",
+          "coffee": "Caf\u00e9",
+          "grass": "Hierba",
+          "juice": "Zumo",
+          "milk": "Leche",
+          "oil": "Aceite",
+          "soil": "Tierra",
+          "sweat": "Sudor",
+          "wine": "Vino"
         }
       },
       "steam_123": {
@@ -4475,6 +4519,7 @@
           "error_f18": "F18 - Secado anormal",
           "error_f23": "F23 - Fallo del m\u00f3dulo electr\u00f3nico",
           "error_f24": "F24 - Desbordamiento del nivel de agua",
+          "error_f29": "F29 - Alarma del filtro de pelusas",
           "none": "Ninguno",
           "unbalance_alarm": "Alarma de desequilibrio"
         }
@@ -5902,6 +5947,7 @@
       "selected_program_id": {
         "name": "Programa seleccionado",
         "state": {
+          "air_refresh": "Refrescar con aire",
           "allergy_care": "Antialergias",
           "auto": "Auto",
           "baby_care": "Ropa beb\u00e9",
@@ -5917,10 +5963,13 @@
           "fast89": "Fast 89",
           "full_load_49": "Carga completa 49",
           "iron": "Plancha",
+          "jackets_coats": "Chaquetas/abrigos",
           "jeans": "Jeans",
           "mix": "Mix",
           "none": "Nada",
           "pets": "Mascotas",
+          "pillow": "Almohada",
+          "plush_toys": "Peluches",
           "power_30": "Potencia 30",
           "power_49": "Power 49",
           "quick_15": "Rapido 15\u00b4",
@@ -5930,12 +5979,15 @@
           "sensitive": "Delicados",
           "shirts": "Camisas",
           "silk_delicate": "Delicados",
+          "sneakers_slippers": "Zapatillas/pantuflas",
           "spin": "Centrifugar",
           "sportswear": "Ropa deporte",
           "standard": "Est\u00e1ndar",
           "synthetic": "Sint\u00e9ticos",
           "synthetic_dry": "Secado Sinteticos",
           "time": "Tiempo",
+          "towels": "Toallas",
+          "underwear": "Ropa interior",
           "wool": "Lana"
         }
       },
@@ -8867,6 +8919,9 @@
       },
       "dose_assist_status": {
         "name": "Asistente de dosificaci\u00f3n"
+      },
+      "downlight": {
+        "name": "Luz del tambor"
       },
       "drum_illumination": {
         "name": "Luz tambor"

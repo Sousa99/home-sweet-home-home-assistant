@@ -659,6 +659,9 @@
       "doorstatus": {
         "name": "Dvierka"
       },
+      "dryfilterremindflag": {
+        "name": "Vy\u010distite filter na vl\u00e1kna"
+      },
       "eco_mode": {
         "name": "EKO re\u017eim"
       },
@@ -2422,12 +2425,23 @@
           "level_5": "\u00darove\u0148 5"
         }
       },
+      "downlight_lighttime": {
+        "name": "Doba osvetlenia bubna",
+        "state": {
+          "1_min": "1 min",
+          "2_min": "2 min",
+          "3_min": "3 min"
+        }
+      },
       "drain": {
         "name": "Vyp\u00fa\u0161\u0165anie",
         "state": {
           "pump": "\u010cerpadlo",
           "valve": "Ventil"
         }
+      },
+      "drumcleancycle_runsnumber": {
+        "name": "Pripomienka \u010distenia bubna (prania)"
       },
       "dry_level": {
         "name": "\u00darove\u0148 su\u0161enia",
@@ -2603,16 +2617,28 @@
           "stop": "Zastavi\u0165"
         }
       },
+      "screensavertime": {
+        "name": "\u010cas \u0161etri\u010da obrazovky",
+        "state": {
+          "2_min": "2 min",
+          "4_min": "4 min",
+          "6_min": "6 min"
+        }
+      },
       "selected_program_id": {
         "name": "Zvolen\u00fd program",
         "state": {
+          "ai_super_wash": "AI super pranie",
           "allergy_care": "Antialergick\u00fd",
           "auto": "Auto",
           "baby_care": "Detsk\u00e1 bielize\u0148",
           "bedding": "Poste\u013en\u00e1 bielize\u0148",
           "clean_dry_60": "Clean dry 60",
+          "cool_air": "Studen\u00fd vzduch",
           "cotton": "Bavlna",
           "cotton_dry": "Su\u0161enie bavlny",
+          "daily_wash": "Ka\u017edodenn\u00e9 pranie",
+          "dark_clothes": "Tmav\u00e1 bielize\u0148",
           "delicates": "Jemn\u00e1 bielize\u0148",
           "down": "P\u00e1perie",
           "drum_clean": "\u010cistenie bubna",
@@ -2630,6 +2656,7 @@
           "power_30": "Power 30",
           "power_39": "Power 39",
           "power_49": "Power 49",
+          "power_speed_79": "R\u00fdchly 79",
           "quick_15": "R\u00fdchly 15",
           "quick_30": "R\u00fdchly 30",
           "rack_dry": "Su\u0161enie na stojane",
@@ -2644,8 +2671,10 @@
           "time": "\u010cas",
           "time_dry": "Su\u0161enie na \u010das",
           "towels": "Uter\u00e1ky",
+          "warm_dry": "Tepl\u00e9 su\u0161enie",
           "wash_and_dry_49": "Pranie a su\u0161enie 49",
           "wash_and_dry_60": "Pranie a su\u0161enie 60",
+          "wash_and_dry_96": "Pranie a su\u0161enie 96",
           "wool": "Vlna"
         }
       },
@@ -2668,6 +2697,7 @@
           "curtains": "Z\u00e1clony",
           "dark_clothes": "Tmav\u00e1 bielize\u0148",
           "delicates": "Jemn\u00e1 bielize\u0148",
+          "down": "P\u00e1perie",
           "down_feathers": "P\u00e1perie",
           "draining": "Vyp\u00fa\u0161\u0165anie",
           "drum_clean": "\u010cistenie bubna",
@@ -2870,6 +2900,20 @@
           "800": "800 ot./min",
           "none": "\u017diadny",
           "off": "Vypnut\u00e9"
+        }
+      },
+      "stain_removal": {
+        "name": "Odstra\u0148ovanie \u0161kv\u0155n",
+        "state": {
+          "blood": "Krv",
+          "coffee": "K\u00e1va",
+          "grass": "Tr\u00e1va",
+          "juice": "D\u017e\u00fas",
+          "milk": "Mlieko",
+          "oil": "Olej",
+          "soil": "Hlina",
+          "sweat": "Pot",
+          "wine": "V\u00edno"
         }
       },
       "steam_123": {
@@ -4475,6 +4519,7 @@
           "error_f18": "F18 \u2013 Abnorm\u00e1lne su\u0161enie",
           "error_f23": "F23 \u2013 Porucha elektronick\u00e9ho modulu",
           "error_f24": "F24 \u2013 Prete\u010denie hladiny vody",
+          "error_f29": "F29 \u2013 Alarm filtra na vl\u00e1kna",
           "none": "\u017diadny",
           "unbalance_alarm": "Alarm nevyv\u00e1\u017eenia"
         }
@@ -5902,6 +5947,7 @@
       "selected_program_id": {
         "name": "Zvolen\u00fd program",
         "state": {
+          "air_refresh": "Osvie\u017eenie vzduchom",
           "allergy_care": "Antialergick\u00fd",
           "auto": "Automatick\u00fd",
           "baby_care": "Detsk\u00e1 bielize\u0148",
@@ -5917,10 +5963,13 @@
           "fast89": "R\u00fdchly 89",
           "full_load_49": "Pln\u00e1 n\u00e1pl\u0148 49",
           "iron": "Na \u017eehlenie",
+          "jackets_coats": "Bundy/kab\u00e1ty",
           "jeans": "D\u017e\u00ednsy",
           "mix": "Zmie\u0161an\u00e1 bielize\u0148",
           "none": "\u017diadny",
           "pets": "Dom\u00e1ce zvierat\u00e1",
+          "pillow": "Vank\u00fa\u0161",
+          "plush_toys": "Ply\u0161ov\u00e9 hra\u010dky",
           "power_30": "Power 30",
           "power_49": "Power 49",
           "quick_15": "R\u00fdchly 15",
@@ -5930,12 +5979,15 @@
           "sensitive": "Citliv\u00e1 poko\u017eka",
           "shirts": "Ko\u0161ele",
           "silk_delicate": "Hodv\u00e1b a jemn\u00e1 bielize\u0148",
+          "sneakers_slippers": "Tenisky/papu\u010de",
           "spin": "Odstre\u010fovanie",
           "sportswear": "\u0160portov\u00e9 oble\u010denie",
           "standard": "\u0160tandardn\u00fd",
           "synthetic": "Syntetika",
           "synthetic_dry": "Su\u0161enie syntetiky",
           "time": "\u010casov\u00fd program",
+          "towels": "Uter\u00e1ky",
+          "underwear": "Spodn\u00e1 bielize\u0148",
           "wool": "Vlna"
         }
       },
@@ -8867,6 +8919,9 @@
       },
       "dose_assist_status": {
         "name": "Dose Assist"
+      },
+      "downlight": {
+        "name": "Osvetlenie bubna"
       },
       "drum_illumination": {
         "name": "Osvetlenie bubna"
