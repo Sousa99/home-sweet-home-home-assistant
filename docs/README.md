@@ -165,6 +165,17 @@ the same actionable notifications, and clears `windows_open_away` once all windo
 The per-room vacuum scripts call `script.clean_regions`, which owns the map ID, map version, and
 region parameters. Change `pmap_id` or `user_pmapv_id` in one place when the Roomba map changes.
 
+### Whole-home off and nightly reports
+
+`script.turn_everything_off` turns off the four ACs, the entrance/corner lights, the printer chamber
+light, the Christmas lights plug, and the camera privacy switch. Each step has `continue_on_error` so
+one unavailable device does not stop the rest.
+
+`script.nightly_report` returns `report` and `emoji`. The emoji is `⚠️` when a window, door, light, or
+climate entity is unavailable, `🪟` when a window or door is open, `💡` when lights or climate are on,
+and `🏠` when everything is closed and off. `script.publish_nightly_report` uses that emoji in its
+default title unless a custom title is passed.
+
 `secrets.yaml` on the PVC contains the private values used by the camera automation and notifications:
 
 ```yaml

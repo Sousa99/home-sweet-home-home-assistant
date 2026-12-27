@@ -176,12 +176,41 @@ return_oscar:
     data: {}
   alias: Return Oscar
   description: ''
+turn_everything_off:
+  alias: Turn Everything Off
+  icon: mdi:power
+  description: >-
+    Turns off all ACs, lights, Christmas lights, and the camera privacy switch.
+  mode: single
+  sequence:
+  - action: climate.turn_off
+    continue_on_error: true
+    target:
+      entity_id:
+      - climate.bedroom_ac_bedroom
+      - climate.living_room_air_conditioner
+      - climate.office_isabel_ac_isabel_s_office
+      - climate.rodrigo_s_office_ac_rodrigo_s_office
+  - action: light.turn_off
+    continue_on_error: true
+    target:
+      entity_id:
+      - light.main_area_corner_light
+      - light.main_area_entrance_light
+      - light.p1s_01p00d671201537_chamber_light
+  - action: switch.turn_off
+    continue_on_error: true
+    target:
+      entity_id:
+      - switch.smart_plug
+      - switch.main_area_small_brother_camera
 nightly_report:
   alias: Nightly Report
   icon: mdi:clipboard-text-clock-outline
   description: >-
     Builds a home status report for windows and doors, lights, and climate.
-    Returns {"report": "<text>"} to the caller; use publish_report to send it.
+    Returns {"report": "<text>", "emoji": "<status emoji>"} to the caller; use
+    publish_report to send it.
   mode: single
   sequence:
   - variables:
@@ -224,6 +253,25 @@ nightly_report:
           Lights: {% if ns.lights %}{{ ns.lights | count }} on - {{ ns.lights | join(', ') }}{% else %}all off{% endif %}{% if ns.bad_light %}; {{ ns.bad_light | count }} unavailable - {{ ns.bad_light | join(', ') }}{% endif %}.
           Climate: {% if ns.climates %}{{ ns.climates | count }} on - {{ ns.climates | join('; ') }}{% else %}all off{% endif %}{% if ns.bad_climate %}; {{ ns.bad_climate | count }} unavailable - {{ ns.bad_climate | join(', ') }}{% endif %}{% if not states.climate %}; none configured{% endif %}.
           {% if not ns.open and not ns.lights and not ns.bad_open and not ns.bad_light %}No windows, doors, or lights need attention.{% endif %}
+        emoji: >-
+          {% set openings = states.binary_sensor
+               | selectattr('attributes.device_class', 'in', ['window', 'door', 'opening', 'garage_door'])
+               | list %}
+          {% set light_ids = (states.light | map(attribute='entity_id') | list) + ['switch.main_area_entrance_light'] %}
+          {% set ns = namespace(open=false, bad=false, active=false) %}
+          {% for e in openings %}
+            {% if e.state == 'on' %}{% set ns.open = true %}
+            {% elif e.state not in ['off'] %}{% set ns.bad = true %}{% endif %}
+          {% endfor %}
+          {% for eid in light_ids %}
+            {% if is_state(eid, 'on') %}{% set ns.active = true %}
+            {% elif is_state(eid, 'unavailable') or is_state(eid, 'unknown') %}{% set ns.bad = true %}{% endif %}
+          {% endfor %}
+          {% for c in states.climate %}
+            {% if c.state not in ['off', 'unavailable', 'unknown'] %}{% set ns.active = true %}
+            {% elif c.state in ['unavailable', 'unknown'] %}{% set ns.bad = true %}{% endif %}
+          {% endfor %}
+          {% if ns.bad %}⚠️{% elif ns.open %}🪟{% elif ns.active %}💡{% else %}🏠{% endif %}
   - stop: Nightly report generated
     response_variable: result
 publish_report:
@@ -281,14 +329,14 @@ publish_nightly_report:
   alias: Publish Nightly Report
   icon: mdi:send-clock
   description: >-
-    Generates the nightly report and publishes it with publish_report.
+    Generates the nightly report and publishes it with publish_report using a
+    status emoji in the default title.
   mode: single
   fields:
     title:
       name: Title
-      description: Notification title.
+      description: Optional custom title; defaults to Nightly report with the status emoji.
       required: false
-      default: Nightly report 🏠
       selector:
         text:
     tag:
@@ -304,7 +352,7 @@ publish_nightly_report:
   - action: script.publish_report
     data:
       message: "{{ nightly.report }}"
-      title: "{{ title | default('Nightly report 🏠') }}"
+      title: "{{ title if (title is defined and title | trim) else 'Nightly report ' ~ nightly.emoji }}"
       tag: "{{ tag | default('report-generation') }}"
 window_open_alert:
   alias: Window Open Alert
