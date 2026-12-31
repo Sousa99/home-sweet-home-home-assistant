@@ -1,6 +1,8 @@
 - id: '1794786179661'
   alias: Turn On Entrance Light
-  description: ''
+  description: >-
+    Turns on the entrance light for motion in the dark after sunset and before
+    sunrise, unless the light was changed manually in the last five minutes.
   triggers:
   - trigger: state
     entity_id:
@@ -39,7 +41,7 @@
   mode: single
 - id: '1796465304622'
   alias: christmas-lights-on
-  description: ''
+  description: Turns on the Christmas lights at sunset.
   triggers:
   - trigger: sun.sunset
     options:
@@ -58,7 +60,7 @@
   mode: single
 - id: '1796465410316'
   alias: christmas-lights-off
-  description: ''
+  description: Turns off the Christmas lights 15 minutes before sunrise.
   triggers:
   - trigger: sun.sunrise
     options:
@@ -77,7 +79,7 @@
   mode: single
 - id: '1797094373918'
   alias: Turn Off Entrance Light
-  description: ''
+  description: Turns off the entrance light after occupancy has been clear for five minutes.
   triggers:
   - trigger: occupancy.cleared
     target:

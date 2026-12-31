@@ -66,6 +66,7 @@ clean_regions:
 clean_hall:
   alias: Clean Hall
   icon: mdi:robot-vacuum
+  description: Starts Oscar cleaning the hall.
   sequence:
   - action: script.clean_regions
     data:
@@ -73,6 +74,7 @@ clean_hall:
 clean_living_room:
   alias: Clean Living Room
   icon: mdi:robot-vacuum
+  description: Starts Oscar cleaning the living room.
   sequence:
   - action: script.clean_regions
     data:
@@ -80,6 +82,7 @@ clean_living_room:
 clean_hallway:
   alias: Clean Hallway
   icon: mdi:robot-vacuum
+  description: Starts Oscar cleaning the hallway.
   sequence:
   - action: script.clean_regions
     data:
@@ -87,6 +90,7 @@ clean_hallway:
 clean_guest_bathroom:
   alias: Clean Guest Bathroom
   icon: mdi:robot-vacuum
+  description: Starts Oscar cleaning the guest bathroom.
   sequence:
   - action: script.clean_regions
     data:
@@ -94,6 +98,7 @@ clean_guest_bathroom:
 clean_office_rodrigo:
   alias: Clean Office Rodrigo
   icon: mdi:robot-vacuum
+  description: Starts Oscar cleaning Office Rodrigo.
   sequence:
   - action: script.clean_regions
     data:
@@ -101,6 +106,7 @@ clean_office_rodrigo:
 clean_office_isabel:
   alias: Clean Office Isabel
   icon: mdi:robot-vacuum
+  description: Starts Oscar cleaning Office Isabel.
   sequence:
   - action: script.clean_regions
     data:
@@ -108,6 +114,7 @@ clean_office_isabel:
 clean_primary_bathroom:
   alias: Clean Primary Bathroom
   icon: mdi:robot-vacuum
+  description: Starts Oscar cleaning the primary bathroom.
   sequence:
   - action: script.clean_regions
     data:
@@ -115,6 +122,7 @@ clean_primary_bathroom:
 clean_bedroom:
   alias: Clean Bedroom
   icon: mdi:robot-vacuum
+  description: Starts Oscar cleaning the bedroom.
   sequence:
   - action: script.clean_regions
     data:
@@ -122,6 +130,7 @@ clean_bedroom:
 clean_common_areas:
   alias: Clean Common Areas
   icon: mdi:robot-vacuum
+  description: Starts Oscar cleaning the hall, living room, and hallway.
   sequence:
   - action: script.clean_regions
     data:
@@ -129,6 +138,7 @@ clean_common_areas:
 clean_bathrooms:
   alias: Clean Bathrooms
   icon: mdi:robot-vacuum
+  description: Starts Oscar cleaning both bathrooms.
   sequence:
   - action: script.clean_regions
     data:
@@ -136,6 +146,7 @@ clean_bathrooms:
 clean_offices:
   alias: Clean Offices
   icon: mdi:robot-vacuum
+  description: Starts Oscar cleaning both offices.
   sequence:
   - action: script.clean_regions
     data:
@@ -143,6 +154,7 @@ clean_offices:
 clean_all_rooms:
   alias: Clean All Rooms
   icon: mdi:robot-vacuum
+  description: Starts Oscar cleaning every mapped room.
   sequence:
   - action: script.clean_regions
     data:
@@ -150,14 +162,17 @@ clean_all_rooms:
 locate_oscar:
   alias: Locate Oscar
   icon: mdi:map-marker
+  description: Makes Oscar play its locate sound.
   sequence:
   - action: vacuum.locate
     metadata: {}
     target:
       entity_id: vacuum.main_area_oscar
     data: {}
-  description: ''
 return_oscar:
+  alias: Return Oscar
+  icon: mdi:navigation-variant
+  description: Stops Oscar, waits 15 seconds, and sends it back to the dock.
   sequence:
   - action: vacuum.stop
     metadata: {}
@@ -174,8 +189,6 @@ return_oscar:
     target:
       area_id: living_room
     data: {}
-  alias: Return Oscar
-  description: ''
 bath_time_winter:
   alias: Bath Time Winter
   icon: mdi:bathtub

@@ -165,6 +165,17 @@ the same actionable notifications, and clears `windows_open_away` once all windo
 The per-room vacuum scripts call `script.clean_regions`, which owns the map ID, map version, and
 region parameters. Change `pmap_id` or `user_pmapv_id` in one place when the Roomba map changes.
 
+### Automation and script organization
+
+Automations and scripts are grouped with Home Assistant categories and tagged with labels. Automation
+categories: `automated-lights`, `christmas`, `home-security`, `window-open-reminder`, `printer`,
+`climate`, and legacy `server-charge`. Script categories: `oscar-vacuum`, `reports`,
+`windows-status-interaction`, `printer`, `climate`, and `whole-home`. Labels include
+`automated-lights`, `automated-security`, `security-open-close`, `clean-vacuum`, `report-generation`,
+`printer`, `climate`, and `whole-home`. YAML automations use entity-registry icons, while scripts keep
+their icons in `scripts.yaml`. Categories, labels, and icons are stored in `.storage` and preserved by
+backups and state bundles.
+
 ### Whole-home off and nightly reports
 
 `script.turn_everything_off` turns off the four ACs, the entrance/corner lights, the printer chamber
