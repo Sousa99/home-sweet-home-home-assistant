@@ -894,3 +894,18 @@
       data:
         tag: printer_bed_clear
   mode: single
+- id: '1800000000011'
+  alias: bath-time-winter-off
+  description: Turns off the bedroom AC when the bath time winter timer finishes.
+  triggers:
+  - trigger: event
+    event_type: timer.finished
+    event_data:
+      entity_id: timer.bath_time_winter
+  conditions: []
+  actions:
+  - action: climate.turn_off
+    continue_on_error: true
+    target:
+      entity_id: climate.bedroom_ac_bedroom
+  mode: single

@@ -176,6 +176,32 @@ return_oscar:
     data: {}
   alias: Return Oscar
   description: ''
+bath_time_winter:
+  alias: Bath Time Winter
+  icon: mdi:bathtub
+  description: >-
+    Sets the bedroom AC to 24°C in heating mode for one hour; running it again
+    resets the timer.
+  mode: single
+  sequence:
+  - action: climate.set_hvac_mode
+    target:
+      entity_id: climate.bedroom_ac_bedroom
+    data:
+      hvac_mode: heat
+  - action: climate.set_temperature
+    target:
+      entity_id: climate.bedroom_ac_bedroom
+    data:
+      temperature: 24
+  - action: timer.cancel
+    target:
+      entity_id: timer.bath_time_winter
+  - action: timer.start
+    target:
+      entity_id: timer.bath_time_winter
+    data:
+      duration: "01:00:00"
 printer_bed_cleared:
   alias: Mark Printer Bed Cleared
   icon: mdi:check-circle-outline

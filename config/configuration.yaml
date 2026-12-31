@@ -91,6 +91,10 @@ timer:
     name: Printer bed clear reminder
     duration: "00:30:00"
     restore: true
+  bath_time_winter:
+    name: Bath time winter
+    duration: "01:00:00"
+    restore: true
 
 shell_command:
   snapshot_movement_camera: >-

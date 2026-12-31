@@ -171,6 +171,10 @@ region parameters. Change `pmap_id` or `user_pmapv_id` in one place when the Roo
 light, and the camera privacy switch. Each step has `continue_on_error` so one unavailable device
 does not stop the rest.
 
+`script.bath_time_winter` sets `climate.bedroom_ac_bedroom` to 24°C in `heat` mode and starts
+`timer.bath_time_winter` for one hour. Running the script again cancels and restarts the timer, so
+the hour starts over. `bath-time-winter-off` turns the bedroom AC off when the timer finishes.
+
 When a print finishes or fails, `printer-print-finished` sets `input_boolean.printer_bed_needs_clear`,
 starts `timer.printer_bed_reminder`, and adds a **Bed cleared** action to Rodrigo's notification.
 `printer-bed-reminder` asks again every 30 minutes during daytime until the bed is marked clear or a
