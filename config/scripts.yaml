@@ -176,6 +176,42 @@ return_oscar:
     data: {}
   alias: Return Oscar
   description: ''
+printer_bed_cleared:
+  alias: Mark Printer Bed Cleared
+  icon: mdi:check-circle-outline
+  description: >-
+    Marks the print bed clear, cancels reminders, and turns off the chamber
+    light when the printer is not actively printing.
+  mode: single
+  sequence:
+  - action: input_boolean.turn_off
+    target:
+      entity_id: input_boolean.printer_bed_needs_clear
+  - action: timer.cancel
+    target:
+      entity_id: timer.printer_bed_reminder
+  - action: persistent_notification.dismiss
+    data:
+      notification_id: printer_bed_clear
+  - action: notify.notifiable_phones
+    data:
+      message: clear_notification
+      data:
+        tag: printer_bed_clear
+  - action: notify.notifiable_phones
+    data:
+      message: clear_notification
+      data:
+        tag: printer_status
+  - if:
+      - condition: template
+        value_template: >-
+          {{ states('sensor.p1s_01p00d671201537_print_status') not in ['prepare', 'init', 'slicing', 'running', 'pause'] }}
+    then:
+      - action: light.turn_off
+        continue_on_error: true
+        target:
+          entity_id: light.p1s_01p00d671201537_chamber_light
 turn_everything_off:
   alias: Turn Everything Off
   icon: mdi:power

@@ -171,6 +171,14 @@ region parameters. Change `pmap_id` or `user_pmapv_id` in one place when the Roo
 light, and the camera privacy switch. Each step has `continue_on_error` so one unavailable device
 does not stop the rest.
 
+When a print finishes or fails, `printer-print-finished` sets `input_boolean.printer_bed_needs_clear`,
+starts `timer.printer_bed_reminder`, and adds a **Bed cleared** action to Rodrigo's notification.
+`printer-bed-reminder` asks again every 30 minutes during daytime until the bed is marked clear or a
+new print starts. Tapping **Bed cleared** or running `script.printer_bed_cleared` clears the flag,
+cancels reminders, clears the notifications, and turns off the chamber light when the printer is not
+actively printing. `binary_sensor.printer_ready_for_next_print` reports readiness from printer status,
+errors, and the bed-clear flag.
+
 `script.nightly_report` returns `report` and `emoji`. The emoji is `⚠️` when a window, door, light, or
 climate entity is unavailable, `🪟` when a window or door is open, `💡` when lights or climate are on,
 and `🏠` when everything is closed and off. `script.publish_nightly_report` uses that emoji in its

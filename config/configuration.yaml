@@ -28,6 +28,15 @@ template:
         unique_id: ha_base_url
         icon: mdi:link-variant
         state: !secret ha_base_url
+  - binary_sensor:
+      - name: Printer Ready For Next Print
+        unique_id: printer_ready_for_next_print
+        icon: mdi:printer-check
+        state: >-
+          {{ is_state('binary_sensor.p1s_01p00d671201537_online', 'on')
+             and is_state('binary_sensor.p1s_01p00d671201537_print_error', 'off')
+             and states('sensor.p1s_01p00d671201537_print_status') not in ['prepare', 'init', 'slicing', 'running', 'pause', 'unknown', 'unavailable']
+             and not is_state('input_boolean.printer_bed_needs_clear', 'on') }}
 
 input_boolean:
   main_area_window_ack:
@@ -36,6 +45,9 @@ input_boolean:
   movement_detection_camera_active:
     name: Movement detection camera active
     icon: mdi:cctv
+  printer_bed_needs_clear:
+    name: Printer bed needs clear
+    icon: mdi:printer-3d
   bedroom_window_ack:
     name: Bedroom window acknowledged
     icon: mdi:window-open-variant
@@ -74,6 +86,10 @@ timer:
   window_open_grace:
     name: Window open grace
     duration: "00:10:00"
+    restore: true
+  printer_bed_reminder:
+    name: Printer bed clear reminder
+    duration: "00:30:00"
     restore: true
 
 shell_command:

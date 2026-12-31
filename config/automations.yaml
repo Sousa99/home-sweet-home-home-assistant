@@ -784,9 +784,113 @@
       data:
         tag: printer_status
         group: printer
+        actions:
+          - action: printer_bed_cleared
+            title: Bed cleared
   - action: notify.mobile_app_television
     continue_on_error: true
     data:
       title: "Printer {{ outcome }}"
       message: "{{ job }} {{ outcome }}."
+  - action: input_boolean.turn_on
+    target:
+      entity_id: input_boolean.printer_bed_needs_clear
+  - action: timer.start
+    target:
+      entity_id: timer.printer_bed_reminder
+    data:
+      duration: "00:30:00"
+  - action: persistent_notification.create
+    data:
+      title: "Printer bed needs clearing"
+      message: "{{ job }} {{ outcome }}. Remove the print and mark the bed clear."
+      notification_id: printer_bed_clear
+  mode: single
+- id: '1800000000008'
+  alias: printer-bed-cleared-response
+  description: Handles the Bed cleared notification action.
+  triggers:
+  - trigger: event
+    event_type: mobile_app_notification_action
+    event_data:
+      action: printer_bed_cleared
+  conditions: []
+  actions:
+  - action: script.printer_bed_cleared
+  mode: single
+- id: '1800000000009'
+  alias: printer-bed-reminder
+  description: >-
+    Reminds Rodrigo to clear the print bed until it is marked clear or a new
+    print starts.
+  triggers:
+  - trigger: event
+    event_type: timer.finished
+    event_data:
+      entity_id: timer.printer_bed_reminder
+  conditions:
+  - condition: state
+    entity_id: input_boolean.printer_bed_needs_clear
+    state: 'on'
+  actions:
+  - variables:
+      job: >-
+        {% set name = states('sensor.p1s_01p00d671201537_task_name') %}
+        {{ 'Your print' if name in ['unknown', 'unavailable', ''] else name }}
+  - if:
+      - condition: time
+        after: "07:00:00"
+        before: "22:30:00"
+    then:
+      - action: notify.mobile_app_rodrigo_s_phone
+        data:
+          title: "Is the print bed clear?"
+          message: "{{ job }} finished. Did you remove the print?"
+          data:
+            tag: printer_bed_clear
+            group: printer
+            actions:
+              - action: printer_bed_cleared
+                title: Bed cleared
+      - action: persistent_notification.create
+        data:
+          title: "Printer bed needs clearing"
+          message: "{{ job }} finished. Remove the print and mark the bed clear."
+          notification_id: printer_bed_clear
+  - action: timer.start
+    target:
+      entity_id: timer.printer_bed_reminder
+    data:
+      duration: "00:30:00"
+  mode: single
+- id: '1800000000010'
+  alias: printer-bed-new-print
+  description: Clears bed-clear reminders when a new print starts.
+  triggers:
+  - trigger: state
+    entity_id: sensor.p1s_01p00d671201537_print_status
+    to:
+    - prepare
+    - init
+    - slicing
+    - running
+  conditions:
+  - condition: state
+    entity_id: input_boolean.printer_bed_needs_clear
+    state: 'on'
+  actions:
+  - action: input_boolean.turn_off
+    target:
+      entity_id: input_boolean.printer_bed_needs_clear
+  - action: timer.cancel
+    target:
+      entity_id: timer.printer_bed_reminder
+  - action: persistent_notification.dismiss
+    data:
+      notification_id: printer_bed_clear
+  - action: notify.notifiable_phones
+    data:
+      message: clear_notification
+      data:
+        tag: printer_bed_clear
   mode: single
