@@ -911,3 +911,20 @@
     target:
       entity_id: climate.bedroom_ac_bedroom
   mode: single
+- id: '1800000000012'
+  alias: printer-light-on-print-start
+  description: Turns on the printer chamber light when a new print starts.
+  triggers:
+  - trigger: state
+    entity_id: sensor.p1s_01p00d671201537_print_status
+    to:
+    - running
+  conditions:
+  - condition: template
+    value_template: "{{ trigger.from_state is not none and trigger.from_state.state not in ['running', 'pause'] }}"
+  actions:
+  - action: light.turn_on
+    continue_on_error: true
+    target:
+      entity_id: light.p1s_01p00d671201537_chamber_light
+  mode: single

@@ -186,6 +186,10 @@ does not stop the rest.
 `timer.bath_time_winter` for one hour. Running the script again cancels and restarts the timer, so
 the hour starts over. `bath-time-winter-off` turns the bedroom AC off when the timer finishes.
 
+`printer-light-on-print-start` turns on the chamber light when `print_status` transitions to
+`running` from anything other than `running` or `pause` (so resuming a paused print does not trigger
+it).
+
 When a print finishes or fails, `printer-print-finished` sets `input_boolean.printer_bed_needs_clear`,
 starts `timer.printer_bed_reminder`, and adds a **Bed cleared** action to Rodrigo's notification.
 `printer-bed-reminder` asks again every 30 minutes during daytime until the bed is marked clear or a
